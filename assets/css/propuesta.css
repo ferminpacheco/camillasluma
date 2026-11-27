@@ -1,0 +1,469 @@
+/* =============================================
+   LUMA — Propuesta web 2026-11 (borrador, rama propuesta-web-2026-11)
+
+   Estilos de las páginas rediseñadas (home, /camillas-electricas/ y las 4
+   fichas) y del footer nuevo, que es de todo el sitio.
+
+   - Todo lo de páginas va bajo `.p-nueva` (bodyClass del front matter):
+     las demás páginas siguen con main.css tal cual.
+   - El footer (.pf-*) y el showroom (.p-showroom) no dependen de la clase.
+   - Prefijos: p- (páginas y bloques), pf- (footer).
+   Referencia visual: docs/mockups-2026-11 (no se publica).
+   ============================================= */
+
+:root {
+  --p-azul: #0A2956;
+  --p-azul-2: #1E4A86;
+  --p-gris: #F4F6F8;
+  --p-borde: #E3E7EC;
+  --p-texto: #3B4A5E;
+  --p-texto-2: #5E6B7A;
+  --p-pildora: #EEF2F7;
+  --p-radio: 16px;
+  --p-radio-chico: 12px;
+  --p-hh: 56px;             /* alto del header */
+  --p-gutter: 20px;
+  --p-ancho: 1200px;
+  --p-banda: radial-gradient(120% 90% at 50% 0%, #1E4A86 0%, #0A2956 70%);
+}
+
+@media (min-width: 769px) {
+  :root { --p-hh: 72px; }
+}
+
+/* ── BASE DE LAS PÁGINAS NUEVAS ───────────────── */
+
+.p-nueva {
+  background: #fff;
+  color: var(--p-texto);
+}
+
+/* main.css empuja el primer bloque 110 px por el header de antes. */
+.p-nueva > main > *:first-child {
+  padding-top: 0;
+}
+
+.p-nueva main h1,
+.p-nueva main h2,
+.p-nueva main h3 {
+  font-family: var(--font-cuerpo);
+  color: var(--p-azul);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.p-contenedor {
+  width: 100%;
+  max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
+  margin: 0 auto;
+  padding: 0 var(--p-gutter);
+}
+
+.p-seccion {
+  padding: 48px 0;
+}
+
+.p-seccion--gris { background: var(--p-gris); }
+
+.p-seccion--azul {
+  background: var(--p-banda);
+  color: #fff;
+}
+
+.p-nueva .p-seccion--azul h2,
+.p-nueva .p-seccion--azul h3 { color: #fff; }
+
+.p-h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.p-bajada {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--p-texto-2);
+  margin: 0 0 20px;
+}
+
+.p-seccion--azul .p-bajada { color: rgba(255, 255, 255, 0.82); }
+
+.p-rotulo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--p-texto-2);
+  margin: 0 0 8px;
+}
+
+.p-rotulo--claro { color: rgba(255, 255, 255, 0.85); }
+
+.p-cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.p-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--p-azul);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* Etiqueta de público: la misma en home, listado y fichas. */
+.p-publico {
+  display: inline-block;
+  background: var(--p-pildora);
+  color: var(--p-azul);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+/* ── BOTONES ── píldoras de 48 px */
+
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--font-cuerpo);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
+}
+
+.p-btn:active { transform: scale(0.98); }
+.p-btn .icono { width: 1em; height: 1em; flex: none; }
+
+.p-btn--azul { background: var(--p-azul); color: #fff; }
+.p-btn--azul:hover { background: #123a73; color: #fff; }
+.p-btn--blanco { background: #fff; color: var(--p-azul); }
+.p-btn--blanco:hover { background: var(--p-pildora); color: var(--p-azul); }
+.p-btn--borde { background: #fff; color: var(--p-azul); border-color: var(--p-azul); }
+.p-btn--borde:hover { background: var(--p-pildora); }
+.p-btn--borde-claro { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+.p-btn--borde-claro:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.p-btn--chico { min-height: 40px; padding: 0 16px; font-size: 13px; }
+.p-btn--ancho { width: 100%; }
+
+/* ── HEADER (solo páginas nuevas) ─────────────── */
+
+.p-solo-nueva { display: none; }
+
+.p-nueva .p-solo-nueva { display: inline-flex; }
+
+.p-nueva .main-header {
+  height: var(--p-hh);
+  padding: 0 var(--p-gutter);
+  background: #fff;
+  box-shadow: none;
+  border-bottom: 1px solid var(--p-borde);
+  backdrop-filter: none;
+}
+
+.p-nueva .logo-container .logo-img,
+:root[data-scrolled] .p-nueva .logo-container .logo-img {
+  max-width: 54px !important;
+}
+
+.p-nueva .main-nav { padding: 0; margin-right: 24px; }
+.p-nueva .main-nav ul li a { font-size: 14px; font-weight: 400; color: var(--p-azul); padding: 8px 12px; }
+
+.p-nueva .cta-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  color: var(--p-azul);
+  border: 1.5px solid var(--p-azul);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.p-nueva .cta-header .icono { width: 14px; height: 14px; }
+.p-nueva .cta-header:hover { background: var(--p-pildora); }
+
+.p-nueva .menu-toggle { color: var(--p-azul); font-size: 1.5em; line-height: 1; }
+
+@media (min-width: 769px) {
+  /* «Inicio» sobra con el logo a la izquierda; las flechas, también. */
+  .p-nueva .main-nav > ul > li:first-child,
+  .p-nueva .main-nav .arrow-down { display: none; }
+  .p-nueva .main-header { padding: 0 max(var(--p-gutter), calc((100vw - 1320px) / 2)); }
+  .p-nueva .logo-container .logo-img,
+  :root[data-scrolled] .p-nueva .logo-container .logo-img { max-width: 68px !important; }
+}
+
+@media (max-width: 768px) {
+  .p-nueva .main-nav { top: var(--p-hh); margin-right: 0; }
+}
+
+/* Home: header transparente sobre el banner, blanco al scrollear. */
+.p-home .main-header { transition: background-color var(--dur-ui) ease, border-color var(--dur-ui) ease; }
+:root:not([data-scrolled]) .p-home .main-header {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+:root:not([data-scrolled]):not([data-menu-abierto]) .p-home .logo-img { filter: brightness(0) invert(1); }
+:root:not([data-scrolled]):not([data-menu-abierto]) .p-home .menu-toggle { color: #fff; }
+@media (min-width: 769px) {
+  :root:not([data-scrolled]) .p-home .main-nav > ul > li > a { color: #fff; }
+  :root:not([data-scrolled]) .p-home .cta-header { border-color: #fff; }
+}
+:root[data-menu-abierto] .p-home .main-header { background: #fff; }
+
+/* El flotante de WhatsApp: en la home aparece después del banner y en las
+   fichas se esconde mientras la barra fija está a la vista (propuesta.js). */
+.whatsapp-float { transition: opacity var(--dur-ui) ease, visibility var(--dur-ui); }
+.p-oculta-wa .whatsapp-float,
+.p-oculta-wa #backToTop {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ── FOOTER (todo el sitio) ───────────────────── */
+
+.pf-footer.main-footer {
+  background: var(--p-azul);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 48px 0 0;
+  margin: 0;
+}
+
+.pf-footer-inner {
+  max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
+  margin: 0 auto;
+  padding: 0 var(--p-gutter);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.pf-footer a { color: inherit; text-decoration: none; }
+.pf-footer a:hover { color: #fff; text-decoration: underline; }
+
+.pf-footer-logo {
+  display: block;
+  width: 96px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  margin-bottom: 12px;
+}
+
+.pf-footer-tagline {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #fff;
+  margin: 0 0 18px;
+}
+
+.pf-footer-redes { display: flex; gap: 10px; }
+
+.pf-footer-redes a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.pf-footer-redes a:hover { background: rgba(255, 255, 255, 0.1); text-decoration: none; }
+.pf-footer-redes .icono { width: 18px; height: 18px; }
+
+.pf-footer-titulo {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 10px;
+}
+
+.pf-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pf-footer-nav ul { list-style: none; margin: 0; padding: 0; }
+.pf-footer-nav li { margin: 0 0 4px; font-size: 15px; line-height: 1.45; }
+
+.pf-footer-contacto {
+  display: grid;
+  gap: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 24px;
+}
+
+.pf-footer-contacto p { margin: 0 0 4px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.pf-footer-contacto .pf-footer-titulo { font-size: 12px; margin-bottom: 10px; }
+.pf-footer-showrooms-esc { display: none; }
+
+.pf-footer-garantia { margin-top: 10px !important; }
+.pf-footer-garantia a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.pf-footer-legal {
+  max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
+  margin: 28px auto 0;
+  padding: 0 var(--p-gutter);
+}
+
+.pf-footer-legal p {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 20px 0 24px;
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (min-width: 1024px) {
+  .pf-footer.main-footer { padding-top: 56px; }
+  .pf-footer-inner {
+    grid-template-columns: 200px 1fr 220px;
+    gap: 48px;
+    align-items: start;
+  }
+  .pf-footer-tagline { font-size: 14px; }
+  .pf-footer-logo { width: 84px; }
+  .pf-footer-nav li, .pf-footer-contacto p { font-size: 13px; }
+  .pf-footer-titulo, .pf-footer-contacto .pf-footer-titulo { font-size: 10px; }
+  .pf-footer-contacto { border-top: 0; padding-top: 0; gap: 8px; }
+  .pf-footer-titulo--cel, .pf-footer-showrooms-cel { display: none; }
+  .pf-footer-showrooms-esc { display: block; margin-top: 8px !important; }
+  .pf-footer-legal p { font-size: 11px; }
+}
+
+/* ── SHOWROOM (home y fichas) ─────────────────── */
+
+.p-showroom {
+  position: relative;
+  background: var(--p-azul);
+  color: #fff;
+  overflow: hidden;
+}
+
+.p-showroom-fondo {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: 40% 50%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.p-showroom-inner {
+  max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
+  margin: 0 auto;
+  padding: 0 var(--p-gutter) 36px;
+  position: relative;
+  margin-top: -24px;
+}
+
+.p-nueva .p-showroom h2,
+.p-showroom h2 {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+.p-showroom-etiquetas {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.p-showroom-etiquetas li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.p-showroom-etiquetas .icono { width: 11px; height: 11px; }
+
+.p-showroom-botones { display: grid; gap: 10px; }
+.p-showroom-minis { display: none; }
+
+@media (min-width: 900px) {
+  .p-showroom { min-height: 620px; display: flex; align-items: center; }
+  .p-showroom-fondo {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-position: 50% 50%;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+  .p-showroom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(10, 41, 86, 0.82) 0%, rgba(10, 41, 86, 0.45) 45%, rgba(10, 41, 86, 0) 75%);
+  }
+  .p-showroom-inner {
+    z-index: 2;
+    width: 100%;
+    margin-top: 0;
+    padding-top: 64px;
+    padding-bottom: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    min-height: 620px;
+  }
+  .p-showroom-texto { align-self: center; }
+  .p-showroom h2 { font-size: 46px; }
+  .p-showroom-botones { display: flex; gap: 12px; }
+  .p-showroom-minis { display: flex; gap: 14px; align-self: flex-end; }
+  .p-showroom-minis figure {
+    margin: 0;
+    width: 220px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  }
+  .p-showroom-minis img { display: block; width: 100%; height: 124px; object-fit: cover; }
+  .p-showroom-minis figcaption { color: var(--p-azul); font-size: 12px; font-weight: 700; padding: 10px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-btn, .whatsapp-float, .main-header { transition: none !important; }
+}

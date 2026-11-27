@@ -34,6 +34,12 @@ module.exports = function (eleventyConfig) {
     }
   });
 
+  /* Servidor de `npm run serve`: escucha en todas las interfaces de la
+     compu (no fija host), así que desde un celular en la misma wifi se
+     entra con http://<IP-de-la-compu>:8080. `showAllHosts` solo hace que
+     al arrancar imprima también esa dirección con la IP, para copiarla. */
+  eleventyConfig.setServerOptions({ showAllHosts: true });
+
   // Passthrough: assets, imágenes y archivos estáticos de raíz
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("images");

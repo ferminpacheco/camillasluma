@@ -1,22 +1,36 @@
-<footer class="main-footer">
-  <div class="footer-inner">
+{#
+  FOOTER — compartido por todo el sitio (propuesta 2026-11).
 
-    <!-- Marca -->
-    <div class="footer-brand">
+  Columnas Camillas / Carritos / LUMA y Contacto + Showrooms.
+  En celular Contacto y Showrooms van uno debajo del otro: en 2 columnas el
+  mail se montaba sobre la columna de al lado.
+  Abajo NO lleva espacio extra: el lugar para la barra fija de las fichas lo
+  reserva la ficha (ver .pf-ficha en propuesta.css), no el footer.
+  Los dos botones de WhatsApp usan `whatsappLink`: main.js les agrega el
+  «Consulta #CODE» igual que a cualquier otro link a wa.me.
+#}
+<footer class="main-footer pf-footer">
+  <div class="pf-footer-inner">
+
+    <div class="pf-footer-marca">
       <img
-        src="/images/logo_luma_2.webp"
+        src="/images/logo_luma_3.webp"
         alt="LUMA Camillas Eléctricas"
-        class="footer-logo"
-        width="100"
+        class="pf-footer-logo"
+        width="120"
+        height="80"
         loading="lazy"
       >
-      <p class="footer-tagline">{{ site.tagline }}</p>
+      <p class="pf-footer-tagline">{{ site.tagline }}</p>
+      <div class="pf-footer-redes">
+        <a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de LUMA">{% icono "instagram" %}</a>
+        <a href="{{ whatsappLink }}" target="_blank" rel="noopener" aria-label="WhatsApp de LUMA" data-track="whatsapp_click">{% icono "whatsapp" %}</a>
+      </div>
     </div>
 
-    <!-- Navegación -->
-    <nav class="footer-nav" aria-label="Navegación del footer">
-      <div class="footer-nav-col">
-        <h4>Camillas</h4>
+    <nav class="pf-footer-nav" aria-label="Navegación del footer">
+      <div class="pf-footer-col">
+        <p class="pf-footer-titulo">Camillas</p>
         <ul>
           <li><a href="/camillas-electricas/">Ver todas</a></li>
           <li><a href="/camillas-electricas/premium/">Premium</a></li>
@@ -25,65 +39,44 @@
           <li><a href="/camillas-electricas/ginecologica/">Ginecológica</a></li>
         </ul>
       </div>
-      <div class="footer-nav-col">
-        <h4>Carritos</h4>
+      <div class="pf-footer-col">
+        <p class="pf-footer-titulo">Carritos</p>
         <ul>
           <li><a href="/carritos-auxiliares/">Ver todos</a></li>
           <li><a href="/carritos-auxiliares/luma-cart/">Luma Cart</a></li>
           <li><a href="/carritos-auxiliares/luma-tech/">Luma Tech</a></li>
         </ul>
       </div>
-      <div class="footer-nav-col">
-        <h4>LUMA</h4>
+      <div class="pf-footer-col">
+        <p class="pf-footer-titulo">LUMA</p>
         <ul>
           <li><a href="/luminarias/">Luminarias</a></li>
           <li><a href="/nosotros/">Nosotros</a></li>
           <li><a href="{{ site.garantia_url }}">Garantía</a></li>
           <li><a href="/nosotros/#showrooms">Showrooms</a></li>
           <li><a href="/blog/">Blog</a></li>
-          <li><a href="{{ whatsappLink }}" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </div>
     </nav>
 
-    <!-- Contacto / NAP -->
-    <div class="footer-contact">
-      <h4>Contacto</h4>
-      <p>
-        <a href="{{ whatsappLink }}" target="_blank" rel="noopener">
-          {{ site.whatsapp_numero }}
-        </a>
-      </p>
-      <p>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </p>
-      <p>Lun a Vie · 8 a 17 hs</p>
-
-      <div class="footer-contact-group">
-        <h4>Showrooms</h4>
-        <p>{{ site.showroom_palermo }}</p>
-        <p>{{ site.showroom_belgrano }}</p>
+    <div class="pf-footer-contacto">
+      <div class="pf-footer-bloque">
+        <p class="pf-footer-titulo">Contacto</p>
+        <p><a href="{{ whatsappLink }}" target="_blank" rel="noopener">{{ site.whatsapp_numero }}</a></p>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <p>Lun a Vie · 8 a 17 hs</p>
       </div>
-
-      <div class="footer-contact-group">
-        <h4>Garantía</h4>
-        <p>{{ site.garantia }}</p>
-        <p><a href="{{ site.garantia_url }}">Ver condiciones completas →</a></p>
-      </div>
-
-      <div class="footer-contact-group">
-        <h4>Seguinos</h4>
-        <p>
-          <a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener noreferrer">
-            {% icono "instagram" %} @{{ site.instagram }}
-          </a>
-        </p>
+      <div class="pf-footer-bloque">
+        <p class="pf-footer-titulo pf-footer-titulo--cel">Showrooms</p>
+        <p class="pf-footer-showrooms-cel">{{ site.showroom_palermo }}<br>{{ site.showroom_belgrano }}</p>
+        <p class="pf-footer-showrooms-esc">Showrooms en Palermo y Belgrano, CABA</p>
+        <p class="pf-footer-garantia"><a href="{{ site.garantia_url }}">Garantía oficial {{ site.garantia_meses }} meses →</a></p>
       </div>
     </div>
 
   </div>
 
-  <div class="footer-legal">
-    <p class="copyright">&copy; 2026 {{ site.nombre }}. Todos los derechos reservados.</p>
+  <div class="pf-footer-legal">
+    <p>&copy; 2026 {{ site.nombre }}. Todos los derechos reservados.</p>
   </div>
 </footer>

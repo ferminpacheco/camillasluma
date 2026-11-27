@@ -1,0 +1,52 @@
+{#
+  SHOWROOM — banda compartida por la home y las 4 fichas (propuesta 2026-11).
+
+  Celular: foto arriba (300 px) fundida en azul; abajo, sobre el azul,
+  rótulo + H2 sin descripción, etiquetas y los dos botones.
+  Escritorio: foto a todo el ancho (620 px) con degradé azul a la izquierda,
+  texto a la izquierda y dos miniaturas de los showrooms reales abajo a la
+  derecha.
+
+  Medición: «Agendá una visita al showroom» mantiene su recorrido actual
+  (/nosotros/#showrooms, convierte 25 %). «Consultar por WhatsApp» es el
+  link wa.me de la página: main.js le agrega el «Consulta #CODE».
+  La foto de fondo es un <img> real (no fondo CSS), lazy.
+#}
+<section class="p-showroom" id="showroom" aria-labelledby="p-showroom-titulo">
+  <img
+    class="p-showroom-fondo"
+    src="/images/banner-camillas-electricas.webp"
+    srcset="/images/banner-camillas-electricas-800.webp 800w, /images/banner-camillas-electricas.webp 1600w"
+    sizes="100vw"
+    alt="Camillas eléctricas LUMA en un consultorio iluminado"
+    width="1600"
+    height="900"
+    loading="lazy"
+    decoding="async"
+  >
+  <div class="p-showroom-inner">
+    <div class="p-showroom-texto">
+      <p class="p-rotulo p-rotulo--claro">Showrooms en CABA</p>
+      <h2 id="p-showroom-titulo">Vení a probarla</h2>
+      <ul class="p-showroom-etiquetas">
+        <li>{% icono "map-marker-alt" %} Palermo</li>
+        <li>{% icono "map-marker-alt" %} Belgrano</li>
+        <li>Con turno previo</li>
+      </ul>
+      <div class="p-showroom-botones">
+        <a href="/nosotros/#showrooms" class="p-btn p-btn--blanco" data-track="showroom_click">{% icono "calendar-check" %} Agendá una visita al showroom</a>
+        <a href="{{ whatsappLink }}" class="p-btn p-btn--borde-claro" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Consultar por WhatsApp</a>
+      </div>
+    </div>
+    <div class="p-showroom-minis" aria-hidden="false">
+      <figure>
+        <img src="/images/showroom-palermo.webp" alt="Showroom LUMA en Palermo, CABA" width="1600" height="900" loading="lazy" decoding="async">
+        <figcaption>Showroom Palermo</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/showroom-belgrano.webp" alt="Showroom LUMA en Belgrano, CABA" width="1600" height="900" loading="lazy" decoding="async">
+        <figcaption>Showroom Belgrano</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -119,6 +119,11 @@
   <!-- Estilos LUMA -->
   <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | asset }}">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | asset }}">
+  {# Propuesta 2026-11: estilos del footer nuevo (todo el sitio) y de las
+     páginas rediseñadas (home, todas las camillas y las 4 fichas), que
+     llevan `bodyClass: "p-nueva"` en el front matter. Va después de
+     main.css para pisarlo sin !important. #}
+  <link rel="stylesheet" href="{{ '/assets/css/propuesta.css' | asset }}">
 
   <!-- Schema global: Organization + WebSite (+ WebPage si la página lo pide) -->
   <script type="application/ld+json">
@@ -193,7 +198,7 @@
   }
   </script>
 </head>
-<body data-wa-codigo="{{ page.url | codigoWa }}">
+<body data-wa-codigo="{{ page.url | codigoWa }}"{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PC8NP4ZV"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -217,5 +222,8 @@
   </button>
 
   <script src="{{ '/assets/js/main.js' | asset }}" defer></script>
+  {# Después de main.js (los dos con defer respetan el orden): main.js ya
+     le agregó el «Consulta #CODE» a todos los links a wa.me. #}
+  <script src="{{ '/assets/js/propuesta.js' | asset }}" defer></script>
 </body>
 </html>
