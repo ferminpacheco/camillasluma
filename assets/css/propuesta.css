@@ -188,7 +188,6 @@
 .p-nueva .main-nav ul li a { font-size: 14px; font-weight: 400; color: var(--p-azul); padding: 8px 12px; }
 
 .p-nueva .cta-header {
-  display: inline-flex;
   align-items: center;
   gap: 6px;
   background: #fff;
@@ -206,6 +205,7 @@
 .p-nueva .menu-toggle { color: var(--p-azul); font-size: 1.5em; line-height: 1; }
 
 @media (min-width: 769px) {
+  .p-nueva .cta-header { display: inline-flex; }
   /* «Inicio» sobra con el logo a la izquierda; las flechas, también. */
   .p-nueva .main-nav > ul > li:first-child,
   .p-nueva .main-nav .arrow-down { display: none; }
@@ -231,6 +231,7 @@
   :root:not([data-scrolled]) .p-home .cta-header { border-color: #fff; }
 }
 :root[data-menu-abierto] .p-home .main-header { background: #fff; }
+:root[data-scrolled] .p-nueva .main-header { background: #fff; box-shadow: none; padding-top: 0; padding-bottom: 0; }
 
 /* El flotante de WhatsApp: en la home aparece después del banner y en las
    fichas se esconde mientras la barra fija está a la vista (propuesta.js). */
@@ -466,4 +467,646 @@
 
 @media (prefers-reduced-motion: reduce) {
   .p-btn, .whatsapp-float, .main-header { transition: none !important; }
+}
+
+/* ── UTILIDADES ───────────────────────────────── */
+
+.p-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.p-circulo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--p-pildora);
+  color: var(--p-azul);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-circulo .icono { width: 17px; height: 17px; }
+.p-seccion--pegada { padding-top: 0; }
+.p-seccion--numeros { padding-top: 8px; }
+
+/* =============================================
+   FICHA (las 4 con el mismo template)
+   ============================================= */
+
+/* ── Primera pantalla: alto = 100svh − header ──
+   La foto toma lo que sobra; el bloque de compra tiene alto fijo
+   (nombre en una línea, categoría con 2 líneas reservadas, beneficios en
+   una línea cada uno). Así precio, beneficios, botones y la línea de
+   garantía caen siempre en el mismo lugar en las 4 fichas. */
+
+.p-ficha-hero {
+  margin-top: var(--p-hh);
+  height: calc(100vh - var(--p-hh));
+  height: calc(100svh - var(--p-hh));
+  min-height: 600px;
+}
+
+.p-ficha-hero-inner {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(180px, 1fr) auto;
+}
+
+.p-ficha-galeria { position: relative; min-height: 0; display: flex; flex-direction: column; }
+
+.p-ficha-foto {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--p-gris);
+}
+
+.p-ficha-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 320ms var(--ease-out), visibility 0s linear 320ms;
+}
+
+.p-ficha-slide.is-activa { opacity: 1; visibility: visible; transition: opacity 320ms var(--ease-out); }
+
+.p-ficha-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.p-ficha-flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--p-azul);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.p-ficha-flecha .icono { width: 14px; height: 14px; }
+.p-ficha-flecha--ant { left: 12px; }
+.p-ficha-flecha--sig { right: 12px; }
+
+.p-ficha-contador {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: #fff;
+  color: var(--p-azul);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.p-ficha-selector {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 8px 5px 14px;
+  max-width: calc(100% - 90px);
+}
+
+.p-ficha-selector-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--p-azul);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.p-ficha-color,
+.p-ficha-punto {
+  flex: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.p-ficha-color {
+  width: 26px;
+  height: 26px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px #c9d0d8;
+}
+
+.p-ficha-color.is-activo { box-shadow: inset 0 0 0 1px #c9d0d8, 0 0 0 2px #fff, 0 0 0 4px var(--p-azul); transform: scale(0.82); }
+
+.p-ficha-punto {
+  width: 8px;
+  height: 8px;
+  margin: 9px 3px;
+  background: #c9d0d8;
+}
+
+.p-ficha-punto.is-activo { background: var(--p-azul); }
+
+.p-ficha-minis { display: none; }
+
+/* Bloque de compra */
+.p-ficha-compra {
+  padding: 16px var(--p-gutter) 14px;
+  background: #fff;
+}
+
+.p-ficha-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-texto-2);
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p-nueva .p-ficha-h1 { margin: 0; font-weight: 700; line-height: 1.15; }
+
+.p-ficha-nombre {
+  display: block;
+  font-size: min(30px, 8vw);
+  white-space: nowrap;
+}
+
+.p-ficha-cat {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 2.7em;          /* 2 líneas reservadas, aunque use 1 */
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--p-texto-2);
+}
+
+.p-ficha-precio {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.p-ficha-precio strong { font-size: 22px; color: var(--p-azul); font-weight: 700; }
+.p-ficha-precio span { font-size: 12px; color: var(--p-texto-2); overflow: hidden; text-overflow: ellipsis; }
+
+.p-ficha-beneficios { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+
+.p-ficha-beneficios li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--p-texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p-ficha-beneficio-icono {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--p-pildora);
+  color: var(--p-azul);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-ficha-beneficio-icono .icono { width: 13px; height: 13px; }
+
+.p-ficha-botones { display: grid; gap: 8px; }
+.p-ficha-botones .p-btn { min-height: 46px; }
+
+.p-ficha-garantia-cel {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--p-texto-2);
+  white-space: nowrap;
+}
+
+.p-ficha-garantia-cel span { display: inline-flex; align-items: center; gap: 6px; }
+.p-ficha-garantia-cel .icono { width: 13px; height: 13px; color: var(--p-azul); }
+.p-ficha-garantia-esc { display: none; }
+
+/* Pantallas muy bajas: se achica un poco el bloque para que la foto viva. */
+@media (max-width: 899px) and (max-height: 700px) {
+  .p-ficha-beneficios { gap: 2px; }
+  .p-ficha-beneficio-icono { width: 24px; height: 24px; }
+  .p-ficha-botones .p-btn { min-height: 42px; }
+}
+
+/* Escritorio */
+@media (min-width: 900px) {
+  .p-ficha-hero { min-height: 640px; }
+  .p-ficha-hero-inner {
+    max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
+    margin: 0 auto;
+    padding: 24px var(--p-gutter) 28px;
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: stretch;
+  }
+  .p-ficha-foto { border-radius: var(--p-radio); }
+  .p-ficha-flecha { display: inline-flex; }
+  .p-ficha-selector .p-ficha-punto { display: none; }
+  .p-ficha-minis { display: flex; gap: 12px; margin-top: 12px; flex: none; }
+  .p-ficha-mini {
+    width: 86px;
+    height: 86px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    padding: 0;
+    cursor: pointer;
+    background: var(--p-gris);
+  }
+  .p-ficha-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .p-ficha-mini.is-activo { border-color: var(--p-azul); }
+  .p-ficha-compra {
+    padding: 4px 0 0;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--p-hh) + 24px);
+  }
+  .p-ficha-nombre { font-size: 42px; }
+  .p-ficha-cat { font-size: 18px; }
+  .p-ficha-precio { margin: 14px 0 18px; }
+  .p-ficha-precio strong { font-size: 28px; }
+  .p-ficha-precio span { font-size: 13px; }
+  .p-ficha-beneficios { gap: 10px; margin-bottom: 22px; }
+  .p-ficha-beneficio-icono { width: 32px; height: 32px; }
+  .p-ficha-botones { gap: 10px; }
+  .p-ficha-botones .p-btn { border-radius: 10px; min-height: 50px; }
+  .p-ficha-garantia-cel { display: none; }
+  .p-ficha-garantia-esc {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--p-borde);
+    font-size: 13px;
+    color: var(--p-texto-2);
+  }
+  .p-ficha-garantia-esc li { display: flex; align-items: center; gap: 10px; }
+  .p-ficha-garantia-esc .icono { width: 13px; height: 13px; color: var(--p-azul); flex: none; }
+}
+
+/* ── Barra fija ── */
+.p-barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  background: #fff;
+  border-top: 1px solid var(--p-borde);
+  box-shadow: 0 -6px 20px rgba(10, 41, 86, 0.08);
+  transform: translateY(110%);
+  visibility: hidden;
+  transition: transform var(--dur-ui) var(--ease-out), visibility 0s linear var(--dur-ui);
+}
+
+.p-barra.is-visible { transform: none; visibility: visible; transition: transform var(--dur-ui) var(--ease-out); }
+
+.p-barra-inner {
+  max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
+  margin: 0 auto;
+  padding: 10px var(--p-gutter) calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.p-barra-texto { display: grid; line-height: 1.25; min-width: 0; }
+.p-barra-texto strong { color: var(--p-azul); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-barra-texto span { color: var(--p-texto-2); font-size: 13px; white-space: nowrap; }
+.p-barra .p-btn { flex: none; }
+
+/* ── Cruce a la Gold (solo Premium): banda a todo el ancho ── */
+.p-cruce {
+  display: block;
+  background: var(--p-banda);
+  color: #fff;
+  text-decoration: none;
+}
+
+.p-cruce:hover { color: #fff; }
+
+.p-cruce-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.p-cruce-img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; flex: none; }
+.p-cruce-texto { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.p-cruce-texto strong { font-size: 16px; }
+.p-cruce-texto span { font-size: 13px; color: rgba(255, 255, 255, 0.85); }
+.p-cruce-cta { display: none; }
+.p-cruce-flecha .icono { width: 16px; height: 16px; }
+
+@media (min-width: 900px) {
+  .p-cruce-inner { padding-top: 20px; padding-bottom: 20px; gap: 18px; }
+  .p-cruce-img { width: 88px; height: 88px; }
+  .p-cruce-texto strong { font-size: 20px; }
+  .p-cruce-texto span { font-size: 14px; }
+  .p-cruce-cta {
+    display: inline-flex;
+    background: #fff;
+    color: var(--p-azul);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 10px 20px;
+  }
+  .p-cruce-flecha { display: none; }
+}
+
+/* ── Para quién es ── */
+.p-usos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+.p-uso {
+  background: var(--p-gris);
+  border-radius: 14px;
+  padding: 16px 14px;
+}
+
+.p-uso-icono { color: var(--p-azul); display: block; margin-bottom: 10px; }
+.p-uso-icono .icono { width: 22px; height: 22px; }
+.p-nueva .p-uso h3 { font-size: 15px; line-height: 1.3; margin: 0 0 4px; }
+.p-uso p { font-size: 13px; line-height: 1.45; color: var(--p-texto); margin: 0; }
+
+/* ── Qué incluye ── */
+.p-incluye {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--p-borde);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.p-incluye li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+}
+
+.p-incluye li + li { border-top: 1px solid var(--p-borde); }
+.p-incluye strong { display: block; color: var(--p-azul); font-size: 15px; }
+.p-incluye strong + span { display: block; font-size: 13px; color: var(--p-texto); line-height: 1.4; }
+
+/* ── Números ── */
+.p-numeros { display: grid; gap: 14px; }
+.p-numeros-foto img { width: 100%; height: auto; aspect-ratio: 1 / 0.82; object-fit: cover; border-radius: var(--p-radio); display: block; }
+.p-numeros-datos .p-h2 { order: -1; }
+.p-numeros-grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+.p-numeros-grilla li {
+  background: var(--p-gris);
+  border-radius: 12px;
+  padding: 12px 6px;
+  text-align: center;
+  display: grid;
+  gap: 2px;
+}
+
+.p-numeros-grilla strong { color: var(--p-azul); font-size: 18px; font-weight: 700; line-height: 1.2; }
+.p-numeros-grilla span { font-size: 12px; line-height: 1.3; color: var(--p-texto-2); }
+.p-numeros-nota { font-size: 13px; color: var(--p-texto-2); margin: 12px 0 0; line-height: 1.5; }
+
+/* En celular el título va arriba de la foto. */
+@media (max-width: 899px) {
+  .p-numeros { display: flex; flex-direction: column; }
+  .p-numeros-datos { display: contents; }
+  .p-numeros-datos .p-h2 { order: 0; }
+  .p-numeros-foto { order: 1; }
+  .p-numeros-grilla { order: 2; }
+  .p-numeros-nota { order: 3; margin-top: -2px; }
+}
+
+/* ── Consultorios reales (home y fichas) ── */
+.p-consultorios.galeria-clientes {
+  background: var(--p-banda);
+  padding: 44px 0 40px;
+  --galeria-gap: 12px;
+}
+
+.p-consultorios .p-h2 { color: #fff; }
+.p-consultorios .p-bajada { color: rgba(255, 255, 255, 0.85); margin-bottom: 18px; }
+.p-consultorios .galeria-clientes-track { padding: 0 var(--p-gutter); gap: 12px; }
+.p-consultorios.is-marquee .galeria-clientes-track { padding: 0; }
+.p-consultorio { flex: none; }
+
+.p-consultorio figure {
+  position: relative;
+  margin: 0;
+  width: 220px;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.p-consultorio img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.p-consultorio figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 12px 12px;
+  background: linear-gradient(to top, rgba(6, 22, 48, 0.88) 0%, rgba(6, 22, 48, 0.55) 55%, rgba(6, 22, 48, 0) 100%);
+  display: grid;
+  gap: 2px;
+  color: #fff;
+}
+
+.p-consultorio-modelo { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+.p-consultorio q { font-size: 13px; font-style: italic; line-height: 1.35; }
+.p-consultorio strong { font-size: 14px; line-height: 1.25; }
+.p-consultorio-lugar { display: flex; gap: 5px; align-items: baseline; font-size: 11px; color: rgba(255, 255, 255, 0.88); line-height: 1.35; }
+.p-consultorio-lugar .icono { width: 9px; height: 11px; flex: none; }
+
+@media (min-width: 900px) {
+  .p-consultorios.galeria-clientes { padding: 56px 0; }
+  .p-consultorio figure { width: 270px; aspect-ratio: 1 / 1.33; }
+}
+
+/* ── Ficha técnica ── */
+.p-specs { display: grid; gap: 0; border-top: 1px solid var(--p-borde); }
+.p-spec { border-bottom: 1px solid var(--p-borde); }
+
+.p-spec summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.p-spec summary::-webkit-details-marker { display: none; }
+.p-spec summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--p-azul); font-weight: 400; }
+.p-spec[open] summary::after { content: "−"; }
+.p-nueva .p-spec h3 { font-size: 16px; margin: 0; }
+.p-spec dl { margin: 0 0 12px; }
+.p-spec dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #eef1f4; font-size: 14px; }
+.p-spec dt { color: var(--p-texto-2); }
+.p-spec dd { margin: 0; color: var(--p-azul); text-align: right; }
+.p-specs-nota { font-size: 12px; color: var(--p-texto-2); margin: 14px 0 0; }
+
+@media (min-width: 900px) {
+  .p-specs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 0; align-items: start; }
+  .p-specs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-spec { border: 1px solid var(--p-borde); border-radius: 14px; padding: 4px 18px 8px; }
+  .p-spec summary { cursor: default; padding: 14px 0 10px; pointer-events: none; }
+  .p-spec summary::after { display: none; }
+  .p-nueva .p-spec h3 { font-size: 15px; }
+  .p-spec dl div { font-size: 13px; }
+}
+
+/* ── Pago, envío y garantía ── */
+.p-pago {
+  list-style: none;
+  margin: 0;
+  padding: 6px 16px;
+  border: 1px solid var(--p-borde);
+  border-radius: 14px;
+}
+
+.p-pago li { display: flex; gap: 14px; padding: 14px 0; font-size: 14px; line-height: 1.5; color: var(--p-texto); }
+.p-pago li + li { border-top: 1px solid var(--p-borde); }
+.p-pago .icono { width: 20px; height: 20px; color: var(--p-azul); flex: none; margin-top: 2px; }
+.p-pago strong { color: var(--p-azul); }
+.p-pago a { color: var(--p-azul); font-weight: 700; }
+
+@media (min-width: 900px) {
+  .p-pago { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border: 0; padding: 0; }
+  .p-pago--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .p-pago li { border: 1px solid var(--p-borde) !important; border-radius: 14px; padding: 18px; font-size: 13px; }
+}
+
+/* ── Preguntas frecuentes ── */
+.p-faq-inner { max-width: 820px; }
+.p-faq .p-h2 { margin-bottom: 12px; }
+.p-faq-item { border-bottom: 1px solid var(--p-borde); }
+
+.p-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--p-azul);
+  line-height: 1.35;
+}
+
+.p-faq-item summary::-webkit-details-marker { display: none; }
+.p-faq-item summary::after { content: "+"; font-size: 22px; line-height: 1; font-weight: 400; flex: none; }
+.p-faq-item[open] summary::after { content: "−"; }
+.p-faq-respuesta { padding: 0 0 16px; font-size: 15px; line-height: 1.6; color: var(--p-texto); }
+.p-faq-respuesta p { margin: 0; }
+.p-faq-respuesta a { color: var(--p-azul); font-weight: 600; }
+
+@media (min-width: 900px) {
+  .p-faq-item summary { font-size: 14px; padding: 14px 0; }
+  .p-faq-respuesta { font-size: 14px; }
+}
+
+/* ── Completá tu cabina ── */
+.p-relacionados {
+  list-style: none;
+  margin: 0 calc(-1 * var(--p-gutter));
+  padding: 0 var(--p-gutter);
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--p-gutter);
+  scrollbar-width: none;
+}
+
+.p-relacionados > li { flex: 0 0 42%; }
+.p-relacionados::after { content: ""; flex: 0 0 1px; }
+
+.p-relacionados::-webkit-scrollbar { display: none; }
+.p-relacionados li { scroll-snap-align: start; }
+.p-relacionados a { display: grid; gap: 2px; text-decoration: none; }
+.p-relacionados img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; margin-bottom: 8px; background: var(--p-gris); height: auto; }
+.p-relacionados strong { color: var(--p-azul); font-size: 15px; }
+.p-relacionados span { color: var(--p-texto-2); font-size: 13px; }
+
+@media (min-width: 900px) {
+  .p-relacionados { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; }
+  .p-relacionados::after { display: none; }
+  .p-relacionados img { aspect-ratio: 4 / 3; }
+}
+
+/* ── Secciones de la ficha en escritorio ── */
+@media (min-width: 900px) {
+  .p-seccion { padding: 64px 0; }
+  .p-seccion--pegada { padding-top: 0; }
+  .p-seccion--numeros { padding-top: 0; }
+  .p-h2 { font-size: 30px; margin-bottom: 10px; }
+  .p-bajada { font-size: 15px; margin-bottom: 24px; }
+  .p-usos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .p-uso { padding: 22px 20px 26px; }
+  .p-incluye { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; border: 0; overflow: visible; }
+  .p-incluye li { border: 1px solid var(--p-borde) !important; border-radius: 14px; align-items: flex-start; padding: 18px 16px; }
+  .p-numeros { grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .p-numeros-foto img { aspect-ratio: 4 / 3; }
+  .p-numeros-grilla { gap: 10px; }
+  .p-numeros-grilla li { padding: 18px 8px; }
+  .p-numeros-grilla strong { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-ficha-slide, .p-ficha-slide.is-activa, .p-barra, .p-barra.is-visible { transition: none; }
 }

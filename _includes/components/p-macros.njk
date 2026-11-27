@@ -1,0 +1,22 @@
+{#
+  Macros de la propuesta 2026-11.
+  Uso:  {% from "components/p-macros.njk" import pimg with context %}
+
+  pimg(src, alt, sizes, clase, prioridad)
+    <img> con width/height reales y el srcset de las variantes que existan
+    (_data/imagenesInfo.js). prioridad = "alta" → eager + fetchpriority=high
+    (la foto principal de la página: .eleventy.js le arma el preload);
+    cualquier otro valor → lazy.
+#}
+{% macro pimg(src, alt, sizes = "100vw", clase = "", prioridad = "") -%}
+{%- set inf = imagenesInfo[src] -%}
+<img src="{{ src }}"{% if inf and inf.srcset %} srcset="{{ inf.srcset }}" sizes="{{ sizes }}"{% endif %} alt="{{ alt }}"{% if clase %} class="{{ clase }}"{% endif %}{% if inf %} width="{{ inf.w }}" height="{{ inf.h }}"{% endif %}{% if prioridad == "alta" %} fetchpriority="high" loading="eager"{% elif prioridad == "eager" %} loading="eager"{% else %} loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}
+
+{#
+  pprecio(texto, nota) — precio de las fichas y tarjetas.
+  Con `mostrar_precios` apagado en site.json sale «Precio a consultar».
+#}
+{% macro pprecio(texto, clase = "") -%}
+{%- if site.mostrar_precios -%}{{ texto }}{%- else -%}Precio a consultar{%- endif -%}
+{%- endmacro %}

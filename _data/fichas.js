@@ -1,0 +1,302 @@
+/* =============================================
+   LUMA — Datos de las 4 fichas de camillas (propuesta 2026-11)
+
+   UNA sola fuente para el template components/p-ficha.njk. Cada ficha
+   (camillas-electricas/<modelo>/index.njk) declara `ficha: "<clave>"` y el
+   template saca de acá todo lo que se ve. Lo que NO vive acá: title,
+   description, canonical, schemaProduct y `faqs` (siguen en el front
+   matter de cada página, que es de donde salen el <head> y el schema).
+
+   Textos del apéndice A del pedido (Tarsán, 27/11/2026).
+   [A confirmar con LUMA] = dato pendiente: queda visible entre corchetes,
+   no se inventa.
+
+   PRECIOS: `precio` es un NÚMERO DE PRUEBA para la demo del 30/11 (pedido
+   de Tomy). Antes de publicar va el precio real confirmado por LUMA, o se
+   apaga `mostrar_precios` en site.json y vuelve «Precio a consultar».
+   El precio NO va al schema Product hasta que LUMA lo confirme.
+
+   STOCK: «Stock real en Argentina» sale solo con `mostrarStock: true`.
+   Apagado hasta que LUMA confirme que se puede comunicar.
+   ============================================= */
+
+const PRECIO_PRUEBA = "USD 0.000";
+
+const R = {
+  premium: { name: "LUMA Premium", d: "Para estética", img: "/images/luma-premium/portada-luma-premium-blanca.webp", url: "/camillas-electricas/premium/", alt: "Camilla eléctrica LUMA Premium blanca" },
+  gold: { name: "LUMA Gold", d: "Con silla y Cart Gold", img: "/images/luma-gold/portada-luma-gold.webp", url: "/camillas-electricas/luma-gold/", alt: "Set LUMA Gold: camilla dorada, silla y LUMA Cart Gold" },
+  one: { name: "LUMA One", d: "Para estética", img: "/images/luma-one/luma-one-1.webp", url: "/camillas-electricas/one/", alt: "Camilla eléctrica LUMA One" },
+  gine: { name: "LUMA Ginecológica", d: "Con botonera de pie", img: "/images/luma-ginecologica/luma-ginecologica-pie-01.webp", url: "/camillas-electricas/ginecologica/", alt: "Camilla ginecológica eléctrica LUMA" },
+  lum: { name: "Luminaria LED", d: "Aro que gira 360°", img: "/images/luma-luminarias/portada-luminaria-blanca.webp", url: "/luminarias/", alt: "Luminaria LED LUMA blanca" },
+  cart: { name: "LUMA Cart", d: "Carrito auxiliar", img: "/images/luma-cart/image-6.webp", url: "/carritos-auxiliares/luma-cart/", alt: "Carrito auxiliar LUMA Cart" },
+  tech: { name: "LUMA Tech", d: "Carrito para aparatología", img: "/images/luma-tech/luma-tech-1.webp", url: "/carritos-auxiliares/luma-tech/", alt: "Carrito para aparatología LUMA Tech" },
+};
+
+const sistemaPremium = [
+  { k: "Motores", v: "3 (altura, respaldo, apoyapiernas)" },
+  { k: "Empuje del motor", v: "6000 N, certificados CE" },
+  { k: "Control", v: "Remoto manual y botonera de pie" },
+  { k: "Carga máxima", v: "200 kg (sección central)" },
+  { k: "Respaldo y apoyapiernas", v: "0° a 90°" },
+  { k: "Recorrido de elevación", v: "12 cm" },
+  { k: "Alimentación", v: "AC 100–245 V · 50/65 Hz" },
+  { k: "Potencia máxima", v: "300 W" },
+];
+const dimPremium = [
+  { k: "Largo total", v: "190 cm" },
+  { k: "Ancho (camilla plana)", v: "71 cm" },
+  { k: "Rango de altura", v: "60 – 76 cm" },
+  { k: "Base (largo × ancho × alto)", v: "120 × 50 × 8 cm" },
+  { k: "Almohada", v: "44 × 31 cm" },
+  { k: "Cabecera / respaldo", v: "44 cm / 70 cm" },
+];
+const matPremium = [
+  { k: "Estructura interna", v: "Multilaminado, espuma y herrajes metálicos" },
+  { k: "Elevación", v: "Marco metálico" },
+  { k: "Tapizado", v: "Cuero PVC resistente a manchas" },
+  { k: "Relleno", v: "Espuma 4D de alta resiliencia" },
+  { k: "Colchón", v: "15 cm" },
+  { k: "Iluminación", v: "LED ambiental en la base" },
+];
+const numsPremium = [
+  { big: "3", small: "motores independientes" },
+  { big: "200 kg", small: "carga máxima" },
+  { big: "0°–90°", small: "respaldo y piernas" },
+  { big: "60–76", small: "cm de altura" },
+  { big: "190 × 71", small: "cm en posición plana" },
+  { big: "15 cm", small: "colchón espuma 4D" },
+];
+
+module.exports = {
+  premium: {
+    codigo: "premium",
+    name: "LUMA Premium",
+    cat: "Camilla eléctrica de 3 motores para estética",
+    eyebrow: "3 motores · Botonera de pie",
+    precio: PRECIO_PRUEBA,
+    precioNota: "+ IVA · o en pesos al oficial del día",
+    colores: true,
+    galeria: [
+      { label: "Blanco", hex: "#FFFFFF", img: "/images/luma-premium/portada-luma-premium-blanca.webp", alt: "Camilla para cosmetología y estética LUMA Premium, eléctrica, color blanco" },
+      { label: "Beige", hex: "#D8C7AE", img: "/images/luma-premium/portada-luma-premium-beige.webp", alt: "Camilla eléctrica LUMA Premium — color beige" },
+      { label: "Negro", hex: "#1A1A1A", img: "/images/luma-premium/portada-luma-premium-black.webp", alt: "Camilla eléctrica LUMA Premium — color negro" },
+    ],
+    beneficios: [
+      { icon: "bolt", t: "3 motores independientes" },
+      { icon: "shoe-prints", t: "Botonera de pie y control remoto" },
+      { icon: "sliders", t: "Sillón, semirreclinada o plana" },
+    ],
+    cruce: { img: "/images/luma-gold/portada-luma-gold.webp", alt: "Set LUMA Gold", title: "¿Buscás la versión dorada?", text: "Conocé la LUMA Gold, con silla y Cart Gold incluidos.", cta: "Ver la LUMA Gold", url: "/camillas-electricas/luma-gold/" },
+    usosSub: "Medicina estética, dermatología y centros de estética premium.",
+    usos: [
+      { icon: "spa", t: "Estética facial", d: "Sillón o semirreclinada para limpiezas, peelings y aparatología." },
+      { icon: "person", t: "Estética corporal", d: "Camilla plana de 190 cm para masajes y drenaje." },
+      { icon: "user-doctor", t: "Medicina estética y dermatología", d: "Sillón, semirreclinada o plana para procedimientos y controles de piel." },
+      { icon: "flask", t: "Cosmiatría", d: "Colchón de 15 cm con espuma 4D para sesiones largas." },
+    ],
+    incluye: [
+      { icon: "couch", t: "Camilla LUMA Premium", d: "3 motores, en blanco, beige o negro." },
+      { icon: "shoe-prints", t: "Botonera de pie", d: "Para moverla sin usar las manos." },
+      { icon: "hand-holding-droplet", t: "Control remoto manual", d: "Altura, respaldo y piernas desde la mano." },
+      { icon: "gem", t: "Cobertor de cristal", d: "Protege el tapizado entre paciente y paciente." },
+    ],
+    numerosImg: "/images/luma-premium/luma-premium-blanca-3.webp",
+    numerosAlt: "Base de la LUMA Premium con luz LED y botonera de pie",
+    numeros: numsPremium,
+    numerosNota: "Motores certificados CE de 6000 N · luz LED ambiental en la base · cobertor de cristal incluido.",
+    specs: [
+      { title: "Sistema eléctrico y capacidad", rows: sistemaPremium },
+      { title: "Dimensiones", rows: dimPremium },
+      { title: "Materiales y construcción", rows: matPremium.concat([{ k: "Incluye", v: "Cobertor de cristal" }]) },
+    ],
+    consultoriosFiltro: "premium",
+    relacionados: [R.gold, R.lum, R.cart],
+  },
+
+  gold: {
+    codigo: "gold",
+    name: "LUMA Gold",
+    cat: "Camilla eléctrica dorada de 3 motores con silla y carrito",
+    eyebrow: "Línea dorada · Set completo",
+    precio: PRECIO_PRUEBA,
+    precioNota: "+ IVA · precio del set a confirmar",
+    colores: false,
+    galeria: [
+      { label: "Set completo", img: "/images/luma-gold/portada-luma-gold.webp", alt: "Set LUMA Gold: camilla eléctrica de base dorada, silla profesional y carrito LUMA Cart Gold" },
+      { label: "Camilla", img: "/images/luma-gold/camilla-luma-gold-1.webp", alt: "Camilla eléctrica LUMA Gold con base dorada" },
+      { label: "Silla dorada", img: "/images/luma-gold/luma-silla-gold.webp", alt: "Silla profesional dorada del set LUMA Gold" },
+      { label: "Cart Gold", img: "/images/luma-cart-gold/luma-cart-gold-1.webp", alt: "Carrito auxiliar LUMA Cart Gold" },
+    ],
+    beneficios: [
+      { icon: "gem", t: "Incluye silla y LUMA Cart Gold" },
+      { icon: "shoe-prints", t: "Botonera de pie y control remoto" },
+      { icon: "sliders", t: "Sillón, semirreclinada o plana" },
+    ],
+    cruce: null,
+    usosSub: "Dermatólogos, cirujanos plásticos y médicos estéticos que quieren un consultorio de alta gama.",
+    usos: [
+      { icon: "user-doctor", t: "Medicina estética", d: "Sillón o semirreclinada para rellenos, toxina y aparatología." },
+      { icon: "flask", t: "Dermatología", d: "Camilla plana para procedimientos y controles de piel." },
+      { icon: "stethoscope", t: "Cirugía plástica", d: "Consultas y controles con la altura justa para trabajar." },
+      { icon: "gem", t: "Consultorios de alta gama", d: "El set dorado completo marca la diferencia desde la entrada." },
+    ],
+    incluye: [
+      { icon: "couch", t: "Camilla dorada", d: "3 motores, 3 modos de uso y cobertor de cristal." },
+      { icon: "chair", t: "Silla profesional dorada", d: "En el mismo acabado. No es un adicional." },
+      { icon: "dolly", t: "LUMA Cart Gold", d: "Carrito de tres niveles con cajón central." },
+      { icon: "shoe-prints", t: "Botonera de pie y control remoto", d: "Para moverla sin usar las manos." },
+    ],
+    numerosImg: "/images/luma-gold/camilla-luma-gold-2.webp",
+    numerosAlt: "Base dorada de la camilla LUMA Gold con botonera",
+    numeros: numsPremium,
+    numerosNota: "Misma camilla que la Premium: motores certificados CE de 6000 N, luz LED en la base y cobertor de cristal.",
+    specs: [
+      { title: "Sistema eléctrico y capacidad", rows: sistemaPremium },
+      { title: "Dimensiones", rows: dimPremium },
+      { title: "Materiales y construcción", rows: matPremium.concat([{ k: "Incluye", v: "Silla dorada, Cart Gold y cobertor" }]) },
+    ],
+    consultoriosFiltro: "todas",
+    relacionados: [R.premium, R.lum, R.tech],
+  },
+
+  one: {
+    codigo: "one",
+    name: "LUMA One",
+    cat: "Camilla eléctrica de 3 motores para estética y cosmetología",
+    eyebrow: "Estética · La eléctrica de entrada",
+    precio: PRECIO_PRUEBA,
+    precioNota: "+ IVA · o en pesos al oficial del día",
+    colores: false,
+    galeria: [
+      { label: "En un centro de estética", img: "/images/galeria-clientes/02-one-cliente-01.webp", alt: "Camilla LUMA One beige con luz LED azul en la base, en un consultorio de estética" },
+      { label: "En cabina", img: "/images/luma-one/luma-one-7.webp", alt: "Camilla eléctrica LUMA One en una cabina de estética" },
+      { label: "Vista lateral", img: "/images/luma-one/luma-one-1.webp", alt: "Camilla eléctrica LUMA One de 3 motores, vista lateral" },
+      { label: "Posición sillón", img: "/images/luma-one/luma-one-2.webp", alt: "Camilla eléctrica LUMA One en posición sillón" },
+    ],
+    beneficios: [
+      { icon: "bolt", t: "3 motores con botonera de pie" },
+      { icon: "sliders", t: "Apoyapiernas partido y extensible" },
+      { icon: "lightbulb", t: "Base con luz LED" },
+    ],
+    cruce: null,
+    usosSub: "[A confirmar con LUMA] Centros de estética y cosmetólogas que pasan de una camilla fija a una eléctrica.",
+    usos: [
+      { icon: "spa", t: "Cosmetología facial", d: "Sillón o semirreclinada, con la altura justa para tu espalda." },
+      { icon: "wand-magic-sparkles", t: "Pestañas y cejas", d: "Cabezal y reposabrazos removibles para trabajar cerca." },
+      { icon: "gem", t: "Aparatología y faciales premium", d: "Altura y respaldo eléctricos para trabajar cómoda con cada equipo." },
+      { icon: "hand-holding-droplet", t: "Corporales", d: "Camilla plana de 185 cm para masajes y aparatología." },
+    ],
+    incluye: [
+      { icon: "couch", t: "Camilla LUMA One", d: "3 motores y luz LED en la base." },
+      { icon: "shoe-prints", t: "Botonera de pie y control remoto", d: "Para moverla sin usar las manos." },
+      { icon: "up-down", t: "Cabezal y reposabrazos", d: "Removibles, para trabajar más cerca." },
+      { icon: "gem", t: "Cobertor de cristal", d: "Protege el tapizado entre paciente y paciente." },
+    ],
+    numerosImg: "/images/luma-one/luma-one-6.webp",
+    numerosAlt: "Base de la LUMA One con luz LED y botonera",
+    numeros: [
+      { big: "3", small: "motores" },
+      { big: "[200]", small: "kg de carga · confirmar" },
+      { big: "0°–90°", small: "respaldo y piernas" },
+      { big: "[60–80]", small: "cm de altura · confirmar" },
+      { big: "185 × 79", small: "cm extendida" },
+      { big: "222 cm", small: "con cabezal" },
+    ],
+    numerosNota: "Cabezal y reposabrazos removibles · apoyapiernas extensible · cobertor de cristal incluido.",
+    specs: [
+      { title: "Sistema eléctrico y regulación", rows: [
+        { k: "Motores", v: "3 (altura, respaldo, apoyapiernas)" },
+        { k: "Control", v: "Remoto manual y botonera de pie" },
+        { k: "Respaldo y apoyapiernas", v: "0° a 90°" },
+        { k: "Alimentación", v: "AC 100–130 V / 220–240 V" },
+        { k: "Potencia máxima", v: "300 W" },
+      ] },
+      { title: "Medidas y capacidad", rows: [
+        { k: "Carga máxima", v: "[200 kg · el manual dice 300]" },
+        { k: "Altura de la base", v: "[60 – 80 cm · el manual dice 57 – 79]" },
+        { k: "Largo extendida", v: "185 cm" },
+        { k: "Largo con cabezal y apoyapiernas", v: "222 cm" },
+        { k: "Ancho / con reposabrazos", v: "79 cm / 83 cm" },
+        { k: "Cabezal / apoyapiernas", v: "49 cm / 34 cm" },
+      ] },
+      { title: "Materiales y construcción", rows: [
+        { k: "Estructura interna", v: "Multilaminado, espuma y herrajes metálicos" },
+        { k: "Soporte / brazo", v: "Acero inoxidable" },
+        { k: "Base", v: "Carcasa de ABS" },
+      ] },
+    ],
+    consultoriosFiltro: "todas",
+    relacionados: [R.premium, R.cart, R.lum],
+  },
+
+  ginecologica: {
+    codigo: "ginecologica",
+    name: "LUMA Ginecológica",
+    cat: "Camilla ginecológica eléctrica de 3 motores",
+    eyebrow: "Botonera de pie · LED en la base",
+    precio: PRECIO_PRUEBA,
+    precioNota: "+ IVA · o en pesos al oficial del día",
+    colores: false,
+    galeria: [
+      { label: "En consultorio", img: "/images/luma-ginecologica/luma-ginecologica-pie-14.webp", alt: "Camilla ginecológica eléctrica LUMA en un consultorio" },
+      { label: "Con pierneras", img: "/images/luma-ginecologica/luma-ginecologica-pie-01.webp", alt: "Camilla ginecológica eléctrica LUMA con pierneras ajustables" },
+      { label: "Posición ginecológica", img: "/images/luma-ginecologica/luma-ginecologica-pie-04.webp", alt: "Camilla ginecológica LUMA en posición ginecológica" },
+      { label: "Botonera de pie", img: "/images/luma-ginecologica/luma-ginecologica-pie-08.webp", alt: "Botonera de pie integrada en la base de la camilla ginecológica LUMA" },
+    ],
+    beneficios: [
+      { icon: "shoe-prints", t: "Botonera de pie: manos libres" },
+      { icon: "up-down", t: "Pierneras removibles: doble uso" },
+      { icon: "lightbulb", t: "Luz LED integrada en la base" },
+    ],
+    cruce: null,
+    usosSub: "Ginecólogos, tocoginecólogos, urólogos y profesionales de estética íntima.",
+    usos: [
+      { icon: "stethoscope", t: "Controles ginecológicos", d: "Examen, PAP y controles de rutina con pierneras." },
+      { icon: "shoe-prints", t: "Colposcopía", d: "Ajustás la altura con el pie sin soltar el instrumental." },
+      { icon: "spa", t: "Estética íntima", d: "La paciente cómoda y la altura justa para trabajar." },
+      { icon: "user-doctor", t: "Consultas generales", d: "Sin pierneras funciona como camilla de 3 motores." },
+    ],
+    incluye: [
+      { icon: "couch", t: "Camilla LUMA Ginecológica", d: "3 motores y luz LED en la base." },
+      { icon: "up-down", t: "Pierneras", d: "Ajustables y removibles: doble uso." },
+      { icon: "shoe-prints", t: "Botonera de pie y control de mano", d: "Para moverla sin soltar el instrumental." },
+      { icon: "clipboard-check", t: "Bandeja y reposabrazos", d: "Bandeja extraíble y reposabrazos removibles." },
+    ],
+    numerosImg: "/images/luma-ginecologica/luma-ginecologica-pie-08.webp",
+    numerosAlt: "Botonera de pie de la LUMA Ginecológica",
+    numeros: [
+      { big: "3", small: "motores" },
+      { big: "200 kg", small: "carga máxima" },
+      { big: "60–83", small: "cm de altura" },
+      { big: "189 × 60", small: "cm de largo y ancho" },
+      { big: "11 cm", small: "colchón" },
+      { big: "2 en 1", small: "ginecológica y estándar" },
+    ],
+    numerosNota: "Bandeja extraíble · reposabrazos removibles · control de mano incluido · tapizado de grado médico.",
+    specs: [
+      { title: "Sistema eléctrico y capacidad", rows: [
+        { k: "Motores", v: "3 (altura, respaldo, apoyapiernas)" },
+        { k: "Control", v: "Botonera de pie y control de mano" },
+        { k: "Carga máxima", v: "200 kg" },
+        { k: "Altura regulable", v: "60 – 83 cm" },
+        { k: "Pierneras", v: "Ajustables y removibles" },
+        { k: "Bandeja", v: "Extraíble" },
+        { k: "Reposabrazos", v: "Removibles" },
+        { k: "Iluminación", v: "LED integrada en la base" },
+      ] },
+      { title: "Dimensiones", rows: [
+        { k: "Largo total", v: "189 cm" },
+        { k: "Ancho", v: "60 cm" },
+        { k: "Colchón", v: "11 cm" },
+        { k: "Cabezal", v: "47 × 28 cm" },
+        { k: "Reposabrazos", v: "58 × 11 cm" },
+        { k: "Base", v: "97 × 53 cm" },
+      ] },
+    ],
+    consultoriosFiltro: "ginecologica",
+    relacionados: [R.one, R.tech, R.lum],
+  },
+
+  // Bloque «Pago, envío y garantía» (igual en las 4).
+  mostrarStock: false,
+};

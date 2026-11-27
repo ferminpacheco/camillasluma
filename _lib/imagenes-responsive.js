@@ -29,6 +29,12 @@ const FICHAS = [
   "luminarias/index.njk",
 ];
 const ANCHOS_HERO = [480, 640];
+const DATOS_PROPUESTA = [
+  "_data/fichas.js",
+  "_data/propuestaHome.js",
+  "_data/propuestaCamillas.js",
+  "_data/consultorios.js",
+];
 const FONDOS_HUB = [
   ["images/banner-camillas-electricas.webp", 800],
   ["images/banner-carritos-1.webp", 800],
@@ -53,6 +59,15 @@ async function main() {
     const hero = html.match(/<section class="producto-hero">[\s\S]*?<\/section>/);
     if (!hero) continue;
     for (const m of hero[0].matchAll(/src="\/(images\/[^"]+\.webp)"/g)) fotos.add(m[1]);
+  }
+  /* Propuesta 2026-11: las páginas nuevas toman las fotos de los archivos
+     de datos (fichas, home, listado), no del HTML. Toda ruta /images/*.webp
+     que aparezca ahí también recibe sus versiones de 480 y 640. */
+  for (const datos of DATOS_PROPUESTA) {
+    const archivo = path.join(RAIZ, datos);
+    if (!fs.existsSync(archivo)) continue;
+    const texto = fs.readFileSync(archivo, "utf8");
+    for (const m of texto.matchAll(/["'\/](images\/[^"'\s]+\.webp)/g)) fotos.add(m[1]);
   }
   for (const foto of fotos) for (const ancho of ANCHOS_HERO) await generar(foto, ancho);
   for (const [fondo, ancho] of FONDOS_HUB) await generar(fondo, ancho);
