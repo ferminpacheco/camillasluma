@@ -1,5 +1,8 @@
 ---
 layout: hub.njk
+# Propuesta 2026-11: datos en _data/propuestaCamillas.js. La foto del hero es
+# un <img> con fetchpriority (el preload lo arma .eleventy.js).
+bodyClass: "p-nueva p-hub-camillas"
 title: "Camillas Eléctricas para Estética y Consultorios | LUMA"
 description: "Línea completa de camillas eléctricas de 3 motores: Premium, Gold, One y Ginecológica. Diseño premium, garantía oficial, envíos a todo el país."
 canonical: "https://camillasluma.com/camillas-electricas/"
@@ -35,273 +38,173 @@ faqs:
   - q: "¿Puedo ver y probar la camilla antes de comprarla?"
     a: |
       <p>Sí. LUMA tiene dos showrooms en CABA —en Palermo y Belgrano— donde podés probar los modelos con turno previo. Es la forma que recomendamos para decidir: verla en persona hace toda la diferencia. <a href="/nosotros/#showrooms">Agendá tu visita →</a></p>
-# Fondo del hero (imagen de CSS): se precarga desde base.njk.
-preloadFondo:
-  mobile: "/images/banner-camillas-electricas-800.webp"
-  desktop: "/images/banner-camillas-electricas.webp"
 ---
 
-<!-- HERO DE CATEGORÍA -->
-<section class="hub-hero hub-hero--camillas">
-  <div class="hub-hero-inner">
-    <h1>Camillas eléctricas premium para estética y consultorios</h1>
-    <p class="hub-bajada">Camillas eléctricas de 3 motores para consultorios médicos y centros de estética de toda Argentina. Cuatro modelos para dermatología, cirugía plástica, ginecología y medicina estética, con diseño minimalista y garantía oficial.</p>
-    <div class="cta-doble">
-      <a href="{{ whatsappLink }}" class="cta-button" target="_blank" rel="noopener">Pedí tu cotización</a>
-      <a href="/nosotros/#showrooms" class="cta-button-light">Ver en showroom</a>
+{% from "components/p-macros.njk" import pimg, pprecio with context %}
+{% set d = propuestaCamillas %}
+
+{# ── 1. HERO ── foto real (<img>); en celular 520 px con el degradé solo abajo. #}
+<section class="p-hub-hero">
+  {{ pimg("/images/banner-camillas-electricas.webp", "Camillas eléctricas LUMA en un consultorio: camilla premium y camilla ginecológica", "100vw", "p-hub-hero-img", "alta") }}
+  <div class="p-hub-hero-inner p-contenedor">
+    {% set migasClase = "p-migas" %}
+    {% include "components/breadcrumbs.njk" %}
+    {% set migasClase = undefined %}
+    <div class="p-hub-hero-texto">
+      <h1>Camillas eléctricas premium para estética y consultorios</h1>
+      <p>Cuatro modelos de 3 motores para consultorios médicos y centros de estética. Garantía oficial y envíos a todo el país.</p>
+      <div class="p-hub-hero-botones">
+        <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
+        <a href="/nosotros/#showrooms" class="p-btn p-btn--borde-claro" data-track="showroom_click">{% icono "calendar-check" %} Ver en showroom</a>
+      </div>
     </div>
   </div>
 </section>
 
-{# La ruta va después del banner, sobre el fondo de la página. #}
-{% set migasHub = true %}
-{% include "components/breadcrumbs.njk" %}
-
-<!-- INTRO DE CATEGORÍA -->
-<section class="hub-seccion">
-  <div class="hub-seccion-inner">
-    <h2>¿Qué hace diferente a una camilla eléctrica LUMA?</h2>
-    <p>Las camillas LUMA combinan tecnología de 3 motores independientes con un diseño minimalista y acabados premium que elevan la imagen de cualquier consultorio. A diferencia del equipamiento importado (costoso y con demoras), LUMA está disponible en Argentina con stock real y entrega rápida.</p>
-  </div>
-</section>
-
-<!-- GRILLA DE PRODUCTOS -->
-<section class="hub-seccion bg-fondo">
-  <div class="hub-seccion-inner">
-    <h2>Modelos de la línea</h2>
-    {# La variante --cuatro existe solo por este hub: con la línea Gold la
-       grilla pasó de 3 a 4 modelos y con `repeat(3, 1fr)` la cuarta card
-       quedaba sola en una segunda fila. El hub de carritos sigue en 3. #}
-    <div class="hub-productos-grid hub-productos-grid--cuatro">
-
-      <article class="hub-producto-card">
-        <a href="/camillas-electricas/premium/">
-          <div class="hub-producto-imagen">
-            <img
-              src="/images/luma-premium/luma-premium-blanca-7.webp"
-              alt="Camilla eléctrica LUMA Premium"
-              width="400"
-              height="300"
-              loading="lazy"
-            >
-          </div>
-          <div class="hub-producto-info">
-            <h3>LUMA Premium</h3>
-            <p>3 motores · remoto y botonera de pie · LED en la base. El modelo insignia para clínicas y centros de alta gama.</p>
-            <span class="hub-ver-detalle">Ver detalle →</span>
-          </div>
-        </a>
-      </article>
-
-      <article class="hub-producto-card">
-        <a href="/camillas-electricas/luma-gold/">
-          <div class="hub-producto-imagen">
-            <img
-              src="/images/luma-gold/portada-luma-gold.webp"
-              alt="Set LUMA Gold: camilla eléctrica de base dorada, silla profesional y carrito LUMA Cart Gold"
-              width="400"
-              height="300"
-              loading="lazy"
-            >
-          </div>
-          <div class="hub-producto-info">
-            <h3>LUMA Gold</h3>
-            <p>La línea dorada. Camilla de 3 motores, silla profesional dorada y LUMA Cart Gold incluidos en un set completo.</p>
-            <span class="hub-ver-detalle">Ver detalle →</span>
-          </div>
-        </a>
-      </article>
-
-      <article class="hub-producto-card">
-        <a href="/camillas-electricas/one/">
-          <div class="hub-producto-imagen">
-            <img
-              src="/images/luma-one/luma-one-9.webp"
-              alt="Camilla eléctrica LUMA One"
-              width="400"
-              height="300"
-              loading="lazy"
-            >
-          </div>
-          <div class="hub-producto-info">
-            <h3>LUMA One</h3>
-            <p>3 motores · opción de entrada a la línea LUMA. Misma tecnología premium, precio más accesible.</p>
-            <span class="hub-ver-detalle">Ver detalle →</span>
-          </div>
-        </a>
-      </article>
-
-      <article class="hub-producto-card">
-        <a href="/camillas-electricas/ginecologica/">
-          <div class="hub-producto-imagen">
-            <img
-              src="/images/luma-ginecologica/luma-ginecologica-pie-14.webp"
-              alt="Camilla ginecológica eléctrica LUMA"
-              width="400"
-              height="300"
-              loading="lazy"
-            >
-          </div>
-          <div class="hub-producto-info">
-            <h3>LUMA Ginecológica</h3>
-            <p>3 motores · botonera de pie · pierneras ajustables y removibles · LED en base. Doble uso: ginecológica y camilla estándar.</p>
-            <span class="hub-ver-detalle">Ver detalle →</span>
-          </div>
-        </a>
-      </article>
-
+{# ── 2. ¿PARA QUIÉN ES CADA UNA? ── guía, no comparador. #}
+<section class="p-seccion">
+  <div class="p-contenedor">
+    <div class="p-cabecera p-cabecera--guia">
+      <h2 class="p-h2">¿Para quién es cada una?</h2>
+      <p class="p-bajada">Elegí por tu especialidad.</p>
     </div>
+    <ul class="p-guia">
+      {% for g in d.guia %}
+      <li>
+        <span class="p-circulo p-circulo--blanco">{% icono g.icon %}</span>
+        <div>
+          <h3>{{ g.esp }}</h3>
+          <div class="p-guia-botones">
+            {% for m in g.modelos %}<a href="{{ m.url }}" class="p-guia-btn">{{ m.name }} →</a>{% endfor %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
-<!-- COMPARADOR INTERNO -->
-<section class="hub-seccion">
-  <div class="hub-seccion-inner">
-    <h2>¿Cuál es la indicada para vos?</h2>
-    <div class="comparador-scroll">
-      <table class="comparador-tabla">
+{# ── 3. ¿QUÉ HACE DIFERENTE…? ── tres pilares. #}
+<section class="p-seccion p-seccion--pegada">
+  <div class="p-contenedor">
+    <h2 class="p-h2 p-h2--ancho">¿Qué hace diferente a una camilla eléctrica LUMA?</h2>
+    <ul class="p-pilares">
+      {% for x in d.pilares %}
+      <li>
+        <span class="p-circulo">{% icono x.icon %}</span>
+        <div><h3>{{ x.t }}</h3><p>{{ x.d }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ── 4. MODELOS DE LA LÍNEA ── #}
+<section class="p-seccion p-seccion--pegada">
+  <div class="p-contenedor">
+    <h2 class="p-h2">Modelos de la línea</h2>
+    <ul class="p-modelos">
+      {% for m in d.modelos %}
+      <li class="p-modelo">
+        <a href="{{ m.url }}">
+          <span class="p-modelo-foto" style="--pos: {{ m.pos }};">{{ pimg(m.img, m.alt, "(max-width: 899px) 100vw, 300px") }}</span>
+          <span class="p-modelo-cuerpo">
+            <span class="p-publico">{{ m.aud }}</span>
+            <strong class="p-modelo-nombre">{{ m.name }}</strong>
+            <span class="p-modelo-d">{{ m.d }}</span>
+            <span class="p-modelo-pie">
+              <span class="p-modelo-precio">{{ pprecio(m.precio) }}{% if site.mostrar_precios %} + IVA{% endif %}</span>
+              <span class="p-modelo-ver">Ver detalle →</span>
+            </span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ── 5. COMPARADOR ── tabla con scope; en celular se desliza de costado. #}
+<section class="p-seccion p-seccion--pegada">
+  <div class="p-contenedor">
+    <h2 class="p-h2">¿Cuál es la indicada para vos?</h2>
+    <p class="p-bajada p-solo-cel">Deslizá para ver los 4 modelos →</p>
+    <div class="p-comparador" tabindex="0" role="region" aria-label="Comparación de los 4 modelos">
+      <table>
         <thead>
           <tr>
-            <th>Característica</th>
-            <th>Premium</th>
-            <th>Gold</th>
-            <th>One</th>
-            <th>Ginecológica</th>
+            <th scope="col">Característica</th>
+            {% for c in d.columnas %}<th scope="col">{{ c }}</th>{% endfor %}
           </tr>
         </thead>
         <tbody>
+          {% for f in d.filas %}
           <tr>
-            <td>Motores</td>
-            <td>3 independientes</td>
-            <td>3 independientes</td>
-            <td>3 independientes</td>
-            <td>3 independientes</td>
+            <th scope="row">{{ f.k }}</th>
+            {% for c in f.v %}
+            <td>{% if c.ok %}{% icono "check", "", "Sí" %}{% else %}{{ c.t }}{% endif %}</td>
+            {% endfor %}
           </tr>
-          <tr>
-            <td>Control remoto manual</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-          </tr>
-          <tr>
-            <td>Botonera de pie</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>Colores</td>
-            <td>Blanco · Beige · Negro</td>
-            <td>Dorado</td>
-            <td>Blanco</td>
-            <td>Blanco</td>
-          </tr>
-          <tr>
-            <td>Pierneras</td>
-            <td>—</td>
-            <td>—</td>
-            <td>—</td>
-            <td>Ajustables y removibles</td>
-          </tr>
-          <tr>
-            <td>LED en base</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-            <td>{% icono "check", "", "Sí" %}</td>
-          </tr>
-          <tr>
-            {# La Premium salió de esta fila el 24-08-2026: no hay stock de
-               sillas y la única línea que la incluye es la Gold. #}
-            <td>Silla profesional</td>
-            <td>—</td>
-            <td>Incluida (dorada)</td>
-            <td>—</td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>Carrito auxiliar</td>
-            <td>—</td>
-            <td>LUMA Cart Gold incluido</td>
-            <td>—</td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>Para quién</td>
-            <td>Clínicas de alta gama</td>
-            <td>Consultorios que buscan diferenciarse</td>
-            <td>Uso profesional diario</td>
-            <td>Ginecología · Estética íntima</td>
-          </tr>
+          {% endfor %}
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<!-- CTA CIERRE -->
-<!-- QUÉ MIRAR ANTES DE ELEGIR — sin competidores, sin carga ni certificaciones.
-     Servicio técnico: solo lo que ya está publicado en /garantia/ (el cliente
-     pidió no comunicar detalles del postventa, ver garantia/index.njk). -->
-<section class="hub-seccion bg-fondo">
-  <div class="hub-seccion-inner">
-    <h2>¿Estás comparando camillas? Qué mirar antes de elegir</h2>
-    <p>Una camilla eléctrica es una inversión para muchos años de consultorio. Antes de decidir, revisá estos cinco puntos en cualquier opción que estés evaluando.</p>
-    <div class="cuidado-grid cuidado-grid--auto">
-      <div class="cuidado-card">
-        <div class="cuidado-icono">{% icono "sliders" %}</div>
-        <h3>Cantidad de motores</h3>
-        <p>Cada motor mueve una parte de la camilla. Con 3 motores independientes regulás altura, respaldo y apoyapiernas por separado: así están hechos todos los modelos LUMA.</p>
-      </div>
-      <div class="cuidado-card">
-        <div class="cuidado-icono">{% icono "shield-alt" %}</div>
-        <h3>Garantía</h3>
-        <p>Fijate cuánto dura y qué cubre. Las camillas LUMA tienen {{ site.garantia_meses }} meses de garantía oficial, que en los modelos eléctricos incluye motores, comandos y sistema eléctrico. <a href="{{ site.garantia_url }}">Ver condiciones</a>.</p>
-      </div>
-      <div class="cuidado-card">
-        <div class="cuidado-icono">{% icono "screwdriver-wrench" %}</div>
-        <h3>Servicio técnico</h3>
-        <p>Preguntá quién repara la camilla si falla y si la reparación tiene costo. En LUMA, durante la garantía la reparación no tiene costo de service ni de mano de obra.</p>
-      </div>
-      <div class="cuidado-card">
-        <div class="cuidado-icono">{% icono "box-open" %}</div>
-        <h3>Qué trae incluido</h3>
-        <p>Compará el equipo completo, no solo la camilla. La LUMA Premium incluye control remoto manual, botonera de pie y cobertor de cristal; la LUMA Gold suma la silla profesional y el LUMA Cart Gold.</p>
-      </div>
-      <div class="cuidado-card">
-        <div class="cuidado-icono">{% icono "map-marker-alt" %}</div>
-        <h3>Probala antes de comprar</h3>
-        <p>Nada reemplaza sentarte y moverla. Podés probar las camillas LUMA en nuestros <a href="/nosotros/#showrooms">showrooms de Palermo y Belgrano, en CABA</a>, con turno previo.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-producto-cierre cta-producto-cierre--imagen" style="--cta-bg-imagen: url('/images/banner-camillas-electricas.webp'); --cta-overlay-op: 0.62;">
-  <div class="cta-producto-cierre-inner">
-    <h2>¿Cuál es la camilla ideal para tu consultorio?</h2>
-    <p>Pedí tu cotización personalizada o vení a probarlas al showroom.</p>
-    {% include "components/cta-doble.njk" %}
-  </div>
-</section>
-
-<!-- DIFERENCIALES -->
-<section class="hub-seccion bg-fondo">
-  <div class="hub-seccion-inner">
-    <h2>Garantía · Envíos</h2>
-    {% include "components/bloque-garantia.njk" %}
-    <ul class="features-list" style="margin-top: 1.5rem; max-width: 600px;">
-      <li>{% icono "check-circle" %} Envíos a todo el país</li>
-      <li>{% icono "check-circle" %} <span>Silla profesional incluida en la <a href="/camillas-electricas/luma-gold/">línea LUMA Gold</a></span></li>
-      <li>{% icono "check-circle" %} Showrooms en CABA para probar antes de comprar</li>
+{# ── 6. QUÉ MIRAR ANTES DE ELEGIR ── sin competidores; «Servicio técnico»
+   solo con lo ya publicado en /garantia/ (el cliente pidió no comunicar
+   detalles del postventa). #}
+<section class="p-seccion p-seccion--gris">
+  <div class="p-contenedor">
+    <h2 class="p-h2 p-h2--ancho">¿Estás comparando camillas?<br>Qué mirar antes de elegir</h2>
+    <ul class="p-mirar">
+      {% for x in d.mirar %}
+      <li>
+        <span class="p-circulo">{% icono x.icon %}</span>
+        <h3>{{ x.t }}</h3>
+        <p>{{ x.d }}</p>
+      </li>
+      {% endfor %}
     </ul>
   </div>
 </section>
 
-<!-- FAQ HUB -->
-<!-- FAQ — una sola fuente: `faqs` del front matter (acordeón + schema FAQPage). -->
-{% set faqTitulo = "Preguntas frecuentes sobre camillas eléctricas" %}
-{% set faqFondo = false %}
-{% include "components/faq.njk" %}
+{# ── 7. CIERRE ── #}
+<section class="p-cierre">
+  {{ pimg("/images/banner-camillas-electricas.webp", "", "100vw", "p-cierre-img") }}
+  <div class="p-cierre-inner p-contenedor">
+    <h2>¿Cuál es la camilla ideal para tu consultorio?</h2>
+    <p>Pedí tu cotización personalizada o vení a probarlas al showroom.</p>
+    <div class="p-cierre-botones">
+      <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
+      <a href="/nosotros/#showrooms" class="p-btn p-btn--borde-claro" data-track="showroom_click">{% icono "calendar-check" %} Ver en showroom</a>
+    </div>
+  </div>
+</section>
+
+{# ── 8. GARANTÍA Y ENVÍOS ── #}
+<section class="p-seccion">
+  <div class="p-contenedor">
+    <h2 class="p-h2">Garantía y envíos</h2>
+    <ul class="p-gye">
+      {% for x in d.garantiaEnvios %}
+      <li>{% icono x.icon %}<span><strong>{{ x.t }}</strong> {{ x.d }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ── 9. PREGUNTAS ── las 5 de siempre, del front matter (schema FAQPage). #}
+{% set pfaqs = faqs | faqsVisibles %}
+<section class="p-seccion p-seccion--pegada p-faq">
+  <div class="p-contenedor p-faq-inner">
+    <h2 class="p-h2">Preguntas frecuentes sobre camillas eléctricas</h2>
+    {% for q in pfaqs %}
+    <details class="p-faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ q.q }}</summary>
+      <div class="p-faq-respuesta">{{ q.a | safe }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>

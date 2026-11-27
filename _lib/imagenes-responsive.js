@@ -45,6 +45,8 @@ async function generar(origen, ancho) {
   const absO = path.join(RAIZ, origen);
   const absD = path.join(RAIZ, destino);
   if (fs.existsSync(absD) && fs.statSync(absD).mtimeMs > fs.statSync(absO).mtimeMs) return;
+  // Una foto que ya es igual o más chica que la variante no necesita copia.
+  if ((await sharp(absO).metadata()).width <= ancho) return;
   const info = await sharp(absO)
     .resize({ width: ancho, withoutEnlargement: true })
     .webp({ quality: 80 })
