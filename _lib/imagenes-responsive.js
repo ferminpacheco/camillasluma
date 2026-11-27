@@ -69,7 +69,9 @@ async function main() {
     const archivo = path.join(RAIZ, datos);
     if (!fs.existsSync(archivo)) continue;
     const texto = fs.readFileSync(archivo, "utf8");
-    for (const m of texto.matchAll(/["'\/](images\/[^"'\s]+\.webp)/g)) fotos.add(m[1]);
+    for (const m of texto.matchAll(/["'\/](images\/[^"'\s]+\.webp)/g)) {
+      if (fs.existsSync(path.join(RAIZ, m[1]))) fotos.add(m[1]);
+    }
   }
   for (const foto of fotos) for (const ancho of ANCHOS_HERO) await generar(foto, ancho);
   for (const [fondo, ancho] of FONDOS_HUB) await generar(fondo, ancho);

@@ -1,5 +1,8 @@
 ---
 layout: base.njk
+# Propuesta 2026-11: datos en _data/propuestaHome.js. Header transparente sobre
+# el banner (p-home) y blanco al scrollear.
+bodyClass: "p-nueva p-home"
 title: "Camillas Eléctricas Premium para Clínicas y Estética | LUMA"
 description: "Camillas eléctricas de diseño premium para consultorios y centros de estética en Argentina. Precisión tecnológica, garantía oficial y showrooms en CABA."
 canonical: "https://camillasluma.com/"
@@ -9,139 +12,205 @@ ogImageAlt: "Línea de camillas eléctricas LUMA en un consultorio de estética.
 schemaWebPage: true
 ---
 
-<!-- HERO -->
-<section class="hero">
-  {# Foto del hero como <img> real y no como fondo de CSS: Google solo toma
-     como imagen de la página las que están en el HTML. Es la misma foto de
-     la que sale /images/og/home.jpg (ver _lib/og-cards.js), así el
-     resultado de búsqueda muestra las camillas y no una foto de la galería
-     de clientes. El degradado navy va encima con .hero::before. #}
-  <img
-    src="/images/banner-camillas-electricas.webp"
-    srcset="/images/banner-camillas-electricas-800.webp 800w, /images/banner-camillas-electricas.webp 2400w"
-    sizes="100vw"
-    alt="Camillas eléctricas LUMA en un consultorio de estética"
-    class="hero-fondo"
-    width="2400"
-    height="1018"
-    fetchpriority="high"
-  >
-  <div class="hero-content">
-    <h1>Camillas eléctricas premium<br>para clínicas y centros estéticos</h1>
-    <p>Diseño y tecnología para tu espacio: precisión, confort y estilo para clínicas y centros estéticos.</p>
-    <div class="cta-doble">
-      <a href="{{ whatsappLink }}" class="cta-button" target="_blank" rel="noopener">Pedí tu cotización</a>
-      <a href="/camillas-electricas/" class="cta-button-light">Ver modelos</a>
-    </div>
-  </div>
-</section>
+{% from "components/p-macros.njk" import pimg, pprecio with context %}
+{% set d = propuestaHome %}
 
-<!-- NOSOTROS / INTRO -->
-<section class="nosotros-section">
-  <div class="nosotros-card">
-    <div class="nosotros-text">
-      <h2>Equipamiento de alta gama para clínicas, consultorios y centros estéticos.</h2>
-      <p>Nuestras camillas eléctricas combinan precisión tecnológica, diseño minimalista y confort total, pensadas para mejorar la experiencia del profesional y del paciente. Cada detalle está diseñado para acompañar tu trabajo con estilo, funcionalidad y confianza.</p>
-      <a href="/nosotros/" class="cta-button-light" style="margin-top: 1.5rem; display: inline-block;">Conocé LUMA</a>
-    </div>
-    <img
-      src="/images/logo_luma_2.webp"
-      alt="Logo LUMA Camillas Eléctricas"
-      class="logo-nosotros"
-      width="150"
-      height="auto"
-      loading="lazy"
-    >
-  </div>
-</section>
-
-{# PROPUESTA DE VALOR — reemplaza a la vieja sección "Camillas eléctricas de
-   alto nivel". Es el mismo componente que /nosotros/, con la variante azul. #}
-{% set porQueLumaAzul = true %}
-{% include "components/bloque-por-que-luma.njk" %}
-
-<!-- LÍNEAS DE PRODUCTO -->
-<section class="home-lineas">
-  <div class="home-lineas-inner">
-    <h2>Líneas de producto</h2>
-    <div class="lineas-grid">
-      <div class="linea-card">
-        <img
-          src="/images/luma-premium/luma-premium-blanca-7.webp"
-          alt="Camillas eléctricas LUMA Premium"
-          width="400"
-          height="300"
-          loading="lazy"
-        >
-        <div class="linea-card-body">
-          <h3><a href="/camillas-electricas/" class="linea-card-titulo">Camillas Eléctricas</a></h3>
-          <p><a href="/camillas-electricas/premium/">Premium</a> · <a href="/camillas-electricas/luma-gold/">Gold</a> · <a href="/camillas-electricas/one/">One</a> · <a href="/camillas-electricas/ginecologica/">Ginecológica</a>. Tres motores, diseño minimalista y garantía oficial.</p>
-          <span class="linea-link" aria-hidden="true">Ver modelos →</span>
-        </div>
+{# ── 1. BANNER ── 100svh, las 4 camillas recortadas que rotan cada 5 s.
+   La camilla no gira ni se arrastra (pendiente: fotos 360° o modelo 3D).
+   Con prefers-reduced-motion no rota sola: se elige con las pestañas. #}
+<section class="p-banner" data-p-banner aria-roledescription="carrusel" aria-label="Modelos de camillas LUMA">
+  <div class="p-banner-luz" aria-hidden="true"></div>
+  {% for b in d.banner %}
+  <div class="p-banner-slide{% if loop.first %} is-activa{% endif %}" data-p-bslide id="p-banner-{{ loop.index }}" role="tabpanel" aria-label="{{ b.name }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+    <span class="p-banner-marca" aria-hidden="true" style="--largo: {{ b.mark | length }};">{{ b.mark }}</span>
+    <div class="p-banner-escena">
+      {% set binf = imagenesInfo[b.img] %}
+      <div class="p-banner-camilla" style="--w: {{ b.w }}px; --ar: {{ binf.w }} / {{ binf.h }};">
+        {{ pimg(b.img, b.alt, "(max-width: 899px) 340px, 720px", "p-banner-img", "alta" if loop.first else "eager") }}
+        <span class="p-banner-reflejo" aria-hidden="true">{{ pimg(b.img, "", "(max-width: 899px) 340px, 720px", "", "eager") }}</span>
+        {% for sp in b.spots %}
+        <span class="p-spot p-spot--{{ sp.side }}{% if sp.soloEscritorio %} p-spot--esc{% endif %}" style="left: {{ sp.x }}%; top: {{ sp.y }}%;">
+          <span class="p-spot-punto" aria-hidden="true"></span>
+          <span class="p-spot-texto">{% if sp.tEsc %}<span class="p-solo-cel-i">{{ sp.t }}</span><span class="p-solo-esc-i">{{ sp.tEsc }}</span>{% else %}{{ sp.t }}{% endif %}</span>
+        </span>
+        {% endfor %}
       </div>
-      <div class="linea-card">
-        <img
-          src="/images/luma-cart/image-6.webp"
-          alt="Carritos auxiliares LUMA para estética"
-          width="400"
-          height="300"
-          loading="lazy"
-        >
-        <div class="linea-card-body">
-          <h3><a href="/carritos-auxiliares/" class="linea-card-titulo">Carritos Auxiliares</a></h3>
-          <p><a href="/carritos-auxiliares/luma-cart/">Cart</a> · <a href="/carritos-auxiliares/luma-tech/">Tech</a>. Diseño curvo, movilidad y funcionalidad para tu cabina.</p>
-          <span class="linea-link" aria-hidden="true">Ver modelos →</span>
-        </div>
+      <span class="p-banner-plataforma" aria-hidden="true"></span>
+    </div>
+    <div class="p-banner-info p-contenedor">
+      <div>
+        <p class="p-banner-nombre">{{ b.name }}</p>
+        <p class="p-banner-d">{{ b.d }}</p>
       </div>
-      <div class="linea-card">
-        <img
-          src="/images/luma-luminarias/luminaria-blanca-1.webp"
-          alt="Luminaria LED LUMA blanca en un consultorio de estética"
-          width="400"
-          height="300"
-          loading="lazy"
-        >
-        <div class="linea-card-body">
-          <h3><a href="/luminarias/" class="linea-card-titulo">Luminarias</a></h3>
-          <p>Luz profesional de precisión. Tres colores de luz y aro que gira 360°, en blanco y negro.</p>
-          <span class="linea-link" aria-hidden="true">Ver luminaria →</span>
-        </div>
+      <div class="p-banner-botones">
+        <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click"{% if not loop.first %} tabindex="-1"{% endif %}>{% icono "whatsapp" %} Consultar</a>
+        <a href="{{ b.url }}" class="p-btn p-btn--borde-claro p-solo-esc"{% if not loop.first %} tabindex="-1"{% endif %}>Ver modelo</a>
       </div>
     </div>
   </div>
+  {% endfor %}
+  <div class="p-banner-tabs" role="tablist" aria-label="Elegí el modelo">
+    {% for b in d.banner %}
+    <button type="button" role="tab" class="p-banner-tab{% if loop.first %} is-activa{% endif %}" data-p-btab="{{ loop.index0 }}" aria-controls="p-banner-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ b.tab }}</button>
+    {% endfor %}
+  </div>
+  <span class="p-banner-scroll" aria-hidden="true"></span>
 </section>
 
-<!-- GALERÍA DE CLIENTES — fotos reales de clientes (todas las líneas).
-     Va entre líneas de producto y congresos: fondo claro / azul / claro.
-     Pegada al showroom (que también es navy) las dos franjas se fundían. -->
-{% include "components/galeria-clientes.njk" %}
-
-<!-- CONGRESOS — trayectoria. Mismo componente que /nosotros/: una sola
-     fuente de verdad para el markup y para las fotos de /images/<slug>/.
-     Va antes de los reviews a propósito, igual que en /nosotros/: son
-     fotos reales, los testimonios de abajo todavía son mock. -->
-{% include "components/bloque-congresos.njk" %}
-
-<!-- REVIEWS / PRUEBA SOCIAL (mockup — sin schema Review)
-     OCULTO a pedido del cliente (19/08/2026): los testimonios siguen siendo
-     placeholder. Para reactivarlo, descomentar el include. El componente
-     sigue vivo y se usa en otras paginas. -->
-{# include "components/bloque-reviews.njk" #}
-
-<!-- SHOWROOM -->
-<section class="home-showroom">
-  <div class="home-showroom-inner">
-    <h2>Vení a probarla</h2>
-    <p>Las camillas LUMA se ven, se tocan y se prueban en nuestros showrooms en CABA. Agendá tu visita con turno previo y experimentá la diferencia.</p>
-    <div class="cta-doble" style="justify-content: center;">
-      <a href="/nosotros/#showrooms" class="cta-button">Agendá una visita al showroom</a>
-      <a href="{{ whatsappLink }}" class="cta-button-light" target="_blank" rel="noopener">Pedí tu cotización</a>
+{# ── 2. H1 ── el de siempre. Palabra por palabra al scrollear y 3 datos
+   que cuentan hacia arriba (sin animación con reduced-motion). #}
+<section class="p-seccion p-intro">
+  <div class="p-contenedor p-intro-inner">
+    <h1 class="p-intro-h1" data-p-palabras>Camillas eléctricas premium para clínicas y centros estéticos</h1>
+    <div class="p-intro-der">
+      <p class="p-intro-bajada">Diseño y tecnología para tu espacio.</p>
+      <ul class="p-datos">
+        {% for x in d.datos %}
+        <li><strong data-p-contar="{{ x.n }}">{{ x.n }}</strong><span>{{ x.t }}</span></li>
+        {% endfor %}
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- GARANTÍA / CONFIANZA — version destacada (3 cards + CTA a /garantia/).
-     Mismo componente que /nosotros/. El bloque de una linea sigue siendo
-     bloque-garantia.njk y se usa en producto, hub y luminarias. -->
-{% include "components/bloque-garantia-destacado.njk" %}
+{# ── 3. NOSOTROS ── texto de hoy. #}
+<section class="p-seccion p-seccion--pegada">
+  <div class="p-contenedor p-nosotros">
+    <div>
+      <p class="p-rotulo">Nosotros</p>
+      <h2 class="p-h2">Equipamiento de alta gama para clínicas, consultorios y centros estéticos.</h2>
+    </div>
+    <div>
+      <p class="p-texto">Nuestras camillas eléctricas combinan precisión tecnológica, diseño minimalista y confort total, pensadas para mejorar la experiencia del profesional y del paciente. Cada detalle está diseñado para acompañar tu trabajo con estilo, funcionalidad y confianza.</p>
+      <a href="/nosotros/" class="p-link">Conocé LUMA →</a>
+    </div>
+  </div>
+</section>
 
+{# ── 4. ¿POR QUÉ LUMA? ── textos de hoy (bloque-por-que-luma.njk). La
+   tercera tarjeta es Garantía oficial, no postventa (pedido de Marcelo). #}
+<section class="p-seccion p-seccion--azul p-porque">
+  <div class="p-contenedor">
+    <div class="p-porque-cabecera">
+      <div>
+        <h2 class="p-h2">¿Por qué LUMA?</h2>
+        <p class="p-porque-frase p-solo-esc">Diseño que transforma espacios. Calidad que hace la diferencia.</p>
+      </div>
+      <div class="p-porque-textos">
+        <p>Creamos camillas pensadas para profesionales que buscan mucho más que funcionalidad: diseño, calidad y una estética que esté a la altura de su consultorio.</p>
+        <p>Cada producto LUMA combina diseño minimalista, materiales de alta calidad y detalles pensados para transformar el espacio y la experiencia de quienes lo visitan.</p>
+        <p class="p-porque-frase p-solo-cel">Diseño que transforma espacios. Calidad que hace la diferencia.</p>
+      </div>
+    </div>
+    <ul class="p-porque-cards">
+      <li><span class="p-circulo p-circulo--blanco">{% icono "sliders" %}</span><div><h3>Precisión tecnológica</h3><p>3 motores independientes, control remoto manual y movimiento ultra silencioso en cada modelo.</p></div></li>
+      <li><span class="p-circulo p-circulo--blanco">{% icono "gem" %}</span><div><h3>Diseño minimalista</h3><p>Estética que eleva el espacio. Cada pieza está pensada para integrarse al consultorio moderno.</p></div></li>
+      <li><span class="p-circulo p-circulo--blanco">{% icono "shield-alt" %}</span><div><h3>Garantía oficial</h3><p>12 meses de garantía oficial de fábrica sobre fallas de origen, en todos los equipos LUMA.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+{# ── 5. ELEGÍ TU CAMILLA ── #}
+<section class="p-seccion">
+  <div class="p-contenedor">
+    <div class="p-cabecera">
+      <h2 class="p-h2">Elegí tu camilla</h2>
+      <a href="/camillas-electricas/" class="p-link">Ver todas</a>
+    </div>
+    <ul class="p-elegi">
+      {% for m in d.modelos %}
+      <li>
+        <a href="{{ m.url }}">
+          <span class="p-elegi-foto" style="--pos: {{ m.pos }};">
+            {{ pimg(m.img, m.alt, "(max-width: 899px) 45vw, 290px") }}
+            <span class="p-elegi-tag">{{ m.tag }}</span>
+          </span>
+          <strong>{{ m.name }}</strong>
+          <span class="p-publico">{{ m.aud }}</span>
+          <span class="p-elegi-precio">{{ pprecio(m.precio) }}{% if site.mostrar_precios %} + IVA{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ── 6. LÍNEAS DE PRODUCTO ── #}
+<section class="p-seccion p-seccion--pegada">
+  <div class="p-contenedor">
+    <h2 class="p-h2">Líneas de producto</h2>
+    <ul class="p-lineas">
+      {% for l in d.lineas %}
+      <li>
+        <a href="{{ l.url }}">
+          {{ pimg(l.img, l.alt, "(max-width: 899px) 100vw, 390px") }}
+          <span class="p-lineas-texto">
+            <h3>{{ l.name }}</h3>
+            <span>{{ l.d }}</span>
+            <span class="p-lineas-cta">{{ l.cta }}</span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ── 7. ASÍ QUEDÓ LUMA EN SUS CONSULTORIOS ── #}
+{% set pcFotos = consultorios.home %}
+{% set pcBajada = "Fotos reales de profesionales que ya trabajan con LUMA." %}
+{% set pcRotulo = false %}
+{% include "components/p-consultorios.njk" %}
+
+{# ── 8. CONGRESOS ── textos de _data/congresos.js. #}
+{% if congresos and congresos.length %}
+<section class="p-seccion p-congresos" aria-labelledby="p-congresos-titulo">
+  <div class="p-contenedor">
+    <div class="p-congresos-cabecera">
+      <h2 class="p-h2" id="p-congresos-titulo">Nuestra trayectoria en los principales congresos</h2>
+      <p class="p-bajada">Participamos de los congresos médicos que reúnen a las especialidades con las que trabajamos todos los días: dermatología, medicina estética y cirugía plástica.</p>
+    </div>
+    <ul class="p-congresos-lista">
+      {% for c in congresos %}
+      {% set foto = d.congresosFoto[c.slug] %}
+      <li>
+        {{ pimg(foto.img if foto else c.portada.url, foto.alt if foto else c.portada.alt, "(max-width: 899px) 260px, 290px") }}
+        <div>
+          <p class="p-rotulo">{{ c.especialidad }}</p>
+          <h3>{{ c.nombre }}</h3>
+          <p>{{ foto.d if (foto and foto.d) else c.descripcion }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{# ── 9. SHOWROOM ── #}
+{% include "components/p-showroom.njk" %}
+
+{# ── 10. GARANTÍA OFICIAL LUMA ── textos de bloque-garantia-destacado.njk. #}
+<section class="p-seccion p-seccion--gris p-garantia" aria-labelledby="p-garantia-titulo">
+  <div class="p-contenedor">
+    <div class="p-garantia-cabecera">
+      <span class="p-garantia-circulo"><strong>{{ site.garantia_meses }}</strong>meses</span>
+      <div>
+        <h2 class="p-h2" id="p-garantia-titulo">Garantía oficial LUMA</h2>
+        <p class="p-bajada">Todos los equipos LUMA salen con garantía oficial de fábrica.</p>
+      </div>
+      <a href="{{ site.garantia_url }}" class="p-btn p-btn--borde p-solo-esc">Ver todos los términos de la garantía</a>
+    </div>
+    <ul class="p-garantia-cards">
+      <li>
+        <div class="p-garantia-card-titulo"><span class="p-circulo">{% icono "shield-alt" %}</span><h3>12 meses de cobertura oficial</h3></div>
+        <p>Desde la fecha de compra, sobre fallas de origen relacionadas con fabricación, materiales y ensamblado.</p>
+      </li>
+      <li>
+        <div class="p-garantia-card-titulo"><span class="p-circulo">{% icono "bolt" %}</span><h3>Motores y sistema eléctrico incluidos</h3></div>
+        <p>En los modelos eléctricos la cobertura alcanza motores, comandos y sistema eléctrico. Durante el período de garantía, la reparación no tiene costo de service ni de mano de obra.</p>
+      </li>
+    </ul>
+    <a href="{{ site.garantia_url }}" class="p-btn p-btn--borde p-btn--ancho p-solo-cel p-garantia-btn">Ver todos los términos de la garantía</a>
+  </div>
+</section>
