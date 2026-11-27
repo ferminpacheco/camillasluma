@@ -206,5 +206,20 @@
     });
   }
 
+  /* ── Flotante de WhatsApp oculto hasta pasar un bloque ─────────
+     Una página marca con [data-p-wa-despues] el punto desde el que el
+     flotante puede aparecer (en /camillas-electricas/, después de la guía
+     «¿Para quién es cada una?», que en celular quedaba tapada). El botón se
+     muestra recién cuando esa marca salió por arriba de la pantalla, o sea
+     cuando la guía ya quedó atrás. */
+  var waDespues = document.querySelector('[data-p-wa-despues]');
+  if (waDespues && 'IntersectionObserver' in window) {
+    raiz.classList.add('p-oculta-wa');
+    new IntersectionObserver(function (e) {
+      var guiaAtras = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+      raiz.classList.toggle('p-oculta-wa', !guiaAtras);
+    }).observe(waDespues);
+  }
+
   window.__pSinMovimiento = sinMovimiento;
 })();

@@ -6,11 +6,14 @@
     <img> con width/height reales y el srcset de las variantes que existan
     (_data/imagenesInfo.js). prioridad = "alta" → eager + fetchpriority=high
     (la foto principal de la página: .eleventy.js le arma el preload);
+    "baja" → eager + fetchpriority=low: se pide al cargar la página, sin
+    competir con la principal (miniaturas y fotos que no pueden quedar en
+    blanco aunque el navegador demore la carga diferida);
     cualquier otro valor → lazy.
 #}
 {% macro pimg(src, alt, sizes = "100vw", clase = "", prioridad = "") -%}
 {%- set inf = imagenesInfo[src] -%}
-<img src="{{ src }}"{% if inf and inf.srcset %} srcset="{{ inf.srcset }}" sizes="{{ sizes }}"{% endif %} alt="{{ alt }}"{% if clase %} class="{{ clase }}"{% endif %}{% if inf %} width="{{ inf.w }}" height="{{ inf.h }}"{% endif %}{% if prioridad == "alta" %} fetchpriority="high" loading="eager"{% elif prioridad == "eager" %} loading="eager"{% else %} loading="lazy"{% endif %} decoding="async">
+<img src="{{ src }}"{% if inf and inf.srcset %} srcset="{{ inf.srcset }}" sizes="{{ sizes }}"{% endif %} alt="{{ alt }}"{% if clase %} class="{{ clase }}"{% endif %}{% if inf %} width="{{ inf.w }}" height="{{ inf.h }}"{% endif %}{% if prioridad == "alta" %} fetchpriority="high" loading="eager"{% elif prioridad == "baja" %} fetchpriority="low" loading="eager"{% elif prioridad == "eager" %} loading="eager"{% else %} loading="lazy"{% endif %} decoding="async">
 {%- endmacro %}
 
 {#

@@ -31,7 +31,7 @@
         <div class="p-ficha-foto">
           {% for g in f.galeria %}
             <div class="p-ficha-slide{% if loop.first %} is-activa{% endif %}" data-p-slide{% if not loop.first %} aria-hidden="true"{% endif %}>
-              {{ pimg(g.img, g.alt, "(max-width: 899px) 100vw, 680px", "", "alta" if loop.first else "") }}
+              {{ pimg(g.img, g.alt, "(max-width: 899px) 100vw, 680px", "", "alta" if loop.first else "baja") }}
             </div>
           {% endfor %}
           {% if nFotos > 1 %}
@@ -53,7 +53,7 @@
         <div class="p-ficha-minis">
           {% for g in f.galeria %}
           <button type="button" class="p-ficha-mini{% if loop.first %} is-activo{% endif %}" data-p-ir="{{ loop.index0 }}" aria-label="Ver foto: {{ g.label }}">
-            {{ pimg(g.img, "", "96px") }}
+            {{ pimg(g.img, "", "96px", "", "baja") }}
           </button>
           {% endfor %}
         </div>
@@ -147,7 +147,7 @@
   {# ── 6. NÚMEROS ── #}
   <section class="p-seccion p-seccion--numeros">
     <div class="p-contenedor p-numeros">
-      <div class="p-numeros-foto">{{ pimg(f.numerosImg, f.numerosAlt, "(max-width: 899px) 100vw, 560px") }}</div>
+      <div class="p-numeros-foto">{{ pimg(f.numerosImg, f.numerosAlt, "(max-width: 899px) 100vw, 560px", "", "baja") }}</div>
       <div class="p-numeros-datos">
         <h2 class="p-h2">{{ f.name }} en números</h2>
         <ul class="p-numeros-grilla">

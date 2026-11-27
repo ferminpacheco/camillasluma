@@ -164,13 +164,14 @@
 .p-btn--chico { min-height: 40px; padding: 0 16px; font-size: 13px; }
 .p-btn--ancho { width: 100%; }
 
-/* ── HEADER (solo páginas nuevas) ─────────────── */
+/* ── HEADER (todo el sitio) ───────────────────────
+   Va por la clase .p-header del propio <header> (header.njk), no por la
+   página: así es el mismo en las páginas nuevas y en carritos, nosotros,
+   luminarias, garantía y blog. */
 
-.p-solo-nueva { display: none; }
+.p-header .p-solo-nueva { display: inline-flex; }
 
-.p-nueva .p-solo-nueva { display: inline-flex; }
-
-.p-nueva .main-header {
+.main-header.p-header {
   height: var(--p-hh);
   padding: 0 var(--p-gutter);
   background: #fff;
@@ -179,15 +180,15 @@
   backdrop-filter: none;
 }
 
-.p-nueva .logo-container .logo-img,
-:root[data-scrolled] .p-nueva .logo-container .logo-img {
+.p-header .logo-container .logo-img,
+:root[data-scrolled] .p-header .logo-container .logo-img {
   max-width: 54px !important;
 }
 
-.p-nueva .main-nav { padding: 0; margin-right: 24px; }
-.p-nueva .main-nav ul li a { font-size: 14px; font-weight: 400; color: var(--p-azul); padding: 8px 12px; }
+.p-header .main-nav { padding: 0; margin-right: 24px; }
+.p-header .main-nav ul li a { font-size: 14px; font-weight: 400; color: var(--p-azul); padding: 8px 12px; }
 
-.p-nueva .cta-header {
+.p-header .cta-header {
   align-items: center;
   gap: 6px;
   background: #fff;
@@ -199,23 +200,23 @@
   font-weight: 700;
 }
 
-.p-nueva .cta-header .icono { width: 14px; height: 14px; }
-.p-nueva .cta-header:hover { background: var(--p-pildora); }
+.p-header .cta-header .icono { width: 14px; height: 14px; }
+.p-header .cta-header:hover { background: var(--p-pildora); }
 
-.p-nueva .menu-toggle { color: var(--p-azul); font-size: 1.5em; line-height: 1; }
+.p-header .menu-toggle { color: var(--p-azul); font-size: 1.5em; line-height: 1; }
 
 @media (min-width: 769px) {
-  .p-nueva .cta-header { display: inline-flex; }
+  .p-header .cta-header { display: inline-flex; }
   /* «Inicio» sobra con el logo a la izquierda; las flechas, también. */
-  .p-nueva .main-nav > ul > li:first-child,
-  .p-nueva .main-nav .arrow-down { display: none; }
-  .p-nueva .main-header { padding: 0 max(var(--p-gutter), calc((100vw - 1320px) / 2)); }
-  .p-nueva .logo-container .logo-img,
-  :root[data-scrolled] .p-nueva .logo-container .logo-img { max-width: 68px !important; }
+  .p-header .main-nav > ul > li:first-child,
+  .p-header .main-nav .arrow-down { display: none; }
+  .main-header.p-header { padding: 0 max(var(--p-gutter), calc((100vw - 1320px) / 2)); }
+  .p-header .logo-container .logo-img,
+  :root[data-scrolled] .p-header .logo-container .logo-img { max-width: 68px !important; }
 }
 
 @media (max-width: 768px) {
-  .p-nueva .main-nav { top: var(--p-hh); margin-right: 0; }
+  .p-header .main-nav { top: var(--p-hh); margin-right: 0; }
 }
 
 /* Home: header transparente sobre el banner, blanco al scrollear. */
@@ -231,7 +232,11 @@
   :root:not([data-scrolled]) .p-home .cta-header { border-color: #fff; }
 }
 :root[data-menu-abierto] .p-home .main-header { background: #fff; }
-:root[data-scrolled] .p-nueva .main-header { background: #fff; box-shadow: none; padding-top: 0; padding-bottom: 0; }
+:root[data-scrolled] .main-header.p-header { background: #fff; box-shadow: none; padding-top: 0; padding-bottom: 0; }
+
+/* Páginas que siguen con main.css: el primer bloque reservaba 110 px para
+   el header de antes (más alto). Con el header nuevo alcanza su alto + aire. */
+body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px); }
 
 /* El flotante de WhatsApp: en la home aparece después del banner y en las
    fichas se esconde mientras la barra fija está a la vista (propuesta.js). */
