@@ -1349,10 +1349,9 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 .p-solo-esc-i { display: none; }
 @media (min-width: 900px) {
   .p-solo-esc { display: inline-flex !important; }
-  .p-porque-frase.p-solo-esc { display: block !important; }
   .p-solo-cel-i { display: none; }
   .p-solo-esc-i { display: inline; }
-  .p-solo-cel.p-porque-frase, .p-garantia-btn.p-solo-cel { display: none !important; }
+  .p-garantia-btn.p-solo-cel { display: none !important; }
 }
 
 /* ── 1. Banner ── */
@@ -1590,41 +1589,116 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   .p-nosotros-texto { max-width: 640px; margin: 0 auto 24px; }
 }
 
-/* ── 4. ¿Por qué LUMA? ── */
-.p-porque .p-h2 { font-size: var(--fs-h2); margin-bottom: 16px; }
-.p-porque-textos p { font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: rgba(255, 255, 255, 0.9); margin: 0 0 14px; }
-.p-porque-frase {
-  border-left: 2px solid #fff;
-  padding-left: 14px;
+/* ── 3. ¿Por qué LUMA? ── banda azul. Sin fotos, chips ni divisorias:
+   tarjetas de vidrio (fondo 7 %, borde 12 %). */
+.p-porque-cabecera { margin-bottom: 28px; }
+.p-porque .p-h2 { margin-bottom: 12px; }
+.p-porque-bajada {
   font-size: var(--fs-bajada);
+  line-height: 1.45;
+  color: #fff;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+.p-porque-leer p { font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: rgba(255, 255, 255, 0.88); margin: 0 0 12px; }
+.p-porque-largo { display: none; }
+.p-porque-leer.is-abierto .p-porque-largo { display: block; }
+.p-porque-leer.is-abierto .p-porque-corto { display: none; }
+
+.p-porque-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-family: var(--font-cuerpo);
+  font-size: var(--fs-cuerpo);
   font-weight: var(--fw-accion);
-  line-height: 1.35 !important;
-  color: #fff !important;
-  margin: 22px 0 28px !important;
+  cursor: pointer;
 }
 
-.p-porque-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.p-porque-boton span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.p-porque-boton .icono { width: 12px; height: 12px; transition: transform var(--dur-ui) var(--ease-out); }
+.p-porque-boton[aria-expanded="true"] .icono { transform: rotate(180deg); }
+.p-porque-boton:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
 
-.p-porque-cards li {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
+.p-porque-pilares { display: grid; gap: 12px; }
+
+.p-porque-card {
   background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-  padding: 18px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 20px;
+  color: #fff;
 }
 
-.p-porque-cards .p-circulo { color: var(--p-azul); }
-.p-nueva .p-porque-cards h3 { font-size: var(--fs-h3); letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 6px; color: #fff; }
-.p-porque-cards p { font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); margin: 0; color: rgba(255, 255, 255, 0.85); }
+.p-nueva .p-porque-card h3 { margin: 0; color: #fff; }
+.p-porque-card p { margin: 0; font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: rgba(255, 255, 255, 0.85); }
 
-@media (min-width: 900px) {
-  .p-porque-cabecera { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 40px; }
-  .p-porque-frase { margin: 0 !important; }
-  .p-porque-cards { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .p-porque-cards li { display: block; padding: 22px 22px 30px; }
-  .p-porque-cards .p-circulo { margin-bottom: 18px; width: 48px; height: 48px; }
+.p-porque-icono {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--p-azul);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-porque-icono .icono { width: 18px; height: 18px; }
+.p-porque-icono--chico { width: 34px; height: 34px; }
+.p-porque-icono--chico .icono { width: 15px; height: 15px; }
+
+.p-porque-card-titulo { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.p-porque-card--grande > p { margin-bottom: 16px; }
+
+.p-porque-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.p-porque-items li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 14px 12px;
+  font-size: var(--fs-chico);
+  font-weight: var(--fw-accion);
+  line-height: 1.35;
+  color: #fff;
+}
+
+.p-porque-card--chica { display: flex; align-items: center; gap: 16px; }
+.p-nueva .p-porque-card--chica h3 { margin-bottom: 4px; }
+
+@media (min-width: 1024px) {
+  .p-porque-cabecera { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-bottom: 48px; }
+  .p-porque-bajada { margin: 0; }
+  .p-porque-pilares { grid-template-columns: minmax(0, 1.33fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 20px; }
+  .p-porque-card { padding: 36px; }
+  .p-porque-card--grande { grid-row: 1 / span 2; }
+  .p-porque-card--chica { padding: 28px; }
+  .p-porque-items { gap: 14px; }
+  .p-porque-items li { flex-direction: row; align-items: center; gap: 14px; padding: 16px; }
+  .p-porque-card-titulo { margin-bottom: 16px; }
+  .p-porque-card--grande > p { margin-bottom: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-porque-boton .icono { transition: none; }
 }
 
 /* ── 5. Elegí tu camilla ── */

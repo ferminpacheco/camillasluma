@@ -68,26 +68,46 @@ schemaWebPage: true
   </div>
 </section>
 
-{# ── 4. ¿POR QUÉ LUMA? ── textos de hoy (bloque-por-que-luma.njk). La
-   tercera tarjeta es Garantía oficial, no postventa (pedido de Marcelo). #}
+{# ── 3. ¿POR QUÉ LUMA? ── textos de hoy (bloque-por-que-luma.njk). Los dos
+   párrafos completos están en el HTML desde el principio (SEO): «Leer más»
+   solo los muestra (propuesta.js, aria-expanded). La tercera tarjeta es
+   Garantía oficial, no postventa (pedido de Marcelo). #}
 <section class="p-seccion p-seccion--azul p-porque">
   <div class="p-contenedor">
     <div class="p-porque-cabecera">
       <div>
         <h2 class="p-h2">¿Por qué LUMA?</h2>
-        <p class="p-porque-frase p-solo-esc">Diseño que transforma espacios. Calidad que hace la diferencia.</p>
+        <p class="p-porque-bajada">Diseño que transforma espacios. Calidad que hace la diferencia.</p>
       </div>
-      <div class="p-porque-textos">
-        <p>Creamos camillas pensadas para profesionales que buscan mucho más que funcionalidad: diseño, calidad y una estética que esté a la altura de su consultorio.</p>
-        <p>Cada producto LUMA combina diseño minimalista, materiales de alta calidad y detalles pensados para transformar el espacio y la experiencia de quienes lo visitan.</p>
-        <p class="p-porque-frase p-solo-cel">Diseño que transforma espacios. Calidad que hace la diferencia.</p>
+      <div class="p-porque-leer" data-p-leer>
+        <p class="p-porque-corto">Creamos camillas pensadas para profesionales que buscan mucho más que funcionalidad.</p>
+        <div class="p-porque-largo" id="p-porque-largo">
+          <p>Creamos camillas pensadas para profesionales que buscan mucho más que funcionalidad: diseño, calidad y una estética que esté a la altura de su consultorio.</p>
+          <p>Cada producto LUMA combina diseño minimalista, materiales de alta calidad y detalles pensados para transformar el espacio y la experiencia de quienes lo visitan.</p>
+        </div>
+        <button type="button" class="p-porque-boton" aria-expanded="false" aria-controls="p-porque-largo" data-p-leer-boton><span data-p-leer-texto>Leer más</span>{% icono "chevron-down" %}</button>
       </div>
     </div>
-    <ul class="p-porque-cards">
-      <li><span class="p-circulo p-circulo--blanco">{% icono "sliders" %}</span><div><h3>Precisión tecnológica</h3><p>3 motores independientes, control remoto manual y movimiento ultra silencioso en cada modelo.</p></div></li>
-      <li><span class="p-circulo p-circulo--blanco">{% icono "gem" %}</span><div><h3>Diseño minimalista</h3><p>Estética que eleva el espacio. Cada pieza está pensada para integrarse al consultorio moderno.</p></div></li>
-      <li><span class="p-circulo p-circulo--blanco">{% icono "shield-alt" %}</span><div><h3>Garantía oficial</h3><p>12 meses de garantía oficial de fábrica sobre fallas de origen, en todos los equipos LUMA.</p></div></li>
-    </ul>
+    <div class="p-porque-pilares">
+      <div class="p-porque-card p-porque-card--grande">
+        <div class="p-porque-card-titulo"><span class="p-porque-icono">{% icono "bolt" %}</span><h3>Precisión tecnológica</h3></div>
+        <p>Cada movimiento se ajusta con un botón, sin mover al paciente.</p>
+        <ul class="p-porque-items">
+          <li><span class="p-porque-icono p-porque-icono--chico">{% icono "up-down" %}</span>Motores independientes</li>
+          <li><span class="p-porque-icono p-porque-icono--chico">{% icono "sliders" %}</span>Control remoto</li>
+          <li><span class="p-porque-icono p-porque-icono--chico">{% icono "shoe-prints" %}</span>Botonera de pie</li>
+          <li><span class="p-porque-icono p-porque-icono--chico">{% icono "lightbulb" %}</span>Luz LED en la base</li>
+        </ul>
+      </div>
+      <div class="p-porque-card p-porque-card--chica">
+        <span class="p-porque-icono">{% icono "gem" %}</span>
+        <div><h3>Diseño minimalista</h3><p>Estética que eleva el espacio y se integra al consultorio moderno.</p></div>
+      </div>
+      <div class="p-porque-card p-porque-card--chica">
+        <span class="p-porque-icono">{% icono "shield-alt" %}</span>
+        <div><h3>Garantía oficial</h3><p>12 meses de garantía oficial, con motores y sistema eléctrico incluidos.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 

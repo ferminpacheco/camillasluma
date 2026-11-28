@@ -249,6 +249,21 @@
     bProgramar();
   }
 
+  /* ── Home: «Leer más» de ¿Por qué LUMA? ───────────────────────
+     Los dos párrafos ya están en el HTML; el botón solo los muestra en
+     lugar de la oración corta. */
+  document.querySelectorAll('[data-p-leer]').forEach(function (caja) {
+    var boton = caja.querySelector('[data-p-leer-boton]');
+    var texto = caja.querySelector('[data-p-leer-texto]');
+    if (!boton) return;
+    boton.addEventListener('click', function () {
+      var abrir = boton.getAttribute('aria-expanded') !== 'true';
+      caja.classList.toggle('is-abierto', abrir);
+      boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      if (texto) texto.textContent = abrir ? 'Leer menos' : 'Leer más';
+    });
+  });
+
   /* ── Flotante de WhatsApp oculto hasta pasar un bloque ─────────
      Una página marca con [data-p-wa-despues] el punto desde el que el
      flotante puede aparecer (en /camillas-electricas/, después de la guía
