@@ -1791,8 +1791,7 @@ body > section:first-of-type {
 
 .pago-envio {
   margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--gris-claro);
+  padding-top: 0.5rem;
   display: grid;
   gap: 0.6rem;
 }
@@ -2405,8 +2404,8 @@ body > section:first-of-type {
 
 .beneficio-card {
   background: var(--color-blanco);
-  border: 1px solid var(--gris-claro);
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: 18px;
   padding: var(--space-md) 1.75rem;
 }
 
@@ -2704,8 +2703,7 @@ body > section:first-of-type {
 
 .faq-item {
   background: var(--color-blanco);
-  border: 1px solid var(--gris-claro);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -2745,7 +2743,6 @@ body > section:first-of-type {
 }
 
 .faq-item[open] summary {
-  border-bottom: 1px solid var(--gris-claro);
   color: var(--color-principal);
 }
 
@@ -3018,8 +3015,7 @@ body > section:first-of-type {
 .post-autor {
   margin-top: var(--space-md);
   padding-top: var(--space-sm);
-  border-top: 1px solid var(--gris-claro);
-  font-size: 0.85em;
+  font-size: var(--fs-chico);
   opacity: 0.6;
 }
 
@@ -4166,8 +4162,8 @@ a.reels-seguir:hover {
    queda como tres parches; pasan a vidrio para que el azul siga leyendose
    como una sola franja. */
 .por-que-luma--azul .beneficio-card {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .por-que-luma--azul .beneficio-icono {
