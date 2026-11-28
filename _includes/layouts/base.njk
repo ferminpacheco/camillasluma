@@ -100,9 +100,10 @@
   <meta name="theme-color" content="#0A2956">
 
   {# Poppins autoalojada (ver @font-face en tokens.css). Se precargan los
-     dos pesos de la primera pantalla: el navegador los pide en paralelo
+     tres pesos de la primera pantalla: el navegador los pide en paralelo
      con el CSS en vez de descubrirlos después de leerlo. #}
   <link rel="preload" href="/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-500-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   {# Fondo del hero de los hubs (es una imagen de CSS, el navegador la
      descubre tarde). `preloadFondo` en el front matter: { mobile, desktop }. #}
