@@ -249,42 +249,6 @@
     bProgramar();
   }
 
-  /* ── Home: H1 palabra por palabra y datos que cuentan ──────────── */
-  var palabras = document.querySelector('[data-p-palabras]');
-  if (palabras && !sinMovimiento && 'IntersectionObserver' in window) {
-    var texto = palabras.textContent.trim().split(/\s+/);
-    palabras.setAttribute('aria-label', texto.join(' '));
-    palabras.innerHTML = texto.map(function (w) {
-      return '<span class="p-palabra" aria-hidden="true">' + w + '</span>';
-    }).join(' ');
-    var spans = palabras.querySelectorAll('.p-palabra');
-    new IntersectionObserver(function (e, obs) {
-      if (!e[0].isIntersecting) return;
-      spans.forEach(function (sp, i) { setTimeout(function () { sp.classList.add('is-visible'); }, i * 90); });
-      obs.disconnect();
-    }, { threshold: 0.4 }).observe(palabras);
-  }
-
-  var contadores = document.querySelectorAll('[data-p-contar]');
-  if (contadores.length && !sinMovimiento && 'IntersectionObserver' in window) {
-    contadores.forEach(function (el) {
-      var fin = Number(el.dataset.pContar);
-      el.textContent = '0';
-      new IntersectionObserver(function (e, obs) {
-        if (!e[0].isIntersecting) return;
-        obs.disconnect();
-        var t0 = performance.now();
-        var DUR = 1200;
-        (function paso(t) {
-          var k = Math.min(1, (t - t0) / DUR);
-          var suave = 1 - Math.pow(1 - k, 3);
-          el.textContent = Math.round(fin * suave);
-          if (k < 1) requestAnimationFrame(paso);
-        })(t0);
-      }, { threshold: 0.6 }).observe(el);
-    });
-  }
-
   /* ── Flotante de WhatsApp oculto hasta pasar un bloque ─────────
      Una página marca con [data-p-wa-despues] el punto desde el que el
      flotante puede aparecer (en /camillas-electricas/, después de la guía

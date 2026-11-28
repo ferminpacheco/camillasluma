@@ -58,33 +58,13 @@ schemaWebPage: true
   <span class="p-banner-scroll" aria-hidden="true"></span>
 </section>
 
-{# ── 2. H1 ── el de siempre. Palabra por palabra al scrollear y 3 datos
-   que cuentan hacia arriba (sin animación con reduced-motion). #}
-<section class="p-seccion p-intro">
-  <div class="p-contenedor p-intro-inner">
-    <h1 class="p-intro-h1" data-p-palabras>Camillas eléctricas premium para clínicas y centros estéticos</h1>
-    <div class="p-intro-der">
-      <p class="p-intro-bajada">Diseño y tecnología para tu espacio.</p>
-      <ul class="p-datos">
-        {% for x in d.datos %}
-        <li><strong data-p-contar="{{ x.n }}">{{ x.n }}</strong><span>{{ x.t }}</span></li>
-        {% endfor %}
-      </ul>
-    </div>
-  </div>
-</section>
-
-{# ── 3. NOSOTROS ── texto de hoy. #}
-<section class="p-seccion p-seccion--pegada">
+{# ── 2. NOSOTROS ── el único H1 de la página (mismo texto de siempre). #}
+<section class="p-seccion">
   <div class="p-contenedor p-nosotros">
-    <div>
-      <p class="p-rotulo">Nosotros</p>
-      <h2 class="p-h2">Equipamiento de alta gama para clínicas, consultorios y centros estéticos.</h2>
-    </div>
-    <div>
-      <p class="p-texto">Nuestras camillas eléctricas combinan precisión tecnológica, diseño minimalista y confort total, pensadas para mejorar la experiencia del profesional y del paciente. Cada detalle está diseñado para acompañar tu trabajo con estilo, funcionalidad y confianza.</p>
-      <a href="/nosotros/" class="p-link">Conocé LUMA →</a>
-    </div>
+    <p class="p-rotulo">Nosotros</p>
+    <h1 class="p-nosotros-h1">Camillas eléctricas premium para clínicas y centros estéticos</h1>
+    <p class="p-nosotros-texto">Pensadas para mejorar la experiencia del profesional y del paciente, con estilo, funcionalidad y confianza en cada detalle.</p>
+    <a href="/nosotros/" class="p-link">Conocé LUMA →</a>
   </div>
 </section>
 

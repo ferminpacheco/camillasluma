@@ -73,10 +73,4 @@ module.exports = {
     masterhub: { img: "/images/masterhub/01-stand-camillas-high-y-premium.webp", alt: "Stand de LUMA en Masterhub", d: "Congreso de referencia en rejuvenecimiento facial no quirúrgico de Latinoamérica, dirigido por el Dr. Fernando Felice." },
     "global-plastic-surgery-congress": { img: "/images/the-global-plastic-surgery/00-stand-camilla-premium-mostrador-atencion.webp", alt: "Stand de LUMA en The Global Plastic Surgery Congress", d: "Organizado por la ASPS en alianza con SACPER. Fue el primer congreso que la ASPS realizó fuera de Estados Unidos." },
   },
-
-  datos: [
-    { n: 3, t: "motores" },
-    { n: 200, t: "kg de carga" },
-    { n: 12, t: "meses de garantía" },
-  ],
 };

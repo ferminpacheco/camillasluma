@@ -1579,31 +1579,15 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   .p-banner-tab.is-activa::after { width: 36px; }
 }
 
-/* ── 2. H1 ── */
-.p-intro { padding-top: 40px; }
-.p-nueva .p-intro-h1 { font-size: var(--fs-h1); line-height: 1.1; font-weight: var(--fw-titulo); margin: 0 0 14px; }
-.p-intro-bajada { font-size: var(--fs-bajada); color: var(--p-texto); margin: 0 0 22px; }
-.p-datos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.p-datos li { display: grid; }
-.p-datos strong { font-size: var(--fs-h3); color: var(--p-azul); font-weight: var(--fw-accion); line-height: 1.2; font-variant-numeric: tabular-nums; }
-.p-datos span { font-size: var(--fs-chico); color: var(--p-texto-2); }
+/* ── 2. Nosotros ── el único H1 de la home. Celular a la izquierda; desde
+   tablet, centrado en 880 px y la oración en 640 px. */
+.p-nosotros-h1 { margin: 0 0 14px; }
+.p-nosotros-texto { font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: var(--p-texto); margin: 0 0 20px; }
 
-.p-palabra { display: inline-block; opacity: 0.12; transition: opacity 400ms var(--ease-out); }
-.p-palabra.is-visible { opacity: 1; }
-
-@media (min-width: 900px) {
-  .p-intro { padding-top: 72px; }
-  .p-intro-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: end; }
-  .p-nueva .p-intro-h1 { margin: 0; }
-  .p-intro-bajada { margin-bottom: 26px; }
-}
-
-/* ── 3. Nosotros ── */
-.p-nosotros .p-h2 { font-size: var(--fs-h2); margin-bottom: 14px; }
-.p-texto { font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: var(--p-texto); margin: 0 0 18px; }
-
-@media (min-width: 900px) {
-  .p-nosotros { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+@media (min-width: 600px) {
+  .p-nosotros { max-width: 880px; text-align: center; }
+  .p-nosotros-h1 { margin-bottom: 16px; }
+  .p-nosotros-texto { max-width: 640px; margin: 0 auto 24px; }
 }
 
 /* ── 4. ¿Por qué LUMA? ── */
@@ -1757,6 +1741,5 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .p-banner-slide, .p-banner-slide.is-activa, .p-palabra { transition: none; }
-  .p-palabra { opacity: 1; }
+  .p-banner-slide, .p-banner-slide.is-activa { transition: none; }
 }
