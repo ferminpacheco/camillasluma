@@ -1373,6 +1373,16 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   color: #fff;
   background: radial-gradient(130% 85% at 50% 30%, #2F5A93 0%, #163C72 45%, #061B3A 100%);
   isolation: isolate;
+  /* Se desliza a los costados (propuesta.js); el scroll vertical sigue. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+          user-select: none;
+}
+
+.p-banner-img, .p-banner-reflejo img { -webkit-user-drag: none; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .p-banner-escena { cursor: grab; }
+  .p-banner.is-arrastrando, .p-banner.is-arrastrando .p-banner-escena { cursor: grabbing; }
 }
 
 /* Haz de luz arriba y viñeta. */

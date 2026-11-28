@@ -6,7 +6,7 @@
    isnet-general-use, umbral 60 y alfa < 25 a 0, 800 px de ancho).
    `spots`: x / y en % de la caja de la foto. Los 2 primeros se ven en
    celular; el tercero (`soloEscritorio`) solo en escritorio.
-   La camilla NO gira ni se arrastra: queda pendiente hasta tener fotos en
+   La camilla se desliza para pasar a la otra, pero NO gira: queda pendiente hasta tener fotos en
    360° o un modelo 3D.
    ============================================= */
 const camillas = require("./propuestaCamillas.js");

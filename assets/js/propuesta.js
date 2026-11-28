@@ -153,6 +153,85 @@
     btabs.forEach(function (t) {
       t.addEventListener('click', function () { bIr(Number(t.dataset.pBtab)); bProgramar(); });
     });
+
+    /* Deslizar (dedo, mouse o trackpad) pasa a la camilla siguiente o a la
+       anterior. La camilla acompaña el arrastre y vuelve a su lugar si no
+       llega a 40 px. Tocarlo pausa la rotación 8 s. El scroll vertical sigue
+       andando por el touch-action: pan-y del CSS. */
+    var UMBRAL = 40;
+    var arrastre = null;
+    var toqueTimer = 0;
+
+    function camillaActual() { return bslides[bActual].querySelector('.p-banner-camilla'); }
+    function mover(el, dx, animar) {
+      if (!el) return;
+      el.style.transition = animar && !sinMovimiento ? 'transform 260ms cubic-bezier(0.23, 1, 0.32, 1)' : 'none';
+      el.style.transform = dx ? 'translateX(' + dx + 'px)' : '';
+    }
+    function pausarPorToque() {
+      bPausar('toque');
+      clearTimeout(toqueTimer);
+      toqueTimer = setTimeout(function () { bSeguir('toque'); }, 8000);
+    }
+
+    banner.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || e.target.closest('a, button')) return;
+      pausarPorToque();
+      arrastre = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, activo: false, el: camillaActual() };
+    });
+    banner.addEventListener('pointermove', function (e) {
+      if (!arrastre || e.pointerId !== arrastre.id) return;
+      var dx = e.clientX - arrastre.x0;
+      var dy = e.clientY - arrastre.y0;
+      if (!arrastre.activo) {
+        if (Math.abs(dx) < 6) return;
+        // Gesto vertical con el mouse: no es un deslizar.
+        if (Math.abs(dy) > Math.abs(dx)) { arrastre = null; return; }
+        arrastre.activo = true;
+        try { banner.setPointerCapture(e.pointerId); } catch (err) {}
+        banner.classList.add('is-arrastrando');
+      }
+      arrastre.dx = dx;
+      if (!sinMovimiento) mover(arrastre.el, dx, false);
+    });
+    function soltar(e) {
+      if (!arrastre || (e && e.pointerId !== arrastre.id)) return;
+      var a = arrastre;
+      arrastre = null;
+      banner.classList.remove('is-arrastrando');
+      if (!a.activo) return;
+      if (Math.abs(a.dx) >= UMBRAL && e.type === 'pointerup') {
+        bIr(bActual + (a.dx < 0 ? 1 : -1));
+        // La anterior se desvanece donde quedó y después vuelve a su lugar.
+        setTimeout(function () { mover(a.el, 0, false); }, sinMovimiento ? 0 : 620);
+      } else {
+        mover(a.el, 0, true);
+      }
+      pausarPorToque();
+    }
+    banner.addEventListener('pointerup', soltar);
+    banner.addEventListener('pointercancel', soltar);
+    // Las fotos no se arrastran como archivo.
+    banner.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    // Trackpad: deslizar con dos dedos hacia los costados.
+    var ruedaAcum = 0;
+    var ruedaFin = 0;
+    var ruedaBloqueo = false;
+    banner.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      pausarPorToque();
+      clearTimeout(ruedaFin);
+      ruedaFin = setTimeout(function () { ruedaAcum = 0; ruedaBloqueo = false; }, 180);
+      if (ruedaBloqueo) return;
+      ruedaAcum += e.deltaX;
+      if (Math.abs(ruedaAcum) >= UMBRAL) {
+        ruedaBloqueo = true;
+        bIr(bActual + (ruedaAcum > 0 ? 1 : -1));
+        ruedaAcum = 0;
+      }
+    }, { passive: false });
     banner.addEventListener('mouseenter', function () { bPausar('hover'); });
     banner.addEventListener('mouseleave', function () { bSeguir('hover'); });
     banner.addEventListener('focusin', function () { bPausar('foco'); });
