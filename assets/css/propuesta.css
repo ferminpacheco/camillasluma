@@ -1800,7 +1800,8 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 
 .p-garantia-circulo strong { font-size: var(--fs-h2); letter-spacing: 0; }
 .p-garantia-cards { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 12px; }
-.p-garantia-cards li { background: #fff; border-radius: 14px; padding: 18px; }
+.p-garantia-cards li { background: var(--p-gris); border-radius: 14px; padding: 18px; }
+.p-garantia-cards .p-circulo { background: #fff; }
 .p-garantia-card-titulo { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
 @media (max-width: 599px) { .p-garantia-card-titulo { flex-direction: column; align-items: flex-start; gap: 12px; } }
 .p-nueva .p-garantia-card-titulo h3 { font-size: var(--fs-h3); margin: 0; line-height: var(--lh-h3); }
