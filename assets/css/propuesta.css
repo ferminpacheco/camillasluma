@@ -221,8 +221,59 @@
   :root[data-scrolled] .p-header .logo-container .logo-img { max-width: 68px !important; }
 }
 
+/* Menú del celular: panel blanco que ocupa toda la pantalla debajo del
+   header (antes quedaba cortado y asomaba la página). Links a la izquierda,
+   submenús con sangría y «Pedí tu cotización» al pie. La página de atrás no
+   scrollea mientras está abierto. */
 @media (max-width: 768px) {
-  .p-header .main-nav { top: var(--p-hh); margin-right: 0; }
+  :root[data-menu-abierto], :root[data-menu-abierto] body { overflow: hidden; }
+  .p-header .main-nav {
+    position: fixed;
+    top: var(--p-hh);
+    left: 0;
+    right: 0;
+    width: auto;
+    height: calc(100vh - var(--p-hh));
+    height: calc(100dvh - var(--p-hh));
+    margin: 0;
+    padding: 8px var(--p-gutter) calc(24px + env(safe-area-inset-bottom));
+    background: #fff;
+    box-shadow: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .p-header .main-nav > ul { display: flex; align-items: stretch; min-height: 100%; }
+  .p-header .main-nav ul li { margin: 0; }
+  .p-header .main-nav > ul > li > a {
+    justify-content: space-between;
+    min-height: 56px;
+    padding: 12px 0;
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-titulo);
+    color: var(--p-azul);
+  }
+  .p-header .main-nav .dropdown-toggle .arrow-down { width: 14px; height: 14px; margin-left: 12px; }
+  .p-header .main-nav .dropdown-menu { background: none; border-radius: 0; margin: 0 0 8px; padding: 0; text-align: left; }
+  .p-header .main-nav .dropdown-menu li a {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 8px 0 8px 16px;
+    font-size: var(--fs-cuerpo);
+    color: var(--p-texto);
+  }
+  .p-header .main-nav .nav-cta-mobile { margin-top: auto; padding: 24px 0 0; }
+  .p-header .main-nav .nav-cta-mobile a {
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: var(--p-azul);
+    color: #fff;
+    font-size: var(--fs-cuerpo);
+    font-weight: var(--fw-accion);
+  }
+  .p-header .main-nav .nav-cta-mobile .icono { width: 18px; height: 18px; }
 }
 
 /* Home y Nosotros: header transparente sobre la foto, blanco al scrollear
