@@ -1,7 +1,8 @@
 {#
-  FICHA DE CAMILLA — un solo template para las 4 (propuesta 2026-11).
+  FICHA DE PRODUCTO — un solo template para las 4 camillas y la luminaria
+  (propuesta 2026-11).
 
-  Uso (en camillas-electricas/<modelo>/index.njk):
+  Uso (en camillas-electricas/<modelo>/index.njk y luminarias/index.njk):
     ficha: "premium"            ← clave de _data/fichas.js
     {% include "components/p-ficha.njk" %}
 
@@ -20,7 +21,7 @@
 
 <div class="p-ficha" data-p-ficha>
 
-  {# ── 1. PRIMERA PANTALLA ── igual en las 4: alto = 100svh − header. #}
+  {# ── 1. PRIMERA PANTALLA ── igual en todas: alto = 100svh − header. #}
   <section class="p-ficha-hero">
     {% set migasOcultas = true %}
     {% include "components/breadcrumbs.njk" %}
@@ -71,7 +72,7 @@
 
       <div class="p-ficha-compra">
         <h1 class="p-ficha-h1"><span class="p-ficha-nombre">{{ f.name }}</span> <span class="p-ficha-cat">{{ f.cat }}</span></h1>
-        <p class="p-ficha-precio"><strong>{{ pprecio(f.precio) }}</strong>{% if site.mostrar_precios %} <span>{{ f.precioNota }}</span>{% else %} <span>Venta por cotización</span>{% endif %}</p>
+        <p class="p-ficha-precio"><strong>{{ pprecio(f.precio) }}</strong>{% if site.mostrar_precios and f.precio %} <span>{{ f.precioNota }}</span>{% elif f.precio %} <span>Venta por cotización</span>{% endif %}</p>
         <ul class="p-ficha-beneficios">
           {% for b in f.beneficios %}
           <li><span class="p-ficha-beneficio-icono">{% icono b.icon %}</span>{{ b.t }}</li>
@@ -86,7 +87,7 @@
           <span>{% icono "truck" %} Envío gratis CABA y GBA</span>
         </p>
         <ul class="p-ficha-garantia-esc">
-          <li>{% icono "shield-alt" %} Garantía oficial de {{ site.garantia_meses }} meses, con motores y sistema eléctrico</li>
+          <li>{% icono "shield-alt" %} Garantía oficial de {{ site.garantia_meses }} meses{% if not f.sinMotores %}, con motores y sistema eléctrico{% endif %}</li>
           <li>{% icono "truck" %} Envíos a todo el país · gratis a CABA y GBA</li>
           <li>{% icono "wallet" %} Efectivo, transferencia o depósito, en dólares o en pesos</li>
         </ul>
@@ -100,7 +101,7 @@
     <div class="p-barra-inner">
       <div class="p-barra-texto">
         <strong>{{ f.name }}</strong>
-        <span>{{ pprecio(f.precio) }}{% if site.mostrar_precios %} + IVA{% endif %}</span>
+        <span>{{ pprecio(f.precio) }}{% if site.mostrar_precios and f.precio %} + IVA{% endif %}</span>
       </div>
       <a href="{{ whatsappLink }}" class="p-btn p-btn--azul p-btn--chico" target="_blank" rel="noopener" tabindex="-1" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
     </div>
@@ -138,7 +139,8 @@
     </div>
   </section>
 
-  {# ── 5. QUÉ INCLUYE ── #}
+  {# ── 5. QUÉ INCLUYE ── (la luminaria no lo tiene) #}
+  {% if f.incluye %}
   <section class="p-seccion p-seccion--pegada">
     <div class="p-contenedor">
       <h2 class="p-h2">Qué incluye</h2>
@@ -152,6 +154,7 @@
       </ul>
     </div>
   </section>
+  {% endif %}
 
   {# ── 6. NÚMEROS ── #}
   <section class="p-seccion p-seccion--numeros">
@@ -206,7 +209,7 @@
         {% if fichas.mostrarStock %}
         <li>{% icono "box-open" %}<span><strong>Stock real en Argentina.</strong> Sin esperar una importación.</span></li>
         {% endif %}
-        <li>{% icono "shield-alt" %}<span><strong>Garantía oficial LUMA de {{ site.garantia_meses }} meses.</strong> Incluye motores y sistema eléctrico. <a href="{{ site.garantia_url }}">Ver condiciones</a></span></li>
+        <li>{% icono "shield-alt" %}<span><strong>Garantía oficial LUMA de {{ site.garantia_meses }} meses.</strong>{% if not f.sinMotores %} Incluye motores y sistema eléctrico.{% endif %} <a href="{{ site.garantia_url }}">Ver condiciones</a></span></li>
       </ul>
     </div>
   </section>

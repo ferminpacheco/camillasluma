@@ -18,8 +18,9 @@
 
 {#
   pprecio(texto, nota) — precio de las fichas y tarjetas.
-  Con `mostrar_precios` apagado en site.json sale «Precio a consultar».
+  Con `mostrar_precios` apagado en site.json, o sin precio (luminaria), sale
+  «Precio a consultar».
 #}
 {% macro pprecio(texto, clase = "") -%}
-{%- if site.mostrar_precios -%}{{ texto }}{%- else -%}Precio a consultar{%- endif -%}
+{%- if site.mostrar_precios and texto -%}{{ texto }}{%- else -%}Precio a consultar{%- endif -%}
 {%- endmacro %}

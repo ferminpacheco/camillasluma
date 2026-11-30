@@ -319,6 +319,76 @@ module.exports = {
     relacionados: [R.one, R.tech, R.lum],
   },
 
-  // Bloque «Pago, envío y garantía» (igual en las 4).
+  // Luminaria: mismo template que las camillas. Textos sacados de la ficha
+  // anterior (/luminarias/ y sus preguntas frecuentes), sin datos nuevos.
+  // Sin precio (venta a consultar, como antes), sin «Qué incluye» y sin la
+  // mención de motores en la garantía (`sinMotores`).
+  luminaria: {
+    codigo: "luminaria",
+    name: "Luminaria LED LUMA",
+    cat: "Lámpara LED de 3 colores de luz",
+    precio: null,
+    sinMotores: true,
+    colores: [
+      { label: "Blanco", hex: "#FFFFFF" },
+      { label: "Negro", hex: "#1A1A1A" },
+    ],
+    galeria: [
+      { color: "Blanco", label: "Blanco", img: "/images/luma-luminarias/portada-luminaria-blanca.webp", alt: "Luminaria LED LUMA para consultorio estético, color blanco" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-luminarias/hf_20260814_234841_f9447d71-9773-424a-87bc-beea4a9f98d3.webp", alt: "Luminaria LED LUMA blanca junto a un sillón de tratamiento" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-luminarias/hf_20260814_234816_04c03a81-6301-4216-b608-ee40bf56e27f.webp", alt: "Luminaria LED LUMA blanca encendida en un consultorio" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-luminarias/hf_20260814_234902_10a5b3ee-af42-4349-a93c-af481c88e31a.webp", alt: "Detalle del cabezal en arco de la Luminaria LED LUMA blanca, encendida" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-luminarias/hf_20260814_234825_23624cc4-c340-4dc9-b550-6a49552634ca.webp", alt: "Base circular de la Luminaria LED LUMA blanca" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-luminarias/hf_20260814_234810_25b8d1f4-0001-4d3a-bf0e-fc289d7d84bb.webp", alt: "Luminaria LED LUMA blanca en un consultorio con piso de madera" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-luminarias/luminaria-blanca-1.webp", alt: "Luminaria LED LUMA blanca en el pasillo de un consultorio de estética" },
+      { color: "Negro", label: "Negro", img: "/images/luma_luminaria.webp", alt: "Luminaria LED LUMA para consultorio estético, color negro" },
+      { color: "Negro", label: "Negro", img: "/images/luma-luminarias/hf_20260814_234847_eb029ad4-a052-4267-aecf-ddc56953ddb8.webp", alt: "Luminaria LED LUMA negra encendida en un consultorio" },
+    ],
+    beneficios: [
+      { icon: "lightbulb", t: "3 colores de luz: fría, media y cálida" },
+      { icon: "circle-notch", t: "Aro que gira 360°" },
+      { icon: "up-down", t: "Altura regulable de 1,28 a 1,74 m" },
+    ],
+    cruce: null,
+    usosSub: "Para procedimientos estéticos, dermatológicos y médicos. Acompaña la línea visual de los equipos LUMA.",
+    usos: [
+      { icon: "wand-magic-sparkles", t: "Procedimientos estéticos", d: "Luz clara y pareja sobre la zona de trabajo, sin puntos concentrados." },
+      { icon: "user-doctor", t: "Dermatología", d: "Luz fría para ver el detalle de la piel con fidelidad de color." },
+      { icon: "stethoscope", t: "Consultorio médico", d: "Brazo en voladizo: la luz queda sobre la camilla sin que el pie estorbe." },
+      { icon: "spa", t: "Jornadas largas y bienestar", d: "Luz media o cálida para trabajar horas sin cansar la vista." },
+    ],
+    incluye: null,
+    numerosImg: "/images/luma-luminarias/hf_20260814_234902_10a5b3ee-af42-4349-a93c-af481c88e31a.webp",
+    numerosAlt: "Cabezal en arco de la Luminaria LED LUMA blanca, encendida",
+    numeros: [
+      { big: "3", small: "colores de luz" },
+      { big: "360°", small: "de giro del aro" },
+      { big: "1,28–1,74", small: "m de altura" },
+      { big: "1", small: "interruptor para los 3 colores" },
+      { big: "2", small: "colores: blanco y negro" },
+      { big: "Único", small: "tamaño" },
+    ],
+    numerosNota: "Cabezal en arco de luz continua · brazo en voladizo · base de bajo perfil con peso.",
+    specs: [
+      { title: "Iluminación", rows: [
+        { k: "Cabezal de luz", v: "Arco luminoso continuo, con luz difusa y pareja, sin puntos concentrados" },
+        { k: "Colores de luz", v: "Fría, media y cálida" },
+        { k: "Cambio de color", v: "Apagando y prendiendo el mismo interruptor" },
+        { k: "Aro", v: "Gira 360° para orientarlo sobre la zona de trabajo" },
+      ] },
+      { title: "Estructura y medidas", rows: [
+        { k: "Altura", v: "Regulable de 1,28 m a 1,74 m" },
+        { k: "Caño vertical", v: "Con unión telescópica para regular la altura" },
+        { k: "Brazo", v: "En voladizo: deja el cabezal por delante del pie, sobre la camilla" },
+        { k: "Base", v: "Disco circular plano, de bajo perfil y con peso para dar estabilidad" },
+        { k: "Colores", v: "Blanco y negro" },
+        { k: "Tamaño", v: "Único" },
+      ] },
+    ],
+    consultoriosFiltro: null,
+    relacionados: [R.premium, R.one, R.tech],
+  },
+
+  // Bloque «Pago, envío y garantía» (igual en las 5).
   mostrarStock: false,
 };
