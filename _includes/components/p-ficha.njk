@@ -204,20 +204,7 @@
 
   {# ── 11. PREGUNTAS FRECUENTES ── salen de `faqs` del front matter (lo mismo
      que lee el schema FAQPage). #}
-  {% set pfaqs = faqs | faqsVisibles %}
-  {% if pfaqs.length %}
-  <section class="p-seccion p-faq">
-    <div class="p-contenedor p-faq-inner">
-      <h2 class="p-h2">Preguntas frecuentes</h2>
-      {% for q in pfaqs %}
-      <details class="p-faq-item"{% if loop.first %} open{% endif %}>
-        <summary>{{ q.q }}</summary>
-        <div class="p-faq-respuesta">{{ q.a | safe }}</div>
-      </details>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
+  {% include "components/p-faq.njk" %}
 
   {# ── 12. COMPLETÁ TU CABINA ── #}
   <section class="p-seccion">
