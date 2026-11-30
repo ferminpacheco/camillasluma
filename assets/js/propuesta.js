@@ -12,52 +12,223 @@
   var escritorio = window.matchMedia('(min-width: 900px)');
   var raiz = document.body;
 
-  /* ── Ficha: galería con miniaturas, puntos o colores ──────────── */
-  document.querySelectorAll('[data-p-galeria]').forEach(function (gal) {
-    var slides = gal.querySelectorAll('[data-p-slide]');
-    var botones = gal.querySelectorAll('[data-p-ir]');
-    var num = gal.querySelector('[data-p-num]');
-    var label = gal.querySelector('[data-p-label]');
-    var total = slides.length;
-    var actual = 0;
-    if (total < 2) return;
+  /* ── Ficha: galería ─────────────────────────────────────────────
+     Flechas, puntos o miniaturas, deslizar (dedo, mouse o trackpad) y el
+     visor grande al tocar la foto. Con colores (Premium) cada color tiene
+     su grupo de fotos (data-p-grupo): las flechas recorren solo ese grupo
+     y el contador cuenta solo esas. */
+  var UMBRAL_GAL = 40;
 
-    function ir(i) {
-      actual = (i + total) % total;
-      slides.forEach(function (s, k) {
-        var on = k === actual;
+  // Deslizar a los costados sobre `el`: dedo/mouse (pointer) y trackpad
+  // (wheel horizontal). `paso(+1|-1)` pasa de foto. El scroll vertical
+  // sigue funcionando (touch-action: pan-y en el CSS).
+  function deslizable(el, paso) {
+    var ini = null;
+    var huboGesto = false;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || e.target.closest('button:not([data-p-abrir]), a')) return;
+      ini = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      huboGesto = false;
+    });
+    el.addEventListener('pointerup', function (e) {
+      if (!ini || e.pointerId !== ini.id) return;
+      var dx = e.clientX - ini.x;
+      var dy = e.clientY - ini.y;
+      ini = null;
+      if (Math.abs(dx) >= UMBRAL_GAL && Math.abs(dx) > Math.abs(dy)) {
+        huboGesto = true;
+        paso(dx < 0 ? 1 : -1);
+      }
+    });
+    el.addEventListener('pointercancel', function () { ini = null; });
+    // Un deslizar no es un click (no abre el visor).
+    el.addEventListener('click', function (e) {
+      if (huboGesto) { e.stopPropagation(); e.preventDefault(); huboGesto = false; }
+    }, true);
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    var acum = 0, bloqueo = false, fin = 0;
+    el.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      clearTimeout(fin);
+      fin = setTimeout(function () { acum = 0; bloqueo = false; }, 180);
+      if (bloqueo) return;
+      acum += e.deltaX;
+      if (Math.abs(acum) >= UMBRAL_GAL) { bloqueo = true; paso(acum > 0 ? 1 : -1); acum = 0; }
+    }, { passive: false });
+  }
+
+  // Visor: uno solo por página, se arma la primera vez que se abre.
+  var visor = null;
+  function abrirVisor(fotos, desde, alCambiar) {
+    if (!visor) {
+      visor = document.createElement('div');
+      visor.className = 'p-visor';
+      visor.setAttribute('role', 'dialog');
+      visor.setAttribute('aria-modal', 'true');
+      visor.setAttribute('aria-label', 'Fotos');
+      visor.hidden = true;
+      visor.innerHTML =
+        '<div class="p-visor-escena" data-v-escena><img class="p-visor-img" alt="" data-v-img></div>' +
+        '<button type="button" class="p-visor-cerrar" data-v-cerrar aria-label="Cerrar">' + icono('xmark') + '</button>' +
+        '<button type="button" class="p-visor-flecha p-visor-flecha--ant" data-v-ant aria-label="Foto anterior">' + icono('chevron-left') + '</button>' +
+        '<button type="button" class="p-visor-flecha p-visor-flecha--sig" data-v-sig aria-label="Foto siguiente">' + icono('chevron-right') + '</button>' +
+        '<span class="p-visor-contador" aria-live="polite" data-v-num></span>';
+      document.body.appendChild(visor);
+    }
+    var img = visor.querySelector('[data-v-img]');
+    var num = visor.querySelector('[data-v-num]');
+    var ant = visor.querySelector('[data-v-ant]');
+    var sig = visor.querySelector('[data-v-sig]');
+    var i = desde;
+    var foco = document.activeElement;
+
+    function mostrar(k) {
+      i = (k + fotos.length) % fotos.length;
+      var f = fotos[i];
+      img.removeAttribute('srcset');
+      img.src = f.src;
+      if (f.srcset) { img.srcset = f.srcset; img.sizes = '100vw'; }
+      img.alt = f.alt;
+      num.textContent = (i + 1) + ' / ' + fotos.length;
+      if (alCambiar) alCambiar(i);
+    }
+    var varias = fotos.length > 1;
+    ant.hidden = sig.hidden = num.hidden = !varias;
+
+    function cerrar() {
+      visor.classList.remove('is-abierto');
+      document.documentElement.classList.remove('p-visor-abierto');
+      document.removeEventListener('keydown', teclas);
+      visor.onclick = null;
+      setTimeout(function () { if (!visor.classList.contains('is-abierto')) visor.hidden = true; }, sinMovimiento ? 0 : 220);
+      if (foco && foco.focus) foco.focus({ preventScroll: true });
+    }
+    function teclas(e) {
+      if (e.key === 'Escape') cerrar();
+      else if (e.key === 'ArrowRight' && varias) mostrar(i + 1);
+      else if (e.key === 'ArrowLeft' && varias) mostrar(i - 1);
+      else if (e.key === 'Tab') {
+        // El foco queda adentro del visor.
+        var bs = [].filter.call(visor.querySelectorAll('button'), function (b) { return !b.hidden; });
+        var p = bs.indexOf(document.activeElement);
+        e.preventDefault();
+        bs[(p + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+      }
+    }
+    // Click afuera de la foto (en el fondo borroso) o en la cruz: cierra.
+    visor.onclick = function (e) {
+      if (e.target.closest('[data-v-cerrar]')) return cerrar();
+      if (e.target.closest('[data-v-ant]')) return mostrar(i - 1);
+      if (e.target.closest('[data-v-sig]')) return mostrar(i + 1);
+      if (!e.target.closest('[data-v-img]')) cerrar();
+    };
+    if (!visor.dataset.deslizable) {
+      visor.dataset.deslizable = '1';
+      deslizable(visor.querySelector('[data-v-escena]'), function (d) { if (visor.pasar) visor.pasar(d); });
+    }
+    visor.pasar = function (d) { if (varias) mostrar(i + d); };
+
+    mostrar(i);
+    visor.hidden = false;
+    document.documentElement.classList.add('p-visor-abierto');
+    requestAnimationFrame(function () { visor.classList.add('is-abierto'); });
+    document.addEventListener('keydown', teclas);
+    visor.querySelector('[data-v-cerrar]').focus({ preventScroll: true });
+  }
+
+  // Íconos del visor: se copian de los que ya están en la página (el
+  // shortcode {% icono %} los deja como <i class="icono fa-…">).
+  function icono(nombre) {
+    var i = document.querySelector('i.fa-' + nombre);
+    if (i) {
+      // Sin las clases del lugar de origen (la cruz del menú está oculta).
+      var copia = i.cloneNode(true);
+      copia.className = 'icono fa-' + nombre;
+      return copia.outerHTML;
+    }
+    return nombre === 'xmark' ? '×' : (nombre === 'chevron-left' ? '‹' : '›');
+  }
+
+  document.querySelectorAll('[data-p-galeria]').forEach(function (gal) {
+    var slides = [].slice.call(gal.querySelectorAll('[data-p-slide]'));
+    var puntos = gal.querySelectorAll('[data-p-ir]');
+    var colores = gal.querySelectorAll('[data-p-color]');
+    var num = gal.querySelector('[data-p-num]');
+    var total = gal.querySelector('[data-p-total]');
+    var label = gal.querySelector('[data-p-label]');
+    var ant = gal.querySelector('[data-p-ant]');
+    var sig = gal.querySelector('[data-p-sig]');
+    var foto = gal.querySelector('.p-ficha-foto');
+    var actual = 0;
+    var grupo = slides[0].dataset.pGrupo || null;
+
+    // Índices de las fotos del grupo activo (o todas).
+    function delGrupo() {
+      return slides.map(function (s, k) { return k; }).filter(function (k) {
+        return !grupo || slides[k].dataset.pGrupo === grupo;
+      });
+    }
+
+    function ir(k) {
+      actual = k;
+      var lista = delGrupo();
+      slides.forEach(function (s, n) {
+        var on = n === actual;
         s.classList.toggle('is-activa', on);
         if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
-        // Las fotos que no se ven arrancan lazy: al mostrarlas se piden ya.
-        if (on) { var img = s.querySelector('img'); if (img) img.loading = 'eager'; }
+        if (on) { var im = s.querySelector('img'); if (im) im.loading = 'eager'; }
       });
-      botones.forEach(function (b) {
+      // La siguiente también se pide ya, así el cambio no espera la red.
+      var proxima = slides[lista[(lista.indexOf(actual) + 1) % lista.length]];
+      if (proxima) { var pi = proxima.querySelector('img'); if (pi) pi.loading = 'eager'; }
+      puntos.forEach(function (b) {
         var on = Number(b.dataset.pIr) === actual;
         b.classList.toggle('is-activo', on);
         if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (on && b.dataset.label && label) label.textContent = b.dataset.label;
+        if (b.dataset.pGrupo) b.hidden = b.dataset.pGrupo !== grupo;
       });
-      if (num) num.textContent = actual + 1;
+      colores.forEach(function (b) {
+        var on = b.dataset.pColor === grupo;
+        b.classList.toggle('is-activo', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (label) label.textContent = slides[actual].dataset.label || '';
+      if (num) num.textContent = lista.indexOf(actual) + 1;
+      if (total) total.textContent = lista.length;
+      if (ant) ant.hidden = sig.hidden = lista.length < 2;
     }
 
-    botones.forEach(function (b) {
+    function paso(d) {
+      var lista = delGrupo();
+      if (lista.length < 2) return;
+      var p = lista.indexOf(actual);
+      ir(lista[(p + d + lista.length) % lista.length]);
+    }
+
+    puntos.forEach(function (b) {
       b.addEventListener('click', function () { ir(Number(b.dataset.pIr)); });
     });
-    var ant = gal.querySelector('[data-p-ant]');
-    var sig = gal.querySelector('[data-p-sig]');
-    if (ant) ant.addEventListener('click', function () { ir(actual - 1); });
-    if (sig) sig.addEventListener('click', function () { ir(actual + 1); });
+    colores.forEach(function (b) {
+      b.addEventListener('click', function () {
+        grupo = b.dataset.pColor;
+        ir(delGrupo()[0]);
+      });
+    });
+    if (ant) ant.addEventListener('click', function () { paso(-1); });
+    if (sig) sig.addEventListener('click', function () { paso(1); });
+    deslizable(foto, paso);
 
-    // Deslizar con el dedo sobre la foto.
-    var foto = gal.querySelector('.p-ficha-foto');
-    var x0 = null;
-    foto.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    foto.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1));
-      x0 = null;
-    }, { passive: true });
+    // Tocar la foto la abre en el visor, con las fotos del grupo activo.
+    var abrir = gal.querySelector('[data-p-abrir]');
+    if (abrir) abrir.addEventListener('click', function () {
+      var lista = delGrupo();
+      var fotos = lista.map(function (k) {
+        var im = slides[k].querySelector('img');
+        return { src: im.getAttribute('src'), srcset: im.getAttribute('srcset'), alt: im.alt };
+      });
+      abrirVisor(fotos, lista.indexOf(actual), function (p) { ir(lista[p]); });
+    });
   });
 
   /* ── Ficha: barra fija ────────────────────────────────────────

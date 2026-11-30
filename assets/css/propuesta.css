@@ -580,7 +580,27 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   min-height: 0;
   overflow: hidden;
   background: var(--p-gris);
+  /* Se desliza a los costados (propuesta.js); el scroll vertical sigue. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+          user-select: none;
 }
+
+.p-ficha-slide img { -webkit-user-drag: none; }
+
+/* Toda la foto es un botón que abre el visor; flechas, contador y selector
+   quedan por encima. */
+.p-ficha-abrir {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.p-ficha-abrir:focus-visible { outline: 2px solid var(--p-azul); outline-offset: -4px; }
+.p-ficha-flecha, .p-ficha-contador, .p-ficha-selector { z-index: 2; }
 
 .p-ficha-slide {
   position: absolute;
@@ -609,14 +629,22 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   border: 0;
   background: rgba(255, 255, 255, 0.9);
   color: var(--p-azul);
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
+.p-ficha-flecha[hidden] { display: none; }
 .p-ficha-flecha .icono { width: 14px; height: 14px; }
+@media (max-width: 899px) {
+  .p-ficha-flecha { width: 36px; height: 36px; }
+  /* Con 7 a 9 fotos los puntos no entran: alcanzan flechas y contador; la
+     pastilla muestra el nombre de la foto. */
+  .p-ficha-selector .p-ficha-punto { display: none; }
+  .p-ficha-selector:not(:has(.p-ficha-color)) { padding-right: 14px; }
+}
 .p-ficha-flecha--ant { left: 12px; }
 .p-ficha-flecha--sig { right: 12px; }
 
@@ -683,6 +711,102 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 .p-ficha-punto.is-activo { background: var(--p-azul); }
 
 .p-ficha-minis { display: none; }
+
+/* ── Visor de fotos (ficha) ── la foto grande sobre la página borrosa.
+   Se cierra con la cruz, tocando el fondo o con Esc. Flechas, teclado y
+   deslizar (dedo o trackpad) cambian de foto. */
+html.p-visor-abierto, html.p-visor-abierto body { overflow: hidden; }
+html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity: 0; visibility: hidden; }
+
+.p-visor {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 16px;
+  background: rgba(10, 41, 86, 0.5);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.p-visor[hidden] { display: none; }
+.p-visor.is-abierto { opacity: 1; }
+
+.p-visor-escena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+          user-select: none;
+}
+
+.p-visor-img {
+  display: block;
+  max-width: min(100%, 1100px);
+  max-height: calc(100vh - 128px);
+  max-height: calc(100dvh - 128px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  -webkit-user-drag: none;
+  transform: scale(0.97);
+  transition: transform 220ms var(--ease-out);
+}
+.p-visor.is-abierto .p-visor-img { transform: none; }
+
+.p-visor-cerrar,
+.p-visor-flecha {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--p-azul);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+.p-visor-cerrar[hidden], .p-visor-flecha[hidden], .p-visor-contador[hidden] { display: none; }
+.p-visor-cerrar .icono, .p-visor-flecha .icono { width: 16px; height: 16px; }
+.p-visor-cerrar { top: 12px; right: 12px; }
+.p-visor-flecha { top: 50%; transform: translateY(-50%); }
+.p-visor-flecha--ant { left: 12px; }
+.p-visor-flecha--sig { right: 12px; }
+.p-visor-cerrar:focus-visible, .p-visor-flecha:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.p-visor-contador {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: var(--p-azul);
+  font-size: var(--fs-chico);
+  font-weight: var(--fw-accion);
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+
+@media (min-width: 900px) {
+  .p-visor { padding: 72px 96px; }
+  .p-visor-cerrar { top: 20px; right: 24px; }
+  .p-visor-flecha--ant { left: 24px; }
+  .p-visor-flecha--sig { right: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-visor, .p-visor-img { transition: none; }
+}
 
 /* Bloque de compra */
 .p-ficha-compra {
@@ -787,7 +911,6 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
     align-items: stretch;
   }
   .p-ficha-foto { border-radius: var(--p-radio); }
-  .p-ficha-flecha { display: inline-flex; }
   .p-ficha-selector .p-ficha-punto { display: none; }
   .p-ficha-minis { display: flex; gap: 12px; margin-top: 12px; flex: none; }
   .p-ficha-mini {
