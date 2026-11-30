@@ -43,9 +43,10 @@ faqs:
 {% from "components/p-macros.njk" import pimg, pprecio with context %}
 {% set d = propuestaCamillas %}
 
-{# ── 1. BANNER ── 360 px en celular, 400 en escritorio. Migas ocultas: la ruta
-   queda para lectores de pantalla y el BreadcrumbList sigue en el código. #}
-<section class="p-hub-hero">
+{# ── 1. BANNER ── toda la primera pantalla. Migas ocultas: la ruta queda
+   para lectores de pantalla y el BreadcrumbList sigue en el código. El
+   flotante de WhatsApp no aparece mientras se ve (data-p-wa-tapa). #}
+<section class="p-hub-hero" style="--hub-x: 100%;" data-p-wa-tapa>
   {{ pimg("/images/banner-camillas-electricas.webp", "Camillas eléctricas LUMA en un consultorio: camilla premium y camilla ginecológica", "100vw", "p-hub-hero-img", "alta") }}
   <div class="p-hub-hero-inner p-contenedor">
     {% set migasOcultas = true %}
@@ -62,41 +63,7 @@ faqs:
   </div>
 </section>
 
-{# ── 2. ¿PARA QUIÉN ES CADA UNA? ── escritorio: 3 tarjetas en fila; celular:
-   3 pestañas (arranca en Medicina estética) y una sola tarjeta. #}
-<section class="p-seccion p-para" data-p-para>
-  <div class="p-contenedor">
-    <h2 class="p-h2">¿Para quién es cada una?</h2>
-    <div class="p-para-tabs" role="tablist" aria-label="Especialidad">
-      {% for g in d.guia %}
-      <button type="button" role="tab" class="p-para-tab{% if g.inicial %} is-activa{% endif %}" id="p-para-tab-{{ loop.index }}" aria-controls="p-para-{{ loop.index }}" aria-selected="{{ 'true' if g.inicial else 'false' }}"{% if not g.inicial %} tabindex="-1"{% endif %} data-p-para-tab="{{ loop.index0 }}">{{ g.tab }}</button>
-      {% endfor %}
-    </div>
-    <div class="p-para-cards">
-      {% for g in d.guia %}
-      <div class="p-para-card{% if g.inicial %} is-activa{% endif %}" id="p-para-{{ loop.index }}" role="tabpanel" aria-labelledby="p-para-tab-{{ loop.index }}" data-p-para-card>
-        <h3 class="p-para-esp"><span class="p-para-icono">{% icono g.icon %}</span><span><span class="p-solo-cel-i">Para </span><span class="p-para-nombre">{{ g.esp }}</span><span class="p-solo-cel-i">:</span></span></h3>
-        <ul class="p-para-modelos">
-          {% for m in g.modelos %}
-          <li>
-            <a href="{{ m.url }}">
-              <span class="p-para-foto" style="--pos: {{ m.pos }};">{{ pimg(m.img, "", "96px") }}</span>
-              <span class="p-para-texto"><strong>{{ m.name }}</strong><span>{{ m.dGuia }}</span></span>
-              <span class="p-para-flecha" aria-hidden="true">→</span>
-            </a>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-  {# Marca para el flotante de WhatsApp: no aparece hasta pasar la guía
-     (en celular la tapaba). Ver propuesta.js → data-p-wa-despues. #}
-  <div data-p-wa-despues aria-hidden="true"></div>
-</section>
-
-{# ── 3. LOS 4 MODELOS ── 2 × 2 en celular, 4 columnas en escritorio. #}
+{# ── 2. LOS 4 MODELOS ── 2 × 2 en celular, 4 columnas en escritorio. #}
 <section class="p-seccion">
   <div class="p-contenedor">
     <h2 class="p-h2">Los 4 modelos</h2>
@@ -112,6 +79,33 @@ faqs:
       </li>
       {% endfor %}
     </ul>
+  </div>
+</section>
+
+{# ── 3. ¿PARA QUIÉN ES CADA UNA? ── escritorio: 3 tarjetas en fila;
+   celular: las 3 tarjetas una debajo de la otra (sin pestañas, para que
+   nadie se pierda las otras especialidades). #}
+<section class="p-seccion p-para">
+  <div class="p-contenedor">
+    <h2 class="p-h2">¿Para quién es cada una?</h2>
+    <div class="p-para-cards">
+      {% for g in d.guia %}
+      <div class="p-para-card">
+        <h3 class="p-para-esp"><span class="p-para-icono">{% icono g.icon %}</span><span><span class="p-solo-cel-i">Para </span><span class="p-para-nombre">{{ g.esp }}</span><span class="p-solo-cel-i">:</span></span></h3>
+        <ul class="p-para-modelos">
+          {% for m in g.modelos %}
+          <li>
+            <a href="{{ m.url }}">
+              <span class="p-para-foto" style="--pos: {{ m.pos }};">{{ pimg(m.img, "", "96px") }}</span>
+              <span class="p-para-texto"><strong>{{ m.name }}</strong><span>{{ m.dGuia }}</span></span>
+              <span class="p-para-flecha" aria-hidden="true">→</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
   </div>
 </section>
 

@@ -308,45 +308,6 @@
     });
   });
 
-  /* ── Flotante de WhatsApp oculto hasta pasar un bloque ─────────
-     Una página marca con [data-p-wa-despues] el punto desde el que el
-     flotante puede aparecer (en /camillas-electricas/, después de la guía
-     «¿Para quién es cada una?», que en celular quedaba tapada). El botón se
-     muestra recién cuando esa marca salió por arriba de la pantalla, o sea
-     cuando la guía ya quedó atrás. */
-  var waDespues = document.querySelector('[data-p-wa-despues]');
-  if (waDespues && 'IntersectionObserver' in window) {
-    raiz.classList.add('p-oculta-wa');
-    new IntersectionObserver(function (e) {
-      var guiaAtras = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
-      raiz.classList.toggle('p-oculta-wa', !guiaAtras);
-    }).observe(waDespues);
-  }
-
-  /* ── Todas las camillas: pestañas de «¿Para quién es cada una?» ──
-     En celular y tablet se ve una sola tarjeta; en escritorio, las tres
-     (CSS). */
-  document.querySelectorAll('[data-p-para]').forEach(function (caja) {
-    var tabs = caja.querySelectorAll('[data-p-para-tab]');
-    var cards = caja.querySelectorAll('[data-p-para-card]');
-    function elegir(i) {
-      tabs.forEach(function (t, k) {
-        t.classList.toggle('is-activa', k === i);
-        t.setAttribute('aria-selected', k === i ? 'true' : 'false');
-        t.tabIndex = k === i ? 0 : -1;
-      });
-      cards.forEach(function (c, k) { c.classList.toggle('is-activa', k === i); });
-    }
-    tabs.forEach(function (t, k) {
-      t.addEventListener('click', function () { elegir(k); });
-      t.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        var n = (k + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-        elegir(n); tabs[n].focus();
-      });
-    });
-  });
-
   /* ── Todas las camillas: comparador de dos en celular ───────────── */
   document.querySelectorAll('[data-p-comp]').forEach(function (caja) {
     caja.querySelectorAll('[data-p-comp-lado]').forEach(function (sel) {

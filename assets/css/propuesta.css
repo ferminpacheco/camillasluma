@@ -1894,40 +1894,12 @@ html:has(.p-banner-pista), body.p-home { overflow-x: clip; }
    TODAS LAS CAMILLAS (/camillas-electricas/) — versión 2026-11-29
    ============================================= */
 
-/* ¿Para quién es cada una? Celular y tablet: pestañas + una tarjeta.
-   Escritorio: las 3 tarjetas en fila. Tiene que entrar en la primera
-   pantalla (1440 × 900 y 375 × 812). */
+/* ¿Para quién es cada una? Celular y tablet: las 3 tarjetas una debajo de
+   la otra. Escritorio: las 3 en fila. */
 .p-para .p-h2 { margin-bottom: 16px; }
 
-.p-para-tabs {
-  display: flex;
-  gap: 6px;
-  margin: 0 calc(-1 * var(--p-gutter)) 12px;
-  padding: 0 var(--p-gutter);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.p-para-tabs::-webkit-scrollbar { display: none; }
-
-.p-para-tab {
-  flex: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 10px 16px;
-  background: var(--p-gris);
-  color: var(--p-azul);
-  font-family: var(--font-cuerpo);
-  font-size: var(--fs-chico);
-  font-weight: var(--fw-accion);
-  cursor: pointer;
-}
-
-.p-para-tab.is-activa { background: var(--p-azul); color: #fff; }
-.p-para-tab:focus-visible { outline: 2px solid var(--p-azul); outline-offset: 2px; }
-
-.p-para-card { display: none; background: var(--p-gris); border-radius: 18px; padding: 16px; }
-.p-para-card.is-activa { display: block; }
+.p-para-cards { display: grid; gap: 12px; }
+.p-para-card { background: var(--p-gris); border-radius: 18px; padding: 16px; }
 
 .p-nueva .p-para-esp {
   display: flex;
@@ -1965,9 +1937,7 @@ html:has(.p-banner-pista), body.p-home { overflow-x: clip; }
 .p-para-flecha { flex: none; }
 
 @media (min-width: 900px) {
-  .p-para-tabs { display: none; }
-  .p-para-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  .p-para-card, .p-para-card.is-activa { display: block; }
+  .p-para-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   .p-nueva .p-para-esp { color: var(--p-azul); font-weight: var(--fw-titulo); white-space: nowrap; }
   .p-para-nombre { font-weight: var(--fw-titulo); }
   .p-para-icono {

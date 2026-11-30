@@ -20,12 +20,12 @@ const NO = "—";
 module.exports = {
   modelos: MODELOS,
 
-  // «¿Para quién es cada una?»: en escritorio, 3 tarjetas; en celular, 3
-  // pestañas (`tab`) que arrancan en Medicina estética (`inicial`).
+  // «¿Para quién es cada una?»: 3 tarjetas (en fila en escritorio, una
+  // debajo de la otra en celular).
   guia: [
-    { tab: "Ginecología", esp: "Ginecología y consultorio general", icon: "stethoscope", modelos: [MODELOS[3]] },
-    { tab: "Medicina estética", esp: "Medicina estética y dermatología", icon: "user-doctor", modelos: [MODELOS[0], MODELOS[1]], inicial: true },
-    { tab: "Centros estéticos", esp: "Centros de estética", icon: "spa", modelos: [MODELOS[2]] },
+    { esp: "Ginecología y consultorio general", icon: "stethoscope", modelos: [MODELOS[3]] },
+    { esp: "Medicina estética y dermatología", icon: "user-doctor", modelos: [MODELOS[0], MODELOS[1]] },
+    { esp: "Centros de estética", icon: "spa", modelos: [MODELOS[2]] },
   ],
 
   // Comparador. Ginecológica: «Botonera de pie» Sí (modelo nuevo GINGAL 1,
