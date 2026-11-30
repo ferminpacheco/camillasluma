@@ -361,7 +361,8 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   .pf-footer-showrooms-esc { display: block; margin-top: 8px !important; }
 }
 
-/* ── SHOWROOM (home y fichas) ─────────────────── */
+/* ── SHOWROOMS (bloque-showroom.njk: home, Nosotros, Carritos y fichas) ──
+   Mismo diseño en todas las páginas; solo cambia la foto de fondo. */
 
 .p-showroom {
   position: relative;
@@ -373,27 +374,23 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 .p-showroom-fondo {
   display: block;
   width: 100%;
-  height: 300px;
+  height: 280px;
   object-fit: cover;
-  object-position: 40% 50%;
+  object-position: 50% 50%;
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
 .p-showroom-inner {
   max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
-  margin: 0 auto;
-  padding: 0 var(--p-gutter) 36px;
+  margin: -20px auto 0;
+  padding: 0 var(--p-gutter) var(--sec);
   position: relative;
-  margin-top: -24px;
 }
 
 .p-nueva .p-showroom h2,
 .p-showroom h2 {
   color: #fff;
-  font-size: var(--fs-h2);
-  font-weight: var(--fw-titulo);
-  line-height: 1.15;
   margin: 0 0 16px;
 }
 
@@ -411,8 +408,8 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   align-items: center;
   gap: 5px;
   font-size: var(--fs-chico);
-  font-weight: 600;
-  padding: 6px 10px;
+  font-weight: var(--fw-accion);
+  padding: 5px 9px;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
@@ -420,16 +417,19 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 
 .p-showroom-etiquetas .icono { width: 11px; height: 11px; }
 
+.p-showroom-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 20px; }
+.p-showroom-minis figure { margin: 0; background: #fff; border-radius: 12px; overflow: hidden; }
+.p-showroom-minis img { display: block; width: 100%; height: 104px; object-fit: cover; }
+.p-showroom-minis figcaption { color: var(--p-azul); font-size: var(--fs-chico); font-weight: var(--fw-accion); padding: 8px 10px; }
+
 .p-showroom-botones { display: grid; gap: 10px; }
-.p-showroom-minis { display: none; }
 
 @media (min-width: 900px) {
-  .p-showroom { min-height: 620px; display: flex; align-items: center; }
+  .p-showroom { height: 600px; }
   .p-showroom-fondo {
     position: absolute;
     inset: 0;
     height: 100%;
-    object-position: 50% 50%;
     -webkit-mask-image: none;
             mask-image: none;
   }
@@ -438,33 +438,32 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(90deg, rgba(10, 41, 86, 0.95) 0%, rgba(10, 41, 86, 0.78) 30%, rgba(10, 41, 86, 0.25) 60%, rgba(10, 41, 86, 0) 80%);
+    background: linear-gradient(90deg, rgba(10, 41, 86, 0.88) 0%, rgba(10, 41, 86, 0.6) 32%, rgba(10, 41, 86, 0) 58%);
   }
   .p-showroom-inner {
     z-index: 2;
-    width: 100%;
+    height: 100%;
     margin-top: 0;
-    padding-top: 64px;
-    padding-bottom: 48px;
+    padding-top: 0;
+    padding-bottom: 0;
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 32px;
-    min-height: 620px;
+    align-items: center;
   }
-  .p-showroom-texto { align-self: center; }
   .p-showroom-botones { display: flex; gap: 12px; }
-  .p-showroom-minis { display: flex; gap: 14px; align-self: flex-end; }
-  .p-showroom-minis figure {
+  .p-showroom-etiquetas { margin-bottom: 24px; }
+  .p-showroom-etiquetas li { padding: 6px 12px; }
+  /* Fotitos abajo a la derecha del bloque. */
+  .p-showroom-minis {
+    position: absolute;
+    right: var(--p-gutter);
+    bottom: 40px;
+    display: flex;
+    gap: 14px;
     margin: 0;
-    width: 220px;
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
   }
-  .p-showroom-minis img { display: block; width: 100%; height: 124px; object-fit: cover; }
-  .p-showroom-minis figcaption { color: var(--p-azul); font-size: var(--fs-chico); font-weight: var(--fw-accion); padding: 10px 12px; }
+  .p-showroom-minis figure { width: 220px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+  .p-showroom-minis img { height: 124px; }
+  .p-showroom-minis figcaption { padding: 10px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

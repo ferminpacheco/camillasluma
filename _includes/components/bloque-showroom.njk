@@ -1,75 +1,55 @@
-<section class="bloque-showroom" id="showrooms">
-  {# El wrapper interno replica .nosotros-seccion-inner (1100px centrado).
-     Sin él el h2 arrancaba al 5% del viewport y quedaba ~300px a la izquierda
-     del resto de los títulos de la página. #}
-  <div class="bloque-showroom-inner">
-    <p class="section-tag">SHOWROOMS</p>
-    <h2>Vení a probarla</h2>
-    <p class="bloque-showroom-bajada">Dos showrooms en CABA. Probá la camilla, sentí los materiales y decidí con todo a la vista.</p>
+{#
+  SHOWROOMS — «Vení a probarla». Un solo bloque para todo el sitio
+  (propuesta 2026-11): home, Nosotros, Carritos y las fichas.
 
-    {# Las dos cards solo cambian foto, barrio y mensaje de WhatsApp: van por
-       loop para que el diseño no se bifurque al tocar una sola. Las medidas
-       reales viajan en la data: son el hint contra el que el browser reserva
-       la caja, si mienten vuelve el salto de layout. #}
-    {% set showrooms = [
-      {
-        barrio: "Palermo",
-        zona: "CABA",
-        imagen: "/images/showroom-palermo.webp",
-        alt: "Showroom LUMA en Palermo, CABA — camillas eléctricas en exhibición",
-        ancho: 1600,
-        alto: 900,
-        mensaje: "Hola! Quiero agendar una visita al showroom de Palermo."
-      },
-      {
-        barrio: "Belgrano",
-        zona: "CABA",
-        imagen: "/images/showroom-belgrano.webp",
-        alt: "Showroom LUMA en Belgrano, CABA — camillas eléctricas en exhibición",
-        ancho: 1600,
-        alto: 900,
-        mensaje: "Hola! Quiero agendar una visita al showroom de Belgrano."
-      }
-    ] %}
+  Único parámetro: la foto de fondo.
+    {% set showroomFondo = "/images/banner-carritos-2.webp" %}
+    {% include "components/bloque-showroom.njk" %}
+  Sin parámetro usa la de camillas de la home (banner-camillas-electricas).
 
-    <div class="showroom-grid">
-      {% for s in showrooms %}
-      <article class="showroom-card">
+  Escritorio: foto a todo el ancho (600 px) con degradé azul de izquierda a
+  derecha; texto a la izquierda y las dos fotitos de los showrooms abajo a
+  la derecha. Celular: foto arriba (280 px) que funde al azul y, debajo,
+  rótulo, título, pastillas, las fotitos en dos columnas y los botones.
 
-        <div class="showroom-card-media">
-          <img
-            src="{{ s.imagen }}"
-            alt="{{ s.alt }}"
-            class="showroom-card-imagen"
-            width="{{ s.ancho }}"
-            height="{{ s.alto }}"
-            loading="lazy"
-          >
-          <h3 class="showroom-card-titulo">
-            {% icono "map-marker-alt" %}
-            {{ s.barrio }}<span class="showroom-card-zona">{{ s.zona }}</span>
-          </h3>
-        </div>
-
-        <div class="showroom-card-body">
-          <p class="showroom-card-nota">
-            {% icono "calendar-check" %}
-            <span>Se visita <strong>solo con turno previo</strong>: coordinamos día y horario por WhatsApp.</span>
-          </p>
-
-          <a
-            {# Cada showroom manda su propio mensaje: el CTA dice "Agendá tu
-               visita", el chat tiene que arrancar diciendo eso y de cuál. #}
-            href="{{ s.mensaje | waLink }}"
-            class="cta-button showroom-card-cta"
-            target="_blank"
-            rel="noopener"
-            data-track="showroom_click"
-          >{% icono "whatsapp" %} Agendá tu visita</a>
-        </div>
-
-      </article>
-      {% endfor %}
+  id="showrooms": el ancla del menú y del footer (/nosotros/#showrooms).
+  Medición: «Agendá tu visita al showroom» sigue yendo a /nosotros/#showrooms
+  (en /nosotros/ mismo, que ya está en el bloque, abre WhatsApp con el
+  pedido de turno). «Consultar por WhatsApp» es el link wa.me de la
+  página: main.js le agrega el «Consulta #CODE».
+#}
+{% from "components/p-macros.njk" import pimg with context %}
+{% set _fondo = showroomFondo or "/images/banner-camillas-electricas.webp" %}
+{% set _alts = {
+  "/images/banner-camillas-electricas.webp": "Camillas eléctricas LUMA en un consultorio iluminado",
+  "/images/banner-carritos-2.webp": "Carritos auxiliares LUMA junto a una camilla en una cabina"
+} %}
+{% set _agendar = ("Hola! Quiero agendar una visita al showroom." | waLink) if page.url == "/nosotros/" else "/nosotros/#showrooms" %}
+<section class="p-showroom" id="showrooms" aria-labelledby="p-showroom-titulo">
+  {{ pimg(_fondo, _alts[_fondo] or "", "100vw", "p-showroom-fondo") }}
+  <div class="p-showroom-inner">
+    <div class="p-showroom-texto">
+      <p class="p-rotulo p-rotulo--claro">Showrooms en CABA</p>
+      <h2 id="p-showroom-titulo">Vení a probarla</h2>
+      <ul class="p-showroom-etiquetas">
+        <li>{% icono "map-marker-alt" %} Palermo</li>
+        <li>{% icono "map-marker-alt" %} Belgrano</li>
+        <li>Con turno previo</li>
+      </ul>
+      <div class="p-showroom-minis">
+        <figure>
+          {{ pimg("/images/showroom-palermo.webp", "Showroom LUMA en Palermo, CABA", "(max-width: 899px) 45vw, 220px") }}
+          <figcaption>Showroom Palermo</figcaption>
+        </figure>
+        <figure>
+          {{ pimg("/images/showroom-belgrano.webp", "Showroom LUMA en Belgrano, CABA", "(max-width: 899px) 45vw, 220px") }}
+          <figcaption>Showroom Belgrano</figcaption>
+        </figure>
+      </div>
+      <div class="p-showroom-botones">
+        <a href="{{ _agendar }}" class="p-btn p-btn--blanco" data-track="showroom_click"{% if page.url == "/nosotros/" %} target="_blank" rel="noopener"{% endif %}>{% icono "calendar-check" %} Agendá tu visita al showroom</a>
+        <a href="{{ whatsappLink }}" class="p-btn p-btn--borde-claro" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Consultar por WhatsApp</a>
+      </div>
     </div>
   </div>
 </section>
