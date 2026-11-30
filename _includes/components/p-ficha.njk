@@ -214,6 +214,15 @@
     </div>
   </section>
 
+  {# ── REELS DE INSTAGRAM ── los de `instagram_reels` del front matter de cada
+     página. Con la lista vacía (Gold, hasta que pasen los suyos) no sale. #}
+  {% if instagram_reels and instagram_reels.length %}
+  {% set reelsTitulo = "La " + (f.reelsNombre or f.name) + " en acción" %}
+  {% set reelsBajada = f.reelsBajada or "Mirá la camilla funcionando en consultorios reales, en nuestro Instagram." %}
+  {% set reelsFullBleed = f.codigo == "premium" %}
+  {% include "components/bloque-reels.njk" %}
+  {% endif %}
+
   {# ── 11. PREGUNTAS FRECUENTES ── salen de `faqs` del front matter (lo mismo
      que lee el schema FAQPage). #}
   {% include "components/p-faq.njk" %}

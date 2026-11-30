@@ -326,6 +326,8 @@ module.exports = {
   luminaria: {
     codigo: "luminaria",
     name: "Luminaria LED LUMA",
+    reelsNombre: "Luminaria LED",
+    reelsBajada: "Mirá la luminaria en uso en consultorios reales, en nuestro Instagram.",
     cat: "Lámpara LED de 3 colores de luz",
     precio: null,
     sinMotores: true,
