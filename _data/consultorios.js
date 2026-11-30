@@ -12,8 +12,7 @@
 
    Salida:
      home            → «Así quedó LUMA en sus consultorios» (orden de LEEME)
-     porModelo(m)    → «Consultorios reales» de cada ficha. Ginecológica:
-                       primero Maite, después las de la Premium.
+     porModelo(m)    → «Consultorios reales» de cada ficha: solo ese modelo.
    ============================================= */
 const site = require("./site.json");
 const nombres = require("./consultoriosNombres.json");
@@ -53,17 +52,16 @@ const sinNombre = galeria
     alt: g.alt,
   }));
 
-const activos = site.consultorios_con_nombre ? conNombre : sinNombre;
+// Fuera (LUMA, 30/11): la Ginecológica del modelo anterior (se reemplaza
+// por la nueva en todos lados) y la One de tapizado beige (va blanca).
+const fueraDeLaWeb = (c) => c.modelo === "ginecologica" || c.modelo === "one";
 
+const activos = (site.consultorios_con_nombre ? conNombre : sinNombre).filter((c) => !fueraDeLaWeb(c));
+
+// Cada ficha muestra solo fotos de ese modelo (LUMA, 30/11). Sin fotos
+// propias, el bloque no sale (p-consultorios.njk no renderiza una lista vacía).
 function porModelo(modelo) {
-  if (!site.consultorios_con_nombre) {
-    const propios = activos.filter((c) => c.modelo === modelo);
-    const resto = activos.filter((c) => c.modelo !== modelo);
-    return propios.concat(resto).slice(0, 12);
-  }
-  const premium = activos.filter((c) => c.modelo === "premium");
-  if (modelo === "ginecologica") return activos.filter((c) => c.modelo === "ginecologica").concat(premium);
-  return premium;
+  return activos.filter((c) => c.modelo === modelo).slice(0, 12);
 }
 
 const home = site.consultorios_con_nombre
@@ -74,7 +72,7 @@ module.exports = {
   conNombre: !!site.consultorios_con_nombre,
   home,
   premium: porModelo("premium"),
-  gold: porModelo("premium"),
-  one: porModelo("premium"),
+  gold: porModelo("gold"),
+  one: porModelo("one"),
   ginecologica: porModelo("ginecologica"),
 };
