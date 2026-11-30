@@ -34,7 +34,7 @@ module.exports = {
       ],
     },
     {
-      tab: "ONE", mark: "ONE", name: "LUMA One", d: "La eléctrica de entrada",
+      tab: "ONE", mark: "ONE", name: "LUMA One", d: "Medicina estética y centros de estética",
       url: "/camillas-electricas/one/",
       img: "/images/home/recorte-one.webp", alt: "Camilla eléctrica LUMA One de 3 motores", w: 300,
       spots: [
