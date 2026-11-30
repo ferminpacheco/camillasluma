@@ -14,7 +14,7 @@ const camillas = require("./propuestaCamillas.js");
 module.exports = {
   banner: [
     {
-      tab: "PREMIUM", mark: "PREMIUM", name: "LUMA Premium", d: "Medicina estética y dermatología",
+      tab: "PREMIUM", mark: "PREMIUM", name: "LUMA Premium", d: "Consultorios médicos y medicina estética",
       url: "/camillas-electricas/premium/",
       img: "/images/home/recorte-premium.webp", alt: "Camilla eléctrica LUMA Premium blanca", w: 325,
       spots: [

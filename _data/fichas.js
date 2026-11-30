@@ -23,7 +23,7 @@
 const PRECIO_PRUEBA = "USD 0.000";
 
 const R = {
-  premium: { name: "LUMA Premium", d: "Para estética", img: "/images/luma-premium/portada-luma-premium-blanca.webp", url: "/camillas-electricas/premium/", alt: "Camilla eléctrica LUMA Premium blanca" },
+  premium: { name: "LUMA Premium", d: "Para medicina y estética", img: "/images/luma-premium/portada-luma-premium-blanca.webp", url: "/camillas-electricas/premium/", alt: "Camilla eléctrica LUMA Premium blanca" },
   gold: { name: "LUMA Gold", d: "Con silla y Cart Gold", img: "/images/luma-gold/portada-luma-gold.webp", url: "/camillas-electricas/luma-gold/", alt: "Set LUMA Gold: camilla dorada, silla y LUMA Cart Gold" },
   one: { name: "LUMA One", d: "Para estética", img: "/images/luma-one/luma-one-1.webp", url: "/camillas-electricas/one/", alt: "Camilla eléctrica LUMA One" },
   gine: { name: "LUMA Ginecológica", d: "Con botonera de pie", img: "/images/luma-ginecologica/luma-ginecologica-pie-01.webp", url: "/camillas-electricas/ginecologica/", alt: "Camilla ginecológica eléctrica LUMA" },
@@ -87,7 +87,7 @@ module.exports = {
       { icon: "sliders", t: "Sillón, semirreclinada o plana" },
     ],
     cruce: { img: "/images/luma-gold/portada-luma-gold.webp", alt: "Set LUMA Gold", title: "¿Buscás la versión dorada?", text: "Conocé la LUMA Gold, con silla y Cart Gold incluidos.", cta: "Ver la LUMA Gold", url: "/camillas-electricas/luma-gold/" },
-    usosSub: "Medicina estética, dermatología y centros de estética premium.",
+    usosSub: "Consultorios médicos, medicina estética, dermatología y cirugía plástica.",
     usos: [
       { icon: "spa", t: "Estética facial", d: "Sillón o semirreclinada para limpiezas, peelings y aparatología." },
       { icon: "person", t: "Estética corporal", d: "Camilla plana de 190 cm para masajes y drenaje." },
@@ -133,7 +133,7 @@ module.exports = {
       { icon: "sliders", t: "Sillón, semirreclinada o plana" },
     ],
     cruce: null,
-    usosSub: "Dermatólogos, cirujanos plásticos y médicos estéticos que quieren un consultorio de alta gama.",
+    usosSub: "Medicina estética, dermatología y cirugía plástica, para quien busca un consultorio con identidad propia.",
     usos: [
       { icon: "user-doctor", t: "Medicina estética", d: "Sillón o semirreclinada para rellenos, toxina y aparatología." },
       { icon: "flask", t: "Dermatología", d: "Camilla plana para procedimientos y controles de piel." },
@@ -249,7 +249,7 @@ module.exports = {
       { icon: "lightbulb", t: "Luz LED integrada en la base" },
     ],
     cruce: null,
-    usosSub: "Ginecólogos, tocoginecólogos, urólogos y profesionales de estética íntima.",
+    usosSub: "Ginecología, urología y estética íntima. Con las pierneras fuera, funciona como camilla de consultorio médico general.",
     usos: [
       { icon: "stethoscope", t: "Controles ginecológicos", d: "Examen, PAP y controles de rutina con pierneras." },
       { icon: "shoe-prints", t: "Colposcopía", d: "Ajustás la altura con el pie sin soltar el instrumental." },
