@@ -690,18 +690,6 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   background: #fff;
 }
 
-.p-ficha-eyebrow {
-  font-size: var(--fs-rotulo);
-  font-weight: var(--fw-rotulo);
-  letter-spacing: var(--ls-rotulo);
-  text-transform: uppercase;
-  color: var(--p-texto-2);
-  margin: 0 0 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .p-nueva .p-ficha-h1 { margin: 0; font-weight: var(--fw-titulo); line-height: 1.15; }
 
 .p-ficha-nombre {
@@ -715,7 +703,7 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  height: 2.7em;          /* 2 líneas reservadas, aunque use 1 */
+  /* Texto corto: ya no se reservan 2 líneas. */
   margin-top: 4px;
   font-size: var(--fs-bajada);
   line-height: 1.35;

@@ -71,8 +71,7 @@ module.exports = {
   premium: {
     codigo: "premium",
     name: "LUMA Premium",
-    cat: "Camilla eléctrica de 3 motores para estética",
-    eyebrow: "3 motores · Botonera de pie",
+    cat: "Camilla eléctrica de 3 motores",
     precio: PRECIO_PRUEBA,
     precioNota: "+ IVA · o en pesos al oficial del día",
     colores: true,
@@ -116,8 +115,7 @@ module.exports = {
   gold: {
     codigo: "gold",
     name: "LUMA Gold",
-    cat: "Camilla eléctrica dorada de 3 motores con silla y carrito",
-    eyebrow: "Línea dorada · Set completo",
+    cat: "Camilla eléctrica dorada de 3 motores",
     precio: PRECIO_PRUEBA,
     precioNota: "+ IVA · precio del set a confirmar",
     colores: false,
@@ -162,8 +160,7 @@ module.exports = {
   one: {
     codigo: "one",
     name: "LUMA One",
-    cat: "Camilla eléctrica de 3 motores para estética y cosmetología",
-    eyebrow: "Estética · La eléctrica de entrada",
+    cat: "Camilla eléctrica de 3 motores",
     precio: PRECIO_PRUEBA,
     precioNota: "+ IVA · o en pesos al oficial del día",
     colores: false,
@@ -233,7 +230,6 @@ module.exports = {
     codigo: "ginecologica",
     name: "LUMA Ginecológica",
     cat: "Camilla ginecológica eléctrica de 3 motores",
-    eyebrow: "Botonera de pie · LED en la base",
     precio: PRECIO_PRUEBA,
     precioNota: "+ IVA · o en pesos al oficial del día",
     colores: false,
