@@ -89,10 +89,12 @@
         <p class="p-ficha-garantia-cel">
           <span>{% icono "shield-alt" %} Garantía {{ site.garantia_meses }} meses</span>
           <span>{% icono "truck" %} Envío gratis CABA y GBA</span>
+          {% if f.entregaInmediata %}<span>{% icono "box-open" %} Entrega inmediata</span>{% endif %}
         </p>
         <ul class="p-ficha-garantia-esc">
           <li>{% icono "shield-alt" %} Garantía oficial de {{ site.garantia_meses }} meses{% if not f.sinMotores %}, con motores y sistema eléctrico{% endif %}</li>
           <li>{% icono "truck" %} Envíos a todo el país · gratis a CABA y GBA</li>
+          {% if f.entregaInmediata %}<li>{% icono "box-open" %} Entrega inmediata</li>{% endif %}
           <li>{% icono "wallet" %} Efectivo, transferencia o depósito, en dólares o en pesos</li>
         </ul>
       </div>
@@ -111,79 +113,8 @@
     </div>
   </div>
 
-  {# ── 3. CRUCE A LA GOLD ── solo en la Premium. #}
-  {% if f.cruce %}
-  <a class="p-cruce" href="{{ f.cruce.url }}">
-    <span class="p-contenedor p-cruce-inner">
-      {{ pimg(f.cruce.img, f.cruce.alt, "64px", "p-cruce-img") }}
-      <span class="p-cruce-texto">
-        <strong>{{ f.cruce.title }}</strong>
-        <span>{{ f.cruce.text }}</span>
-      </span>
-      <span class="p-cruce-cta">{{ f.cruce.cta }}</span>
-      <span class="p-cruce-flecha">{% icono "chevron-right" %}</span>
-    </span>
-  </a>
-  {% endif %}
-
-  {# ── 4. PARA QUIÉN ES ── #}
-  <section class="p-seccion">
-    <div class="p-contenedor">
-      <h2 class="p-h2">Para quién es</h2>
-      <p class="p-bajada">{{ f.usosSub }}</p>
-      <div class="p-usos">
-        {% for u in f.usos %}
-        <div class="p-uso">
-          <span class="p-uso-icono">{% icono u.icon %}</span>
-          <h3>{{ u.t }}</h3>
-          <p>{{ u.d }}</p>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  {# ── 5. QUÉ INCLUYE ── (la luminaria no lo tiene) #}
-  {% if f.incluye %}
-  <section class="p-seccion p-seccion--pegada">
-    <div class="p-contenedor">
-      <h2 class="p-h2">Qué incluye</h2>
-      <ul class="p-incluye">
-        {% for i in f.incluye %}
-        <li>
-          <span class="p-circulo">{% icono i.icon %}</span>
-          <span><strong>{{ i.t }}</strong><span>{{ i.d }}</span></span>
-        </li>
-        {% endfor %}
-      </ul>
-    </div>
-  </section>
-  {% endif %}
-
-  {# ── 6. NÚMEROS ── #}
-  <section class="p-seccion p-seccion--numeros">
-    <div class="p-contenedor p-numeros">
-      <div class="p-numeros-foto">{{ pimg(f.numerosImg, f.numerosAlt, "(max-width: 899px) 100vw, 560px", "", "baja") }}</div>
-      <div class="p-numeros-datos">
-        <h2 class="p-h2">{{ f.name }} en números</h2>
-        <ul class="p-numeros-grilla">
-          {% for n in f.numeros %}
-          <li><strong>{{ n.big }}</strong><span>{{ n.small }}</span></li>
-          {% endfor %}
-        </ul>
-        <p class="p-numeros-nota">{{ f.numerosNota }}</p>
-      </div>
-    </div>
-  </section>
-
-  {# ── 7. CONSULTORIOS REALES ── #}
-  {% set pcFotos = consultorios[f.codigo] %}
-  {% include "components/p-consultorios.njk" %}
-
-  {# ── 8. SHOWROOM ── #}
-  {% include "components/bloque-showroom.njk" %}
-
-  {# ── 9. FICHA TÉCNICA ── acordeón en celular, tarjetas abiertas en escritorio. #}
+  {# ── 3. FICHA TÉCNICA ── justo después de la presentación (pedido de LUMA,
+     30/11). Acordeón en celular, tarjetas abiertas en escritorio. #}
   <section class="p-seccion">
     <div class="p-contenedor">
       <h2 class="p-h2">Ficha técnica</h2>
@@ -203,13 +134,16 @@
     </div>
   </section>
 
-  {# ── 10. PAGO, ENVÍO Y GARANTÍA ── sin servicio técnico ni postventa (pedido
+  {# ── 4. PAGO, ENVÍO Y GARANTÍA ── sin servicio técnico ni postventa (pedido
      de Marcelo). «Stock real» solo con fichas.mostrarStock. #}
   <section class="p-seccion p-seccion--pegada">
     <div class="p-contenedor">
-      <ul class="p-pago{% if fichas.mostrarStock %} p-pago--4{% endif %}">
+      <ul class="p-pago{% if fichas.mostrarStock or f.entregaInmediata %} p-pago--4{% endif %}">
         <li>{% icono "wallet" %}<span><strong>Medios de pago.</strong> Efectivo, transferencia o depósito, en dólares o en pesos al tipo de cambio oficial del día del pago.</span></li>
         <li>{% icono "truck" %}<span><strong>Envíos a todo el país.</strong> Gratis a CABA y GBA.</span></li>
+        {% if f.entregaInmediata %}
+        <li>{% icono "box-open" %}<span><strong>Entrega inmediata.</strong></span></li>
+        {% endif %}
         {% if fichas.mostrarStock %}
         <li>{% icono "box-open" %}<span><strong>Stock real en Argentina.</strong> Sin esperar una importación.</span></li>
         {% endif %}
@@ -217,6 +151,95 @@
       </ul>
     </div>
   </section>
+
+  {# ── 5. CRUCE A LA GOLD ── solo en la Premium. #}
+  {% if f.cruce %}
+  <a class="p-cruce" href="{{ f.cruce.url }}">
+    <span class="p-contenedor p-cruce-inner">
+      {{ pimg(f.cruce.img, f.cruce.alt, "64px", "p-cruce-img") }}
+      <span class="p-cruce-texto">
+        <strong>{{ f.cruce.title }}</strong>
+        <span>{{ f.cruce.text }}</span>
+      </span>
+      <span class="p-cruce-cta">{{ f.cruce.cta }}</span>
+      <span class="p-cruce-flecha">{% icono "chevron-right" %}</span>
+    </span>
+  </a>
+  {% endif %}
+
+  {# ── 6. PARA QUIÉN ES ── #}
+  <section class="p-seccion">
+    <div class="p-contenedor">
+      <h2 class="p-h2">Para quién es</h2>
+      <p class="p-bajada">{{ f.usosSub }}</p>
+      <div class="p-usos">
+        {% for u in f.usos %}
+        <div class="p-uso">
+          <span class="p-uso-icono">{% icono u.icon %}</span>
+          <h3>{{ u.t }}</h3>
+          <p>{{ u.d }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ── 6b. VER MÁS ── lo que se acortó de la ficha anterior, en desplegables
+     cerrados (sin perder información). #}
+  {% if f.verMas and f.verMas.length %}
+  <section class="p-seccion p-seccion--pegada">
+    <div class="p-contenedor">
+      <div class="p-vermas">
+        {% for v in f.verMas %}
+        <details class="p-vermas-item">
+          <summary><span>{{ v.t }}</span><span class="p-vermas-cta">Ver más</span></summary>
+          <div class="p-vermas-cuerpo">{{ v.html | safe }}</div>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {# ── 7. QUÉ INCLUYE ── (la luminaria no lo tiene) #}
+  {% if f.incluye %}
+  <section class="p-seccion p-seccion--pegada">
+    <div class="p-contenedor">
+      <h2 class="p-h2">Qué incluye</h2>
+      <ul class="p-incluye">
+        {% for i in f.incluye %}
+        <li>
+          <span class="p-circulo">{% icono i.icon %}</span>
+          <span><strong>{{ i.t }}</strong><span>{{ i.d }}</span></span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  {# ── 8. NÚMEROS ── #}
+  <section class="p-seccion p-seccion--numeros">
+    <div class="p-contenedor p-numeros">
+      <div class="p-numeros-foto">{{ pimg(f.numerosImg, f.numerosAlt, "(max-width: 899px) 100vw, 560px", "", "baja") }}</div>
+      <div class="p-numeros-datos">
+        <h2 class="p-h2">{{ f.name }} en números</h2>
+        <ul class="p-numeros-grilla">
+          {% for n in f.numeros %}
+          <li><strong>{{ n.big }}</strong><span>{{ n.small }}</span></li>
+          {% endfor %}
+        </ul>
+        <p class="p-numeros-nota">{{ f.numerosNota }}</p>
+      </div>
+    </div>
+  </section>
+
+  {# ── 9. CONSULTORIOS REALES ── #}
+  {% set pcFotos = consultorios[f.codigo] %}
+  {% include "components/p-consultorios.njk" %}
+
+  {# ── 10. SHOWROOM ── #}
+  {% include "components/bloque-showroom.njk" %}
 
   {# ── REELS DE INSTAGRAM ── los de `instagram_reels` del front matter de cada
      página. Con la lista vacía (Gold, hasta que pasen los suyos) no sale. #}

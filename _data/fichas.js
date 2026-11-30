@@ -70,6 +70,15 @@ const numsPremium = [
 module.exports = {
   premium: {
     codigo: "premium",
+    entregaInmediata: true,
+    // «Ver más»: lo que tenía la ficha anterior y se acortó (desplegables
+    // cerrados, sin perder información).
+    verMas: [
+      { t: "¿Para quién es la LUMA Premium?", html: "<p>La LUMA Premium es la camilla eléctrica pensada para <strong>centros de estética, cosmetólogas y cosmiatras</strong>, y para profesionales de la dermatología, la cirugía plástica y la medicina estética que exigen el máximo en diseño y funcionalidad. Su estructura elegante y su sistema de 3 motores independientes la convierten en el equipamiento central de cualquier cabina de alta gama.</p>" },
+      { t: "Para qué tratamientos sirve", html: "<ul><li><strong>Estética facial.</strong> Posición sillón o semirreclinada y altura eléctrica para trabajar el rostro con la espalda recta: limpiezas faciales, peelings y aparatología facial.</li><li><strong>Estética corporal.</strong> Camilla plana de 190 cm para masajes, drenaje linfático y aparatología corporal. Los 3 motores ajustan la altura a cada tratamiento.</li><li><strong>Depilación.</strong> Respaldo y apoyapiernas reclinables de 0° a 90° para llegar a cada zona sin mover a la paciente, con un tapizado que se limpia rápido entre sesiones.</li><li><strong>Cosmiatría.</strong> Tratamientos de piel largos con la paciente cómoda: colchón de 15 cm con espuma 4D y posición semirreclinada para cada etapa.</li></ul>" },
+      { t: "Características principales", html: "<ul><li>3 motores independientes: altura general, respaldo y apoyapiernas</li><li>Motores certificados CE, con 6000 N de empuje</li><li>Control remoto manual y botonera de pie</li><li>Respaldo y apoyapiernas reclinables de 0° a 90°</li><li>Carga máxima de 200 kg (sección central)</li><li>3 modos de uso: sillón, semirreclinado y camilla plana</li><li>Tapizado en cuero PVC resistente, relleno de espuma 4D (colchón de 15 cm)</li><li>Iluminación LED ambiental en la base</li><li>Cobertor de cristal incluido</li></ul>" },
+      { t: "¿Por qué LUMA Premium?", html: "<p>En el mercado argentino conviven dos extremos: las camillas italianas importadas (precio muy alto, tiempos de entrega largos) y las fábricas nacionales masivas (calidad y diseño que no acompañan la imagen de un consultorio premium). LUMA ocupa el lugar del medio con intención: diseño minimalista y acabados premium de nivel importado, con stock en Argentina.</p><ul><li>Diseño minimalista y elegante que eleva la imagen de tu espacio</li><li>Acabados premium: tapizado de alta densidad, estructura robusta</li><li>Stock en Argentina, entrega sin demoras de importación</li></ul>" },
+    ],
     name: "LUMA Premium",
     cat: "Camilla eléctrica de 3 motores para estética",
     precio: PRECIO_PRUEBA,
@@ -128,6 +137,13 @@ module.exports = {
 
   gold: {
     codigo: "gold",
+    entregaInmediata: true,
+    verMas: [
+      { t: "Qué incluye la LUMA Gold", html: "<p>La LUMA Gold no es un color más de la línea: es un set pensado como conjunto. Las tres piezas comparten el mismo acabado dorado, de modo que el consultorio queda armado de una sola vez, sin combinar equipamiento de distintas líneas.</p><ul><li><strong>Camilla eléctrica dorada.</strong> 3 motores independientes, reclinación de 0° a 90° y 3 modos de uso: sillón, semirreclinado y camilla plana.</li><li><strong>Silla profesional dorada.</strong> La silla del profesional, en el mismo acabado que la camilla. Incluida en el set, no es un adicional.</li><li><strong>LUMA Cart Gold.</strong> Carrito auxiliar de tres niveles con cajón central y estructura de tubo en dorado pulido.</li></ul>" },
+      { t: "¿Para quién es la LUMA Gold?", html: "<p>Para el consultorio donde el equipamiento también comunica. Dermatología, cirugía plástica, medicina estética y estética avanzada: la LUMA Gold entrega la misma tecnología de 3 motores que la línea Premium, pero resuelta como un conjunto dorado que se lee como una decisión de diseño y no como una suma de partes.</p><p>Si buscás la misma camilla en blanco, beige o negro, el modelo es la <a href=\"/camillas-electricas/premium/\">LUMA Premium</a>.</p>" },
+      { t: "Características principales", html: "<ul><li>3 motores independientes: altura general, respaldo y apoyapiernas</li><li>Motores certificados CE, con 6000 N de empuje</li><li>Control remoto manual y botonera de pie</li><li>Respaldo y apoyapiernas reclinables de 0° a 90°</li><li>Carga máxima de 200 kg (sección central)</li><li>3 modos de uso: sillón, semirreclinado y camilla plana</li><li>Tapizado en cuero PVC resistente, relleno de espuma 4D (colchón de 15 cm)</li><li>Iluminación LED ambiental en la base</li><li>Cobertor de cristal incluido</li><li>Silla profesional dorada y LUMA Cart Gold incluidos</li></ul>" },
+      { t: "¿Por qué LUMA Gold?", html: "<p>En el mercado argentino conviven dos extremos: las camillas italianas importadas (precio muy alto, tiempos de entrega largos) y las fábricas nacionales masivas (calidad y diseño que no acompañan la imagen de un consultorio premium). LUMA ocupa el lugar del medio con intención, y la línea Gold lleva esa idea al límite: el set completo resuelto en una sola estética, con stock en Argentina.</p><ul><li>Camilla, silla y carrito con el mismo acabado dorado</li><li>Misma tecnología de 3 motores certificados CE de la línea Premium</li><li>Stock en Argentina, entrega sin demoras de importación</li></ul>" },
+    ],
     name: "LUMA Gold",
     cat: "Camilla eléctrica dorada de 3 motores",
     precio: PRECIO_PRUEBA,
@@ -177,6 +193,11 @@ module.exports = {
 
   one: {
     codigo: "one",
+    entregaInmediata: true,
+    verMas: [
+      { t: "Características principales", html: "<ul><li>3 motores: altura general, respaldo y apoyapiernas</li><li>Control remoto manual y botonera de pie</li><li>Respaldo y apoyapiernas reclinables de 0° a 90°</li><li>Carga máxima de 200 kg</li><li>Cabezal y reposabrazos removibles</li><li>Apoyapiernas extensible</li><li>Cobertor de cristal incluido</li><li>Soporte de acero inoxidable, base de ABS</li><li>Diseño minimalista línea LUMA</li></ul>" },
+      { t: "Cuidado y mantenimiento", html: "<ul><li><strong>Lejos de la luz solar.</strong> No exponer a luz solar directa: la exposición prolongada puede oxidar y deteriorar el material.</li><li><strong>Ambiente seco.</strong> Mantener en ambiente seco, evitando humedad excesiva y limpiadores alcalinos.</li><li><strong>Limpieza habitual.</strong> Limpiar con un paño húmedo después de cada uso.</li><li><strong>Superficie estable.</strong> Colocar sobre una superficie plana y estable.</li><li><strong>Ante derrames.</strong> Absorber el líquido de inmediato con papel.</li></ul>" },
+    ],
     name: "LUMA One",
     cat: "Camilla eléctrica de 3 motores",
     precio: PRECIO_PRUEBA,
@@ -236,6 +257,7 @@ module.exports = {
         { k: "Largo con cabezal y apoyapiernas", v: "222 cm" },
         { k: "Ancho / con reposabrazos", v: "55 cm / 82 cm" },
         { k: "Cabezal / apoyapiernas", v: "49 cm / 34 cm" },
+        { k: "Altura en posición sillón / con cabezal", v: "154 cm / 166 cm" },
       ] },
       { title: "Materiales y construcción", rows: [
         { k: "Estructura interna", v: "Multilaminado, espuma y herrajes metálicos" },
@@ -249,6 +271,17 @@ module.exports = {
 
   ginecologica: {
     codigo: "ginecologica",
+    // Sin «Entrega inmediata» ni «sin stock»: llega stock a principios de
+    // enero y se siguen recibiendo consultas (LUMA, 30/11).
+    entregaInmediata: false,
+    verMas: [
+      { t: "¿Para quién es la LUMA Ginecológica?", html: "<p>Pensada para ginecólogos, tocoginecólogos, urólogos y profesionales de la medicina estética íntima. Sus pierneras ajustables y removibles permiten usar la misma camilla en posición ginecológica o como camilla estándar, maximizando la versatilidad del consultorio sin invertir en dos equipos.</p>" },
+      { t: "Para qué consultas sirve", html: "<ul><li><strong>Controles ginecológicos.</strong> Examen ginecológico, toma de PAP y controles de rutina con las pierneras colocadas y la paciente bien posicionada.</li><li><strong>Colposcopía y procedimientos.</strong> Con la botonera de pie ajustás la altura sin soltar el instrumental. Para la zona de trabajo, se complementa con una <a href=\"/luminarias/\">luminaria LED</a>.</li><li><strong>Estética íntima.</strong> Tratamientos de medicina estética íntima con la paciente cómoda y la altura justa para trabajar con la espalda recta.</li><li><strong>Consultas generales.</strong> Sin las pierneras funciona como camilla de consultorio de 3 motores: un solo equipo para todo tipo de consulta.</li></ul>" },
+      { t: "Botonera de pie: regulás la camilla sin usar las manos", html: "<p>Es la gran diferencia de la LUMA Ginecológica. La botonera está integrada en la base y se acciona con el pie: cambiás la altura o la posición de la paciente en pleno examen, con los guantes puestos y el instrumental en la mano. No tenés que soltar nada ni tocar el control, así cuidás la higiene del procedimiento y no cortás la consulta.</p><ul><li>Manos libres: ajustás la camilla sin soltar el instrumental</li><li>Guantes limpios: no tocás el control durante el procedimiento</li><li>Sin cortes: reposicionás a la paciente sin moverte de tu lugar</li><li>Control de mano incluido, para acomodar a la paciente antes de empezar</li></ul>" },
+      { t: "Características principales", html: "<ul><li>3 motores independientes: altura, respaldo y apoyapiernas</li><li>Botonera de pie integrada en la base y control de mano</li><li>Pierneras (también llamadas estribos) ajustables en ángulo y altura, y removibles: doble uso</li><li>Altura regulable de 60 a 83 cm</li><li>Carga máxima de 200 kg</li><li>Bandeja extraíble incorporada</li><li>Reposabrazos removibles</li><li>Iluminación LED integrada en la base</li><li>Tapizado de grado médico, fácil de higienizar, con colchón de 11 cm</li></ul>" },
+      { t: "Cuidado y mantenimiento", html: "<ul><li><strong>Lejos de la luz solar.</strong> No la expongas a luz solar directa: con el tiempo oxida y deteriora el material. Si está cerca de una ventana, usá cortinas.</li><li><strong>Ambiente seco.</strong> Evitá la humedad excesiva y las temperaturas muy altas, que corroen las partes metálicas.</li><li><strong>Limpieza habitual.</strong> Pasale un paño apenas humedecido en agua limpia y secala con un paño seco. Sin productos alcalinos ni corrosivos.</li><li><strong>Nunca con agua directa.</strong> No la enjuagues con agua. Mientras esté enchufada, mantenela seca.</li><li><strong>Ante derrames.</strong> Absorbé el líquido de inmediato con papel y secá con un paño suave.</li><li><strong>Superficie estable.</strong> Apoyala sobre un piso plano y nivelado.</li></ul>" },
+      { t: "¿Por qué LUMA Ginecológica?", html: "<p>Las camillas y sillas ginecológicas tradicionales cumplen una sola función y se regulan a mano o con un control que obliga a soltar lo que tenés en la mano. La LUMA Ginecológica resuelve las dos cosas: se maneja con el pie durante el examen y, al remover las pierneras, se convierte en camilla estándar en segundos. Con los estribos puestos trabaja como silla ginecológica; sin ellos, como camilla de consultorio.</p><ul><li>Botonera de pie: manos libres durante todo el examen</li><li>Doble función: silla ginecológica y camilla estándar</li><li>LED en base: visibilidad sin iluminación externa adicional</li><li>Tapizado de grado médico: higienización rápida entre pacientes</li><li>Diseño minimalista acorde al estándar visual LUMA</li></ul>" },
+    ],
     name: "LUMA Ginecológica",
     cat: "Camilla ginecológica eléctrica de 3 motores",
     precio: PRECIO_PRUEBA,
@@ -325,6 +358,7 @@ module.exports = {
   // mención de motores en la garantía (`sinMotores`).
   luminaria: {
     codigo: "luminaria",
+    entregaInmediata: true,
     name: "Luminaria LED LUMA",
     reelsNombre: "Luminaria LED",
     reelsBajada: "Mirá la luminaria en uso en consultorios reales, en nuestro Instagram.",
