@@ -11,7 +11,7 @@
   --gris:       #787A79;
   --gris-claro: #D9DDE2;
   --blanco:     #FFFFFF;
-  --fondo:      #EDE8E4;
+  --fondo:      #F4F6F8; /* bandas y tarjetas (antes crema #EDE8E4: fuera desde 2026-11, el fondo de página es siempre blanco) */
 
   /* Aliases de compatibilidad con main.css heredado */
   --color-principal: var(--navy);
