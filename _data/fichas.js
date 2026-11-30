@@ -217,7 +217,7 @@ module.exports = {
       { big: "200 kg", small: "carga máxima" },
       { big: "0°–90°", small: "respaldo y piernas" },
       { big: "60–80", small: "cm de altura" },
-      { big: "185 × 79", small: "cm extendida" },
+      { big: "185 × 55", small: "cm extendida" },
       { big: "222 cm", small: "con cabezal" },
     ],
     numerosNota: "Cabezal y reposabrazos removibles · apoyapiernas extensible · cobertor de cristal incluido.",
@@ -234,7 +234,7 @@ module.exports = {
         { k: "Altura de la base", v: "60 – 80 cm" },
         { k: "Largo extendida", v: "185 cm" },
         { k: "Largo con cabezal y apoyapiernas", v: "222 cm" },
-        { k: "Ancho / con reposabrazos", v: "79 cm / 83 cm" },
+        { k: "Ancho / con reposabrazos", v: "55 cm / 82 cm" },
         { k: "Cabezal / apoyapiernas", v: "49 cm / 34 cm" },
       ] },
       { title: "Materiales y construcción", rows: [

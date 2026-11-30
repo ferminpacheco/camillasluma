@@ -41,6 +41,7 @@ module.exports = {
     { k: "Control remoto manual", v: [SI, SI, SI, SI] },
     { k: "Botonera de pie", v: [SI, SI, SI, SI] },
     { k: "Colores", v: ["Blanco · Beige · Negro", "Dorado", "Blanco", "Blanco"] },
+    { k: "Ancho", v: ["71 cm", "71 cm", "55 cm (82 con reposabrazos)", "60 cm"] },
     { k: "Pierneras", v: [NO, NO, NO, "Ajustables y removibles"] },
     { k: "LED en la base", v: [SI, SI, SI, SI] },
     { k: "Silla profesional", v: [NO, "Incluida (dorada)", NO, NO] },

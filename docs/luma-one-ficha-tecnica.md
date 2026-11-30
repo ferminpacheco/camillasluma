@@ -62,8 +62,8 @@
 |---|---|
 | Largo con la camilla extendida | 185 cm |
 | Largo total (cabezal + apoyapiernas) | 222 cm |
-| Ancho de la camilla | 79 cm |
-| Ancho con reposabrazos | 83 cm |
+| Ancho de la camilla (sin reposabrazos) | 55 cm (corregido por LUMA, 30/11/2026) |
+| Ancho con reposabrazos | 82 cm (corregido por LUMA, 30/11/2026) |
 | Altura total en posición sillón, con cabezal | 166 cm |
 | Altura en posición sillón | 154 cm |
 | Cabezal | 49 cm |
