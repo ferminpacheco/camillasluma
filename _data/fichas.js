@@ -25,7 +25,7 @@ const PRECIO_PRUEBA = "USD 0.000";
 const R = {
   premium: { name: "LUMA Premium", d: "Para estética", img: "/images/luma-premium/portada-luma-premium-blanca.webp", url: "/camillas-electricas/premium/", alt: "Camilla eléctrica LUMA Premium blanca" },
   gold: { name: "LUMA Gold", d: "Con silla y Cart Gold", img: "/images/luma-gold/portada-luma-gold.webp", url: "/camillas-electricas/luma-gold/", alt: "Set LUMA Gold: camilla dorada, silla y LUMA Cart Gold" },
-  one: { name: "LUMA One", d: "Para estética", img: "/images/luma-one/luma-one-1.webp", url: "/camillas-electricas/one/", alt: "Camilla eléctrica LUMA One" },
+  one: { name: "LUMA One", d: "Para estética", img: "/images/luma-one/luma-one-blanca-ambiente.webp", url: "/camillas-electricas/one/", alt: "Camilla eléctrica LUMA One" },
   gine: { name: "LUMA Ginecológica", d: "Con botonera de pie", img: "/images/luma-ginecologica/luma-ginecologica-pie-01.webp", url: "/camillas-electricas/ginecologica/", alt: "Camilla ginecológica eléctrica LUMA" },
   lum: { name: "Luminaria LED", d: "Aro que gira 360°", img: "/images/luma-luminarias/portada-luminaria-blanca.webp", url: "/luminarias/", alt: "Luminaria LED LUMA blanca" },
   cart: { name: "LUMA Cart", d: "Carrito auxiliar", img: "/images/luma-cart/image-6.webp", url: "/carritos-auxiliares/luma-cart/", alt: "Carrito auxiliar LUMA Cart" },
@@ -204,13 +204,10 @@ module.exports = {
     precioNota: "+ IVA · o en pesos al oficial del día",
     colores: false,
     galeria: [
-      { label: "Vista lateral", img: "/images/luma-one/luma-one-1.webp", alt: "Camilla eléctrica LUMA One de 3 motores, vista lateral" },
-      { label: "En cabina", img: "/images/luma-one/luma-one-7.webp", alt: "Camilla eléctrica LUMA One en una cabina de estética" },
-      { label: "En consultorio", img: "/images/luma-one/luma-one-5.webp", alt: "Camilla eléctrica LUMA One en un consultorio" },
-      { label: "Posición sillón", img: "/images/luma-one/luma-one-2.webp", alt: "Camilla eléctrica LUMA One en posición sillón" },
-      { label: "Base con LED", img: "/images/luma-one/luma-one-3.webp", alt: "Base de la LUMA One con botonera y luz LED" },
-      { label: "Botonera", img: "/images/luma-one/luma-one-6.webp", alt: "Botonera y control de la camilla LUMA One" },
-      { label: "Tapizado", img: "/images/luma-one/luma-one-4.webp", alt: "Detalle del tapizado de la camilla LUMA One" },
+      // Tapizado blanco en todos lados (LUMA, 30/11): por ahora hay una sola
+      // foto de la One blanca (recortada del banner de camillas). Las de
+      // tapizado beige (luma-one-1 a 10) quedan afuera hasta tener las blancas.
+      { label: "En consultorio", img: "/images/luma-one/luma-one-blanca-ambiente.webp", alt: "Camilla eléctrica LUMA One blanca de 3 motores en un consultorio" },
     ],
     beneficios: [
       { icon: "bolt", t: "3 motores con botonera de pie" },
@@ -231,8 +228,8 @@ module.exports = {
       { icon: "up-down", t: "Cabezal y reposabrazos", d: "Removibles, para trabajar más cerca." },
       { icon: "gem", t: "Cobertor de cristal", d: "Protege el tapizado entre paciente y paciente." },
     ],
-    numerosImg: "/images/luma-one/luma-one-6.webp",
-    numerosAlt: "Base de la LUMA One con luz LED y botonera",
+    numerosImg: "/images/luma-one/luma-one-blanca-ambiente.webp",
+    numerosAlt: "Camilla eléctrica LUMA One blanca con luz LED en la base",
     numeros: [
       { big: "3", small: "motores" },
       { big: "200 kg", small: "carga máxima" },
