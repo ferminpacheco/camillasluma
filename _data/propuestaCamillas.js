@@ -8,9 +8,9 @@
 const fichas = require("./fichas.js");
 
 const MODELOS = [
-  { name: "LUMA Premium", dGuia: "3 motores, botonera de pie y LED en la base.", url: "/camillas-electricas/premium/", aud: "Consultorios médicos y medicina estética", tag: "MÁS ELEGIDA", dHome: "Para consultorios médicos y medicina estética", d: "3 motores, botonera de pie y LED en la base. El modelo insignia.", precio: fichas.premium.precio, img: "/images/luma-premium/luma-premium-blanca-7.webp", pos: "50% 60%", alt: "Camilla eléctrica LUMA Premium blanca en un consultorio" },
+  { name: "LUMA Premium", dGuia: "3 motores, botonera de pie y LED en la base.", url: "/camillas-electricas/premium/", aud: "Medicina estética y dermatología", tag: "MÁS ELEGIDA", dHome: "Para medicina estética y dermatología", d: "3 motores, botonera de pie y LED en la base. El modelo insignia.", precio: fichas.premium.precio, img: "/images/luma-premium/luma-premium-blanca-7.webp", pos: "50% 60%", alt: "Camilla eléctrica LUMA Premium blanca en un consultorio" },
   { name: "LUMA Gold", dGuia: "Set dorado con silla y LUMA Cart Gold.", url: "/camillas-electricas/luma-gold/", aud: "Medicina estética y cirugía plástica", tag: "SET COMPLETO", dHome: "Con silla y Cart Gold", d: "Set dorado: camilla, silla profesional y LUMA Cart Gold.", precio: fichas.gold.precio, img: "/images/luma-gold/portada-luma-gold.webp", pos: "50% 50%", alt: "Set LUMA Gold: camilla eléctrica de base dorada, silla profesional y carrito auxiliar" },
-  { name: "LUMA One", dGuia: "La entrada a la línea LUMA.", url: "/camillas-electricas/one/", aud: "Centros de estética", tag: "ENTRADA", dHome: "La eléctrica de entrada", d: "3 motores. La entrada a la línea LUMA.", precio: fichas.one.precio, img: "/images/luma-one/luma-one-9.webp", pos: "38% 50%", alt: "Camilla eléctrica LUMA One de 3 motores" },
+  { name: "LUMA One", dGuia: "La entrada a la línea LUMA.", url: "/camillas-electricas/one/", aud: "Medicina estética y centros de estética", tag: "ENTRADA", dHome: "La eléctrica de entrada", d: "3 motores. La entrada a la línea LUMA.", precio: fichas.one.precio, img: "/images/luma-one/luma-one-9.webp", pos: "38% 50%", alt: "Camilla eléctrica LUMA One de 3 motores" },
   { name: "LUMA Ginecológica", dGuia: "Botonera de pie y pierneras removibles.", url: "/camillas-electricas/ginecologica/", aud: "Ginecología y consultorio médico", tag: "NUEVA", dHome: "Con botonera de pie", d: "Botonera de pie y pierneras removibles. Doble uso.", precio: fichas.ginecologica.precio, img: "/images/luma-ginecologica/luma-ginecologica-pie-14.webp", pos: "50% 50%", alt: "Camilla ginecológica eléctrica LUMA en un consultorio" },
 ];
 
@@ -20,13 +20,14 @@ const NO = "—";
 module.exports = {
   modelos: MODELOS,
 
-  // «¿Para quién es cada una?»: 4 tarjetas (en fila en escritorio, una
-  // debajo de la otra en celular).
+  // «¿Para quién es cada una?»: 3 tarjetas (en fila en escritorio, una
+  // debajo de la otra en celular). Público confirmado por LUMA el 30/11:
+  // Premium, One y Gold son para estética; la única para consultorio
+  // médico es la Ginecológica.
   guia: [
-    { esp: "Consultorio médico", icon: "stethoscope", modelos: [MODELOS[0], MODELOS[3]] },
-    { esp: "Ginecología", icon: "user-doctor", modelos: [MODELOS[3]] },
-    { esp: "Medicina estética y dermatología", icon: "wand-magic-sparkles", modelos: [MODELOS[0], MODELOS[1]] },
-    { esp: "Centros de estética", icon: "spa", modelos: [MODELOS[2]] },
+    { esp: "Medicina estética y dermatología", icon: "wand-magic-sparkles", modelos: [MODELOS[0], MODELOS[2], MODELOS[1]] },
+    { esp: "Centros de estética", icon: "spa", modelos: [MODELOS[2], MODELOS[0]] },
+    { esp: "Ginecología y consultorio médico", icon: "stethoscope", modelos: [MODELOS[3]] },
   ],
 
   // Comparador. Ginecológica: «Botonera de pie» Sí (modelo nuevo GINGAL 1,

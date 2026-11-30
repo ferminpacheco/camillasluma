@@ -2056,42 +2056,53 @@ html:has(.p-banner-pista), body.p-home { overflow-x: clip; }
    TODAS LAS CAMILLAS (/camillas-electricas/) — versión 2026-11-29
    ============================================= */
 
-/* ¿Para quién es cada una? Celular y tablet: las 4 tarjetas una debajo de
-   la otra. Escritorio: las 4 en fila. */
-.p-para .p-h2 { margin-bottom: 16px; }
+/* ¿Para quién es cada una? 3 tarjetas grandes (pedido de LUMA, 30/11):
+   una debajo de la otra en celular, las 3 en fila desde 900 px. */
+.p-para .p-h2 { margin-bottom: 20px; }
 
-.p-para-cards { display: grid; gap: 12px; }
-.p-para-card { background: var(--p-gris); border-radius: 18px; padding: 16px; }
+.p-para-cards { display: grid; gap: 14px; }
+.p-para-card { background: var(--p-gris); border-radius: 20px; padding: 20px 16px; }
 
 .p-nueva .p-para-esp {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 12px;
-  font-size: var(--fs-cuerpo);
-  font-weight: var(--fw-cuerpo);
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-titulo);
   line-height: var(--lh-h3);
-  color: var(--p-texto);
+  color: var(--p-azul);
 }
 
 .p-para-esp > span:last-child { min-width: 0; }
-.p-para-nombre { font-weight: var(--fw-accion); color: var(--p-azul); }
-.p-para-icono { display: none; }
+.p-para-nombre { font-weight: var(--fw-titulo); color: var(--p-azul); }
+.p-para-icono {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--p-azul);
+}
+.p-para-icono .icono { width: 18px; height: 18px; }
 
-.p-para-modelos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.p-para-modelos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 
 .p-para-modelos a {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 14px 8px 8px;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
   background: #fff;
-  border-radius: 12px;
+  border-radius: 14px;
   text-decoration: none;
   color: var(--p-azul);
 }
 
-.p-para-foto { flex: none; width: 72px; height: 54px; border-radius: 8px; overflow: hidden; background: var(--p-gris); }
+.p-para-foto { flex: none; width: 96px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--p-gris); }
 .p-para-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
 .p-para-texto { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .p-para-texto strong { font-size: var(--fs-cuerpo); font-weight: var(--fw-accion); }
@@ -2099,31 +2110,8 @@ html:has(.p-banner-pista), body.p-home { overflow-x: clip; }
 .p-para-flecha { flex: none; }
 
 @media (min-width: 900px) {
-  .p-para-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  .p-nueva .p-para-esp { color: var(--p-azul); font-weight: var(--fw-titulo); }
-  .p-para-nombre { font-weight: var(--fw-titulo); }
-  .p-para-icono {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #fff;
-    color: var(--p-azul);
-  }
-  .p-para-icono .icono { width: 14px; height: 14px; }
-}
-
-/* 4 columnas desde 1200 px: foto más chica y menos aire para que el nombre
-   del modelo entre en una línea (entre 900 y 1199, 2 × 2). */
-@media (min-width: 1200px) {
-  .p-para-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .p-para-card { padding: 14px 12px; }
-  .p-para-modelos a { gap: 10px; padding: 8px 10px 8px 8px; }
-  .p-para-foto { width: 56px; height: 44px; }
-  .p-para-texto strong { white-space: nowrap; }
+  .p-para-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .p-para-card { padding: 24px 20px; }
 }
 
 /* Los 4 modelos */

@@ -23,7 +23,7 @@
 const PRECIO_PRUEBA = "USD 0.000";
 
 const R = {
-  premium: { name: "LUMA Premium", d: "Para medicina y estética", img: "/images/luma-premium/portada-luma-premium-blanca.webp", url: "/camillas-electricas/premium/", alt: "Camilla eléctrica LUMA Premium blanca" },
+  premium: { name: "LUMA Premium", d: "Para estética", img: "/images/luma-premium/portada-luma-premium-blanca.webp", url: "/camillas-electricas/premium/", alt: "Camilla eléctrica LUMA Premium blanca" },
   gold: { name: "LUMA Gold", d: "Con silla y Cart Gold", img: "/images/luma-gold/portada-luma-gold.webp", url: "/camillas-electricas/luma-gold/", alt: "Set LUMA Gold: camilla dorada, silla y LUMA Cart Gold" },
   one: { name: "LUMA One", d: "Para estética", img: "/images/luma-one/luma-one-1.webp", url: "/camillas-electricas/one/", alt: "Camilla eléctrica LUMA One" },
   gine: { name: "LUMA Ginecológica", d: "Con botonera de pie", img: "/images/luma-ginecologica/luma-ginecologica-pie-01.webp", url: "/camillas-electricas/ginecologica/", alt: "Camilla ginecológica eléctrica LUMA" },
@@ -71,7 +71,7 @@ module.exports = {
   premium: {
     codigo: "premium",
     name: "LUMA Premium",
-    cat: "Camilla eléctrica de 3 motores para consultorio y estética",
+    cat: "Camilla eléctrica de 3 motores para estética",
     precio: PRECIO_PRUEBA,
     precioNota: "+ IVA · o en pesos al oficial del día",
     // Colores: cada botón muestra las fotos de ese color (`color` de cada
@@ -100,12 +100,12 @@ module.exports = {
       { icon: "sliders", t: "Sillón, semirreclinada o plana" },
     ],
     cruce: { img: "/images/luma-gold/portada-luma-gold.webp", alt: "Set LUMA Gold", title: "¿Buscás la versión dorada?", text: "Conocé la LUMA Gold, con silla y Cart Gold incluidos.", cta: "Ver la LUMA Gold", url: "/camillas-electricas/luma-gold/" },
-    usosSub: "Consultorios médicos, medicina estética, dermatología y cirugía plástica.",
+    usosSub: "Medicina estética, dermatología y cirugía plástica.",
     usos: [
       { icon: "spa", t: "Estética facial", d: "Sillón o semirreclinada para limpiezas, peelings y aparatología." },
       { icon: "person", t: "Estética corporal", d: "Camilla plana de 190 cm para masajes y drenaje." },
       { icon: "user-doctor", t: "Medicina estética y dermatología", d: "Sillón, semirreclinada o plana para procedimientos y controles de piel." },
-      { icon: "stethoscope", t: "Consultas y procedimientos médicos", d: "Altura y respaldo a medida para revisar y tratar." },
+      { icon: "flask", t: "Cosmiatría", d: "Colchón de 15 cm con espuma 4D para sesiones largas." },
     ],
     incluye: [
       { icon: "couch", t: "Camilla LUMA Premium", d: "3 motores, en blanco, beige o negro." },
