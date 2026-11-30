@@ -116,10 +116,14 @@
   }
 
   /* ── Home: banner con las 4 camillas ──────────────────────────
-     Cambia de modelo cada 5 s; pestañas para elegirlo. Se frena con el
-     mouse o el foco adentro, con la pestaña oculta y fuera de pantalla.
-     Con reduced-motion no rota solo. El flotante de WhatsApp aparece
-     recién cuando el banner sale de la vista. */
+     Scrollear hacia abajo pasa por las 4 camillas y recién después sigue
+     la página: el banner queda pegado arriba (sticky) dentro de
+     [data-p-banner-pista], que mide una pantalla más 3,5 tramos de scroll.
+     Las pestañas y el deslizar a los costados llevan el scroll al tramo de
+     esa camilla, así scroll y camilla nunca se desincronizan. Por eso ya
+     no rota sola. Sin la pista (o sin JS) queda el banner de antes, que
+     rota cada 5 s. El flotante de WhatsApp aparece recién cuando el banner
+     sale de la vista. */
   var banner = document.querySelector('[data-p-banner]');
   if (banner) {
     var bslides = banner.querySelectorAll('[data-p-bslide]');
@@ -127,6 +131,27 @@
     var bActual = 0;
     var bTimer = 0;
     var bPausas = {};
+    var pista = banner.closest('[data-p-banner-pista]');
+    var porScroll = !!pista;
+    if (porScroll) pista.classList.add('is-scroll');
+
+    // Alto de scroll que le toca a cada camilla y dónde arranca la pista.
+    function bTramo() { return (pista.offsetHeight - window.innerHeight) / (bslides.length - 0.5); }
+    function bInicio() { return pista.getBoundingClientRect().top + window.scrollY; }
+    function bLimitar(i) { return Math.max(0, Math.min(bslides.length - 1, i)); }
+
+    // Camilla i: con la pista, se mueve el scroll a su tramo (sin animar,
+    // para no pasar por las del medio); sin pista, se cambia directo.
+    function bElegir(i) {
+      if (!porScroll) { bIr(i); bProgramar(); return; }
+      i = bLimitar(i);
+      var html = document.documentElement;
+      var antes = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, Math.round(bInicio() + i * bTramo()));
+      html.style.scrollBehavior = antes;
+      bIr(i);
+    }
 
     function bIr(i) {
       bActual = (i + bslides.length) % bslides.length;
@@ -144,15 +169,30 @@
 
     function bProgramar() {
       clearInterval(bTimer);
-      if (sinMovimiento || Object.keys(bPausas).length) return;
+      if (porScroll || sinMovimiento || Object.keys(bPausas).length) return;
       bTimer = setInterval(function () { bIr(bActual + 1); }, 5000);
     }
     function bPausar(m) { bPausas[m] = 1; bProgramar(); }
     function bSeguir(m) { delete bPausas[m]; bProgramar(); }
 
     btabs.forEach(function (t) {
-      t.addEventListener('click', function () { bIr(Number(t.dataset.pBtab)); bProgramar(); });
+      t.addEventListener('click', function () { bElegir(Number(t.dataset.pBtab)); });
     });
+
+    if (porScroll) {
+      var bPendiente = false;
+      function bAlScroll() {
+        bPendiente = false;
+        var i = bLimitar(Math.floor((window.scrollY - bInicio()) / bTramo() + 0.5));
+        if (i !== bActual) bIr(i);
+      }
+      window.addEventListener('scroll', function () {
+        if (bPendiente) return;
+        bPendiente = true;
+        requestAnimationFrame(bAlScroll);
+      }, { passive: true });
+      bAlScroll();
+    }
 
     /* Deslizar (dedo, mouse o trackpad) pasa a la camilla siguiente o a la
        anterior. La camilla acompaña el arrastre y vuelve a su lugar si no
@@ -200,8 +240,12 @@
       arrastre = null;
       banner.classList.remove('is-arrastrando');
       if (!a.activo) return;
-      if (Math.abs(a.dx) >= UMBRAL && e.type === 'pointerup') {
-        bIr(bActual + (a.dx < 0 ? 1 : -1));
+      var destino = bActual + (a.dx < 0 ? 1 : -1);
+      // Con la pista no da la vuelta: antes de la primera o después de la
+      // última, la camilla vuelve a su lugar.
+      if (porScroll && bLimitar(destino) === bActual) destino = null;
+      if (Math.abs(a.dx) >= UMBRAL && e.type === 'pointerup' && destino !== null) {
+        bElegir(destino);
         // La anterior se desvanece donde quedó y después vuelve a su lugar.
         setTimeout(function () { mover(a.el, 0, false); }, sinMovimiento ? 0 : 620);
       } else {
@@ -228,7 +272,7 @@
       ruedaAcum += e.deltaX;
       if (Math.abs(ruedaAcum) >= UMBRAL) {
         ruedaBloqueo = true;
-        bIr(bActual + (ruedaAcum > 0 ? 1 : -1));
+        bElegir(bActual + (ruedaAcum > 0 ? 1 : -1));
         ruedaAcum = 0;
       }
     }, { passive: false });

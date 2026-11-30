@@ -15,10 +15,11 @@ schemaWebPage: true
 {% from "components/p-macros.njk" import pimg, pprecio with context %}
 {% set d = propuestaHome %}
 
-{# ── 1. BANNER ── 100svh, las 4 camillas recortadas que rotan cada 5 s.
-   Se desliza a los costados para pasar de camilla (no gira: pendiente fotos
-   360° o modelo 3D).
-   Con prefers-reduced-motion no rota sola: se elige con las pestañas. #}
+{# ── 1. BANNER ── 100svh, las 4 camillas recortadas. Al scrollear hacia
+   abajo pasa por las 4 (el banner queda fijo dentro de .p-banner-pista) y
+   recién después sigue la página. También se elige con las pestañas o
+   deslizando a los costados (no gira: pendiente fotos 360° o modelo 3D). #}
+<div class="p-banner-pista" data-p-banner-pista>
 <section class="p-banner" data-p-banner aria-roledescription="carrusel" aria-label="Modelos de camillas LUMA">
   <div class="p-banner-luz" aria-hidden="true"></div>
   {% for b in d.banner %}
@@ -57,6 +58,7 @@ schemaWebPage: true
   </div>
   <span class="p-banner-scroll" aria-hidden="true"></span>
 </section>
+</div>
 
 {# ── 2. NOSOTROS ── el único H1 de la página (mismo texto de siempre). #}
 <section class="p-seccion">

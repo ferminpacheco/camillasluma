@@ -1203,7 +1203,17 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   .p-garantia-btn.p-solo-cel { display: none !important; }
 }
 
-/* ── 1. Banner ── */
+/* ── 1. Banner ──
+   Con JS, .p-banner-pista se alarga y el banner queda pegado arriba
+   (sticky) mientras se scrollea: cada tramo de scroll muestra una camilla
+   (propuesta.js). Sin JS es un banner normal de una pantalla. */
+.p-banner-pista.is-scroll { height: calc(100vh + 175vh); height: calc(100svh + 175svh); }
+.p-banner-pista.is-scroll .p-banner { position: sticky; top: 0; }
+/* Para que el sticky funcione, html y body no pueden ser contenedores de
+   scroll: «clip» recorta lo que se sale a los costados igual que el
+   «hidden» de main.css, pero sin eso. */
+html:has(.p-banner-pista), body.p-home { overflow-x: clip; }
+
 .p-banner {
   position: relative;
   height: 100vh;
