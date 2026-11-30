@@ -68,48 +68,8 @@ schemaWebPage: true
   </div>
 </section>
 
-{# ── 3. ¿POR QUÉ LUMA? ── textos de hoy (bloque-por-que-luma.njk). Los dos
-   párrafos completos están en el HTML desde el principio (SEO): «Leer más»
-   solo los muestra (propuesta.js, aria-expanded). La tercera tarjeta es
-   Garantía oficial, no postventa (pedido de Marcelo). #}
-<section class="p-seccion p-seccion--azul p-porque">
-  <div class="p-contenedor">
-    <div class="p-porque-cabecera">
-      <div>
-        <h2 class="p-h2">¿Por qué LUMA?</h2>
-        <p class="p-porque-bajada">Diseño que transforma espacios. Calidad que hace la diferencia.</p>
-      </div>
-      <div class="p-porque-leer" data-p-leer>
-        <p class="p-porque-corto">Creamos camillas pensadas para profesionales que buscan mucho más que funcionalidad.</p>
-        <div class="p-porque-largo" id="p-porque-largo">
-          <p>Creamos camillas pensadas para profesionales que buscan mucho más que funcionalidad: diseño, calidad y una estética que esté a la altura de su consultorio.</p>
-          <p>Cada producto LUMA combina diseño minimalista, materiales de alta calidad y detalles pensados para transformar el espacio y la experiencia de quienes lo visitan.</p>
-        </div>
-        <button type="button" class="p-porque-boton" aria-expanded="false" aria-controls="p-porque-largo" data-p-leer-boton><span data-p-leer-texto>Leer más</span>{% icono "chevron-down" %}</button>
-      </div>
-    </div>
-    <div class="p-porque-pilares">
-      <div class="p-porque-card p-porque-card--grande">
-        <div class="p-porque-card-titulo"><span class="p-porque-icono">{% icono "bolt" %}</span><h3>Precisión tecnológica</h3></div>
-        <p>Cada movimiento se ajusta con un botón, sin mover al paciente.</p>
-        <ul class="p-porque-items">
-          <li><span class="p-porque-icono p-porque-icono--chico">{% icono "up-down" %}</span>Motores independientes</li>
-          <li><span class="p-porque-icono p-porque-icono--chico">{% icono "sliders" %}</span>Control remoto</li>
-          <li><span class="p-porque-icono p-porque-icono--chico">{% icono "shoe-prints" %}</span>Botonera de pie</li>
-          <li><span class="p-porque-icono p-porque-icono--chico">{% icono "lightbulb" %}</span>Luz LED en la base</li>
-        </ul>
-      </div>
-      <div class="p-porque-card p-porque-card--chica">
-        <span class="p-porque-icono">{% icono "gem" %}</span>
-        <div><h3>Diseño minimalista</h3><p>Estética que eleva el espacio y se integra al consultorio moderno.</p></div>
-      </div>
-      <div class="p-porque-card p-porque-card--chica">
-        <span class="p-porque-icono">{% icono "shield-alt" %}</span>
-        <div><h3>Garantía oficial</h3><p>12 meses de garantía oficial, con motores y sistema eléctrico incluidos.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
+{# ── 3. ¿POR QUÉ LUMA? ── componente compartido con /nosotros/. #}
+{% include "components/p-porque.njk" %}
 
 {# ── 5. ELEGÍ TU CAMILLA ── #}
 <section class="p-seccion">
@@ -163,55 +123,13 @@ schemaWebPage: true
 {% set pcRotulo = false %}
 {% include "components/p-consultorios.njk" %}
 
-{# ── 8. CONGRESOS ── textos de _data/congresos.js. #}
-{% if congresos and congresos.length %}
-<section class="p-seccion p-congresos" aria-labelledby="p-congresos-titulo">
-  <div class="p-contenedor">
-    <div class="p-congresos-cabecera">
-      <h2 class="p-h2" id="p-congresos-titulo">Nuestra trayectoria en los principales congresos</h2>
-      <p class="p-bajada">Participamos de los congresos médicos que reúnen a las especialidades con las que trabajamos todos los días: dermatología, medicina estética y cirugía plástica.</p>
-    </div>
-    <ul class="p-congresos-lista">
-      {% for c in congresos %}
-      {% set foto = d.congresosFoto[c.slug] %}
-      <li>
-        {{ pimg(foto.img if foto else c.portada.url, foto.alt if foto else c.portada.alt, "(max-width: 899px) 260px, 290px") }}
-        <div>
-          <p class="p-rotulo">{{ c.especialidad }}</p>
-          <h3>{{ c.nombre }}</h3>
-          <p>{{ foto.d if (foto and foto.d) else c.descripcion }}</p>
-        </div>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-{% endif %}
+{# ── 8. CONGRESOS ── componente compartido con /nosotros/ (allá en 4 columnas). #}
+{% set pcgTitulo = "Nuestra trayectoria en los principales congresos" %}
+{% set pcgBajada = "Participamos de los congresos médicos que reúnen a las especialidades con las que trabajamos todos los días: dermatología, medicina estética y cirugía plástica." %}
+{% include "components/p-congresos.njk" %}
 
 {# ── 9. SHOWROOM ── #}
 {% include "components/bloque-showroom.njk" %}
 
-{# ── 10. GARANTÍA OFICIAL LUMA ── textos de bloque-garantia-destacado.njk. #}
-<section class="p-seccion p-garantia" aria-labelledby="p-garantia-titulo">
-  <div class="p-contenedor">
-    <div class="p-garantia-cabecera">
-      <span class="p-garantia-circulo"><strong>{{ site.garantia_meses }}</strong>meses</span>
-      <div>
-        <h2 class="p-h2" id="p-garantia-titulo">Garantía oficial LUMA</h2>
-        <p class="p-bajada">Todos los equipos LUMA salen con garantía oficial de fábrica.</p>
-      </div>
-      <a href="{{ site.garantia_url }}" class="p-btn p-btn--borde p-solo-esc">Ver todos los términos de la garantía</a>
-    </div>
-    <ul class="p-garantia-cards">
-      <li>
-        <div class="p-garantia-card-titulo"><span class="p-circulo">{% icono "shield-alt" %}</span><h3>12 meses de cobertura oficial</h3></div>
-        <p>Desde la fecha de compra, sobre fallas de origen relacionadas con fabricación, materiales y ensamblado.</p>
-      </li>
-      <li>
-        <div class="p-garantia-card-titulo"><span class="p-circulo">{% icono "bolt" %}</span><h3>Motores y sistema eléctrico incluidos</h3></div>
-        <p>En los modelos eléctricos la cobertura alcanza motores, comandos y sistema eléctrico. Durante el período de garantía, la reparación no tiene costo de service ni de mano de obra.</p>
-      </li>
-    </ul>
-    <a href="{{ site.garantia_url }}" class="p-btn p-btn--borde p-btn--ancho p-solo-cel p-garantia-btn">Ver todos los términos de la garantía</a>
-  </div>
-</section>
+{# ── 10. GARANTÍA OFICIAL LUMA ── componente compartido con /nosotros/. #}
+{% include "components/p-garantia.njk" %}

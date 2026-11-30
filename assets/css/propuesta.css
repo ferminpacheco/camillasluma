@@ -225,18 +225,19 @@
   .p-header .main-nav { top: var(--p-hh); margin-right: 0; }
 }
 
-/* Home: header transparente sobre el banner, blanco al scrollear. */
-.p-home .main-header { transition: background-color var(--dur-ui) ease, border-color var(--dur-ui) ease; }
-:root:not([data-scrolled]) .p-home .main-header {
+/* Home y Nosotros: header transparente sobre la foto, blanco al scrollear
+   (bodyClass p-home o p-sobre-foto). */
+:is(.p-home, .p-sobre-foto) .main-header { transition: background-color var(--dur-ui) ease, border-color var(--dur-ui) ease; }
+:root:not([data-scrolled]) :is(.p-home, .p-sobre-foto) .main-header {
   background: transparent;
 }
-:root:not([data-scrolled]):not([data-menu-abierto]) .p-home .logo-img { filter: brightness(0) invert(1); }
-:root:not([data-scrolled]):not([data-menu-abierto]) .p-home .menu-toggle { color: #fff; }
+:root:not([data-scrolled]):not([data-menu-abierto]) :is(.p-home, .p-sobre-foto) .logo-img { filter: brightness(0) invert(1); }
+:root:not([data-scrolled]):not([data-menu-abierto]) :is(.p-home, .p-sobre-foto) .menu-toggle { color: #fff; }
 @media (min-width: 769px) {
-  :root:not([data-scrolled]) .p-home .main-nav > ul > li > a { color: #fff; }
-  :root:not([data-scrolled]) .p-home .cta-header { border-color: #fff; }
+  :root:not([data-scrolled]) :is(.p-home, .p-sobre-foto) .main-nav > ul > li > a { color: #fff; }
+  :root:not([data-scrolled]) :is(.p-home, .p-sobre-foto) .cta-header { border-color: #fff; }
 }
-:root[data-menu-abierto] .p-home .main-header { background: #fff; }
+:root[data-menu-abierto] :is(.p-home, .p-sobre-foto) .main-header { background: #fff; }
 :root[data-scrolled] .main-header.p-header { background: #fff; box-shadow: 0 6px 20px rgba(10, 41, 86, 0.06); padding-top: 0; padding-bottom: 0; }
 
 /* Páginas que siguen con main.css: el primer bloque reservaba 110 px para
@@ -1801,6 +1802,8 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 .p-garantia-cards { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 12px; }
 .p-garantia-cards li { background: var(--p-gris); border-radius: 14px; padding: 18px; }
 .p-garantia-cards .p-circulo { background: #fff; }
+.p-garantia--gris .p-garantia-cards li { background: #fff; }
+.p-garantia--gris .p-garantia-cards .p-circulo { background: var(--p-gris); }
 .p-garantia-card-titulo { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
 @media (max-width: 599px) { .p-garantia-card-titulo { flex-direction: column; align-items: flex-start; gap: 12px; } }
 .p-nueva .p-garantia-card-titulo h3 { font-size: var(--fs-h3); margin: 0; line-height: var(--lh-h3); }
@@ -1816,4 +1819,119 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 
 @media (prefers-reduced-motion: reduce) {
   .p-banner-slide, .p-banner-slide.is-activa { transition: none; }
+}
+
+/* =============================================
+   NOSOTROS (/nosotros/)
+   ============================================= */
+
+/* Banner a pantalla completa. La foto cambia a los 801 px (igual que el
+   preload de base.njk). */
+.p-nos-hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--p-azul);
+  color: #fff;
+}
+
+.p-nos-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.p-nos-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(10, 41, 86, 0.35) 0%, rgba(10, 41, 86, 0) 18%, rgba(10, 41, 86, 0) 38%, rgba(10, 41, 86, 0.8) 68%, rgba(10, 41, 86, 0.95) 100%);
+}
+
+.p-nos-hero-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 72px;
+}
+
+.p-nueva .p-nos-hero h1 { color: #fff; margin: 0 0 12px; }
+.p-nos-hero-bajada { font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: rgba(255, 255, 255, 0.92); margin: 0 0 24px; max-width: 620px; }
+.p-nos-hero-botones { display: grid; gap: 10px; }
+
+@media (min-width: 801px) {
+  .p-nos-hero-img { object-position: 50% 50%; }
+  .p-nos-hero::before { background: linear-gradient(90deg, rgba(10, 41, 86, 0.85) 0%, rgba(10, 41, 86, 0.55) 40%, rgba(10, 41, 86, 0.05) 75%), linear-gradient(to top, rgba(10, 41, 86, 0.5) 0%, rgba(10, 41, 86, 0) 40%); }
+  .p-nos-hero-inner { justify-content: center; padding-top: var(--p-hh); padding-bottom: 0; }
+  .p-nos-hero h1 { max-width: 680px; }
+  .p-nos-hero-botones { display: flex; gap: 12px; }
+}
+
+/* Congresos en 4 columnas (Nosotros): el título reserva 2 renglones para
+   que las tarjetas queden alineadas. */
+.p-congresos--4 .p-congresos-lista li { display: flex; flex-direction: column; }
+.p-nueva .p-congresos--4 .p-congresos-lista h3 { min-height: calc(2em * var(--lh-h3)); }
+
+@media (min-width: 900px) {
+  .p-congresos--4 .p-congresos-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .p-congresos--4 .p-congresos-lista img { aspect-ratio: 4 / 3.1; }
+}
+
+/* Contacto: tres tarjetas compactas, en fila desde 900 px. */
+.p-contacto-cabecera { margin-bottom: 24px; }
+.p-contacto-cabecera .p-bajada { margin: 0; }
+.p-contacto-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+.p-contacto-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--p-gris);
+  color: var(--p-azul);
+  text-decoration: none;
+  height: 100%;
+}
+
+.p-contacto-card--azul { background: linear-gradient(135deg, #1E4A86 0%, #0A2956 100%); color: #fff; }
+.p-contacto-card:hover { color: inherit; }
+.p-contacto-card--azul:hover { color: #fff; }
+
+.p-contacto-icono {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--p-azul);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-contacto-icono .icono { width: 18px; height: 18px; }
+.p-contacto-icono--verde { background: #25D366; color: #fff; }
+
+.p-contacto-texto { flex: 1; min-width: 0; display: grid; gap: 2px; font-size: var(--fs-chico); line-height: 1.45; }
+.p-contacto-texto strong { font-size: var(--fs-h3); font-weight: var(--fw-titulo); line-height: var(--lh-h3); margin-bottom: 2px; }
+.p-contacto-texto span { color: var(--p-texto); overflow-wrap: anywhere; }
+.p-contacto-card--azul .p-contacto-texto span { color: rgba(255, 255, 255, 0.85); }
+.p-contacto-flecha { flex: none; font-size: var(--fs-h3); }
+
+@media (min-width: 600px) {
+  .p-contacto-cabecera { text-align: center; }
+}
+
+@media (min-width: 900px) {
+  .p-contacto-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 }

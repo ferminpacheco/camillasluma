@@ -1,0 +1,38 @@
+{#
+  CONGRESOS (propuesta 2026-11). Lo usan la home y /nosotros/.
+  Especialidad, nombre y descripción de _data/congresos.js; foto de portada
+  y, donde el pedido la acorta, la descripción de propuestaHome.congresosFoto.
+    pcgRotulo  rótulo opcional arriba del título.
+    pcgTitulo  título (H2).
+    pcgBajada  bajada.
+    pcg4       true → 4 columnas en escritorio, con el título de cada
+               tarjeta reservando 2 renglones (Nosotros). Sin él, 2 × 2.
+  En celular las tarjetas se deslizan de costado.
+#}
+{% from "components/p-macros.njk" import pimg with context %}
+{% if congresos and congresos.length %}
+<section class="p-seccion p-congresos{% if pcg4 %} p-congresos--4{% endif %}" aria-labelledby="p-congresos-titulo">
+  <div class="p-contenedor">
+    <div class="p-congresos-cabecera">
+      <div>
+        {% if pcgRotulo %}<p class="p-rotulo">{{ pcgRotulo }}</p>{% endif %}
+        <h2 class="p-h2" id="p-congresos-titulo">{{ pcgTitulo }}</h2>
+      </div>
+      <p class="p-bajada">{{ pcgBajada }}</p>
+    </div>
+    <ul class="p-congresos-lista">
+      {% for c in congresos %}
+      {% set foto = propuestaHome.congresosFoto[c.slug] %}
+      <li>
+        {{ pimg(foto.img if foto else c.portada.url, foto.alt if foto else c.portada.alt, "(max-width: 899px) 85vw, 290px") }}
+        <div>
+          <p class="p-rotulo">{{ c.especialidad }}</p>
+          <h3>{{ c.nombre }}</h3>
+          <p>{{ foto.d if (foto and foto.d) else c.descripcion }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
