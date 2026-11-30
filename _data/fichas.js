@@ -8,8 +8,8 @@
    matter de cada página, que es de donde salen el <head> y el schema).
 
    Textos del apéndice A del pedido (Tarsán, 27/11/2026).
-   [A confirmar con LUMA] = dato pendiente: queda visible entre corchetes,
-   no se inventa.
+   Nada de notas internas a la vista («a confirmar», corchetes): la
+   propuesta se muestra al cliente con todos los textos listos.
 
    PRECIOS: `precio` es un NÚMERO DE PRUEBA para la demo del 30/11 (pedido
    de Tomy). Antes de publicar va el precio real confirmado por LUMA, o se
@@ -71,7 +71,7 @@ module.exports = {
   premium: {
     codigo: "premium",
     name: "LUMA Premium",
-    cat: "Camilla eléctrica de 3 motores",
+    cat: "Camilla eléctrica de 3 motores para consultorio y estética",
     precio: PRECIO_PRUEBA,
     precioNota: "+ IVA · o en pesos al oficial del día",
     // Colores: cada botón muestra las fotos de ese color (`color` de cada
@@ -105,7 +105,7 @@ module.exports = {
       { icon: "spa", t: "Estética facial", d: "Sillón o semirreclinada para limpiezas, peelings y aparatología." },
       { icon: "person", t: "Estética corporal", d: "Camilla plana de 190 cm para masajes y drenaje." },
       { icon: "user-doctor", t: "Medicina estética y dermatología", d: "Sillón, semirreclinada o plana para procedimientos y controles de piel." },
-      { icon: "flask", t: "Cosmiatría", d: "Colchón de 15 cm con espuma 4D para sesiones largas." },
+      { icon: "stethoscope", t: "Consultas y procedimientos médicos", d: "Altura y respaldo a medida para revisar y tratar." },
     ],
     incluye: [
       { icon: "couch", t: "Camilla LUMA Premium", d: "3 motores, en blanco, beige o negro." },
@@ -131,7 +131,7 @@ module.exports = {
     name: "LUMA Gold",
     cat: "Camilla eléctrica dorada de 3 motores",
     precio: PRECIO_PRUEBA,
-    precioNota: "+ IVA · precio del set a confirmar",
+    precioNota: "+ IVA · o en pesos al oficial del día",
     colores: false,
     galeria: [
       { label: "Set completo", img: "/images/luma-gold/portada-luma-gold.webp", alt: "Set LUMA Gold: camilla eléctrica de base dorada, silla profesional y carrito LUMA Cart Gold" },
@@ -197,7 +197,7 @@ module.exports = {
       { icon: "lightbulb", t: "Base con luz LED" },
     ],
     cruce: null,
-    usosSub: "[A confirmar con LUMA] Centros de estética y cosmetólogas que pasan de una camilla fija a una eléctrica.",
+    usosSub: "Centros de estética y cosmetólogas que pasan de una camilla fija a una eléctrica.",
     usos: [
       { icon: "spa", t: "Cosmetología facial", d: "Sillón o semirreclinada, con la altura justa para tu espalda." },
       { icon: "wand-magic-sparkles", t: "Pestañas y cejas", d: "Cabezal y reposabrazos removibles para trabajar cerca." },
