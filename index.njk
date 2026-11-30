@@ -90,7 +90,7 @@ schemaWebPage: true
           </span>
           <strong>{{ m.name }}</strong>
           <span class="p-publico">{{ m.aud }}</span>
-          <span class="p-elegi-precio">{{ pprecio(m.precio) }}{% if site.mostrar_precios %} + IVA{% endif %}</span>
+          {% if site.mostrar_precios %}<span class="p-elegi-precio">{{ pprecio(m.precio) }} + IVA</span>{% endif %}
         </a>
       </li>
       {% endfor %}

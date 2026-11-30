@@ -72,7 +72,11 @@
 
       <div class="p-ficha-compra">
         <h1 class="p-ficha-h1"><span class="p-ficha-nombre">{{ f.name }}</span> <span class="p-ficha-cat">{{ f.cat }}</span></h1>
+        {# Precio: no se muestra en ningún lado hasta que LUMA lo decida
+           (`mostrar_precios` en site.json). Sin precio, no queda el lugar. #}
+        {% if site.mostrar_precios and f.precio %}
         <p class="p-ficha-precio"><strong>{{ pprecio(f.precio) }}</strong>{% if site.mostrar_precios and f.precio %} <span>{{ f.precioNota }}</span>{% elif f.precio %} <span>Venta por cotización</span>{% endif %}</p>
+        {% endif %}
         <ul class="p-ficha-beneficios">
           {% for b in f.beneficios %}
           <li><span class="p-ficha-beneficio-icono">{% icono b.icon %}</span>{{ b.t }}</li>
@@ -101,7 +105,7 @@
     <div class="p-barra-inner">
       <div class="p-barra-texto">
         <strong>{{ f.name }}</strong>
-        <span>{{ pprecio(f.precio) }}{% if site.mostrar_precios and f.precio %} + IVA{% endif %}</span>
+        {% if site.mostrar_precios and f.precio %}<span>{{ pprecio(f.precio) }} + IVA</span>{% endif %}
       </div>
       <a href="{{ whatsappLink }}" class="p-btn p-btn--azul p-btn--chico" target="_blank" rel="noopener" tabindex="-1" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
     </div>

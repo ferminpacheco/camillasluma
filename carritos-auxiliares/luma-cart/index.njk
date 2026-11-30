@@ -114,10 +114,12 @@ instagram_reels:
         <a href="{{ whatsappLink }}" class="cta-button" target="_blank" rel="noopener">Pedí tu cotización</a>
         <a href="/nosotros/#showrooms" class="cta-button-light">Ver en showroom</a>
       </div>
+      {% if site.mostrar_precios %}
       <div class="precio-box">
         <p class="precio-actual">Precio: a consultar</p>
         <p class="precio-iva-nota">Venta por cotización. Escribinos para recibir el valor actualizado.</p>
       </div>
+      {% endif %}
       {% include "components/bloque-pago-envio.njk" %}
     </div>
   </div>

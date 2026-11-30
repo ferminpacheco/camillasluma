@@ -19,6 +19,6 @@
   "garantia_meses": 12,
   "mostrar_gine_urologia_obstetricia": false,
   "mostrar_podologia": false,
-  "mostrar_precios": true,
+  "mostrar_precios": false,
   "consultorios_con_nombre": true
 }

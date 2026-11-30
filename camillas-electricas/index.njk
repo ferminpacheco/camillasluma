@@ -74,7 +74,7 @@ faqs:
           <span class="p-cuatro-foto" style="--pos: {{ m.pos }};">{{ pimg(m.img, m.alt, "(max-width: 899px) 45vw, 290px") }}</span>
           <strong>{{ m.name }}</strong>
           <span class="p-publico">{{ m.aud }}</span>
-          <span class="p-cuatro-precio">{{ pprecio(m.precio) }}{% if site.mostrar_precios %} + IVA{% endif %}</span>
+          {% if site.mostrar_precios %}<span class="p-cuatro-precio">{{ pprecio(m.precio) }} + IVA</span>{% endif %}
         </a>
       </li>
       {% endfor %}
