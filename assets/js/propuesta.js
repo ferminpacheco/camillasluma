@@ -279,6 +279,43 @@
     }).observe(waDespues);
   }
 
+  /* ── Todas las camillas: pestañas de «¿Para quién es cada una?» ──
+     En celular y tablet se ve una sola tarjeta; en escritorio, las tres
+     (CSS). */
+  document.querySelectorAll('[data-p-para]').forEach(function (caja) {
+    var tabs = caja.querySelectorAll('[data-p-para-tab]');
+    var cards = caja.querySelectorAll('[data-p-para-card]');
+    function elegir(i) {
+      tabs.forEach(function (t, k) {
+        t.classList.toggle('is-activa', k === i);
+        t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      cards.forEach(function (c, k) { c.classList.toggle('is-activa', k === i); });
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { elegir(k); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var n = (k + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        elegir(n); tabs[n].focus();
+      });
+    });
+  });
+
+  /* ── Todas las camillas: comparador de dos en celular ───────────── */
+  document.querySelectorAll('[data-p-comp]').forEach(function (caja) {
+    caja.querySelectorAll('[data-p-comp-lado]').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var lado = sel.dataset.pCompLado;
+        var i = Number(sel.value);
+        caja.querySelectorAll('[data-p-comp-valor="' + lado + '"]').forEach(function (dd) {
+          dd.textContent = dd.dataset.valores.split('|')[i];
+        });
+      });
+    });
+  });
+
   /* ── Flotante de WhatsApp oculto mientras se ve un banner ───────
      [data-p-wa-tapa] (banner de /nosotros/): ahí ya está «Pedí tu
      cotización» y el flotante taparía los botones en celular. */

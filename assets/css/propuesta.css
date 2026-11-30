@@ -1177,144 +1177,6 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   .p-hub-hero-botones .p-btn { padding: 0 22px; }
 }
 
-/* Guía por especialidad */
-.p-cabecera--guia { display: block; }
-.p-cabecera--guia .p-bajada { margin-bottom: 16px; }
-.p-guia { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-
-.p-guia li {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: var(--p-gris);
-  border-radius: 14px;
-  padding: 16px 14px;
-}
-
-.p-circulo--blanco { background: #fff; width: 42px; height: 42px; }
-.p-nueva .p-guia h3 { font-size: var(--fs-h3); margin: 0 0 6px; line-height: var(--lh-h3); }
-.p-guia-botones { display: flex; flex-wrap: wrap; gap: 6px; }
-
-.p-guia-btn {
-  display: inline-flex;
-  align-items: center;
-  background: var(--p-azul);
-  color: #fff;
-  font-size: var(--fs-chico);
-  font-weight: var(--fw-accion);
-  border-radius: 999px;
-  padding: 6px 12px;
-  text-decoration: none;
-}
-
-.p-guia-btn:hover { background: #123a73; color: #fff; }
-
-/* Pilares */
-.p-pilares { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.p-pilares li { display: flex; gap: 16px; padding: 18px 16px; background: var(--p-gris); border-radius: var(--p-radio-chico); }
-.p-pilares .p-circulo { background: #fff; }
-.p-nueva .p-pilares h3 { font-size: var(--fs-h3); margin: 0 0 4px; }
-.p-pilares p { margin: 0; font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: var(--p-texto); }
-
-/* Modelos */
-.p-modelos { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
-.p-modelo a { display: block; text-decoration: none; color: inherit; }
-.p-modelo-foto { display: block; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--p-gris); margin-bottom: 12px; }
-.p-modelo-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
-.p-modelo-cuerpo { display: grid; gap: 6px; justify-items: start; }
-.p-modelo-nombre { color: var(--p-azul); font-size: var(--fs-h3); font-weight: var(--fw-accion); }
-.p-modelo-d { font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: var(--p-texto); }
-.p-modelo-pie { display: flex; justify-content: space-between; width: 100%; align-items: baseline; margin-top: 4px; }
-.p-modelo-precio { color: var(--p-azul); font-weight: var(--fw-accion); font-size: var(--fs-cuerpo); }
-.p-modelo-ver { color: var(--p-azul); font-weight: var(--fw-accion); font-size: var(--fs-cuerpo); }
-
-@media (min-width: 900px) {
-  .p-cabecera--guia { display: flex; align-items: baseline; justify-content: space-between; }
-  .p-h2--ancho { max-width: 600px; }
-  .p-modelos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .p-modelo a { background: var(--p-gris); border-radius: 16px; overflow: hidden; height: 100%; }
-  .p-modelo-foto { border-radius: 0; margin: 0; }
-  .p-modelo-cuerpo { padding: 14px 16px 16px; gap: 6px; }
-  .p-modelo-d { min-height: 2.9em; }
-  .p-modelo-pie { padding-top: 8px; margin-top: 6px; }
-}
-
-/* Guía y pilares: en celular el ícono va arriba (así el título usa todo el
-   ancho); de 600 a 1199 px, filas; desde 1200, tres columnas. */
-@media (max-width: 599px) {
-  .p-guia li { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .p-pilares li { flex-direction: column; gap: 12px; }
-}
-@media (min-width: 1200px) {
-  .p-guia { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .p-guia li { flex-direction: column; align-items: flex-start; padding: 22px 18px 24px; }
-  .p-nueva .p-guia h3 { margin-bottom: 12px; }
-  .p-pilares { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .p-pilares li { flex-direction: column; gap: 14px; border-radius: 14px; padding: 22px 22px 26px; }
-}
-
-/* Comparador */
-.p-comparador {
-  overflow-x: auto;
-  margin: 0 calc(-1 * var(--p-gutter));
-  padding: 0 var(--p-gutter);
-  scrollbar-width: thin;
-}
-
-.p-comparador:focus-visible { outline: 2px solid var(--p-azul); outline-offset: 2px; }
-
-.p-comparador table {
-  width: 100%;
-  min-width: 640px;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: var(--fs-chico);
-  border: 1px solid var(--p-borde);
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.p-comparador thead th { background: var(--p-azul); color: #fff; font-weight: var(--fw-accion); text-align: left; padding: 14px 12px; }
-@media (min-width: 900px) { .p-comparador table { table-layout: fixed; } }
-.p-comparador tbody th { text-align: left; color: var(--p-azul); font-weight: var(--fw-accion); padding: 14px 12px; width: 22%; vertical-align: top; }
-.p-comparador td { padding: 14px 12px; color: var(--p-texto); vertical-align: top; }
-.p-comparador tbody tr:nth-child(odd) { background: #F7F9FB; }
-.p-comparador .icono { width: 14px; height: 14px; color: var(--p-azul); }
-
-/* La primera columna queda fija al deslizar en celular. */
-@media (max-width: 899px) {
-  .p-comparador table { min-width: 680px; }
-  .p-comparador thead th:first-child,
-  .p-comparador tbody th { position: sticky; left: 0; z-index: 1; width: 110px; }
-  .p-comparador thead th:first-child { background: var(--p-azul); }
-  .p-comparador tbody th { background: inherit; }
-  .p-comparador tbody tr:nth-child(even) th { background: #fff; }
-  .p-comparador tbody tr:nth-child(odd) th { background: #F7F9FB; }
-}
-
-/* Qué mirar */
-.p-mirar { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-
-.p-mirar li {
-  background: #fff;
-  border-radius: 14px;
-  padding: 18px 16px;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 14px;
-  align-items: center;
-}
-
-.p-nueva .p-mirar h3 { font-size: var(--fs-h3); margin: 0; }
-.p-mirar p { grid-column: 1 / -1; margin: 14px 0 0; font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: var(--p-texto); }
-
-/* Desde tablet, una fila por punto: ícono, título y texto. En cinco
-   columnas los títulos se partían en dos renglones. */
-@media (min-width: 600px) {
-  .p-mirar li { grid-template-columns: 40px 270px minmax(0, 1fr); padding: 18px 20px; }
-  .p-mirar p { grid-column: auto; margin: 0; }
-}
-
 /* Cierre */
 .p-cierre { position: relative; overflow: hidden; background: var(--p-azul); color: #fff; text-align: center; }
 .p-cierre-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1326,19 +1188,6 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 
 @media (min-width: 900px) {
   .p-cierre-botones { display: flex; justify-content: center; gap: 12px; }
-}
-
-/* Garantía y envíos */
-.p-gye { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.p-gye li { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--p-gris); border-radius: var(--p-radio-chico); font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: var(--p-texto); }
-.p-gye .icono { width: 20px; height: 20px; color: var(--p-azul); flex: none; margin-top: 2px; }
-.p-gye strong { color: var(--p-azul); }
-
-@media (min-width: 900px) {
-  .p-gye { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .p-gye li { border-radius: 14px; padding: 20px 18px; }
-  .p-gye strong { display: block; }
-  .p-hub-camillas .p-faq-inner { margin: 0 auto; }
 }
 
 /* =============================================
@@ -2018,4 +1867,166 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 @media (min-width: 600px) {
   .p-comp2 { table-layout: fixed; }
   .p-comp2 thead td, .p-comp2 tbody th { width: 28%; }
+}
+
+/* =============================================
+   TODAS LAS CAMILLAS (/camillas-electricas/) — versión 2026-11-29
+   ============================================= */
+
+/* ¿Para quién es cada una? Celular y tablet: pestañas + una tarjeta.
+   Escritorio: las 3 tarjetas en fila. Tiene que entrar en la primera
+   pantalla (1440 × 900 y 375 × 812). */
+.p-para .p-h2 { margin-bottom: 16px; }
+
+.p-para-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 calc(-1 * var(--p-gutter)) 12px;
+  padding: 0 var(--p-gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.p-para-tabs::-webkit-scrollbar { display: none; }
+
+.p-para-tab {
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--p-gris);
+  color: var(--p-azul);
+  font-family: var(--font-cuerpo);
+  font-size: var(--fs-chico);
+  font-weight: var(--fw-accion);
+  cursor: pointer;
+}
+
+.p-para-tab.is-activa { background: var(--p-azul); color: #fff; }
+.p-para-tab:focus-visible { outline: 2px solid var(--p-azul); outline-offset: 2px; }
+
+.p-para-card { display: none; background: var(--p-gris); border-radius: 18px; padding: 16px; }
+.p-para-card.is-activa { display: block; }
+
+.p-nueva .p-para-esp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: var(--fs-cuerpo);
+  font-weight: var(--fw-cuerpo);
+  line-height: var(--lh-h3);
+  color: var(--p-texto);
+}
+
+.p-para-esp > span:last-child { min-width: 0; }
+.p-para-nombre { font-weight: var(--fw-accion); color: var(--p-azul); }
+.p-para-icono { display: none; }
+
+.p-para-modelos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+
+.p-para-modelos a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  background: #fff;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--p-azul);
+}
+
+.p-para-foto { flex: none; width: 72px; height: 54px; border-radius: 8px; overflow: hidden; background: var(--p-gris); }
+.p-para-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
+.p-para-texto { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.p-para-texto strong { font-size: var(--fs-cuerpo); font-weight: var(--fw-accion); }
+.p-para-texto span { font-size: var(--fs-chico); line-height: 1.4; color: var(--p-texto); }
+.p-para-flecha { flex: none; }
+
+@media (min-width: 900px) {
+  .p-para-tabs { display: none; }
+  .p-para-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .p-para-card, .p-para-card.is-activa { display: block; }
+  .p-nueva .p-para-esp { color: var(--p-azul); font-weight: var(--fw-titulo); white-space: nowrap; }
+  .p-para-nombre { font-weight: var(--fw-titulo); }
+  .p-para-icono {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--p-azul);
+  }
+  .p-para-icono .icono { width: 14px; height: 14px; }
+}
+
+/* Los 4 modelos */
+.p-cuatro { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+.p-cuatro a { display: grid; gap: 6px; justify-items: start; text-decoration: none; color: var(--p-azul); }
+.p-cuatro-foto { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--p-gris); margin-bottom: 4px; }
+.p-cuatro-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
+.p-cuatro strong { font-size: var(--fs-cuerpo); font-weight: var(--fw-accion); }
+.p-cuatro-precio { font-size: var(--fs-cuerpo); font-weight: var(--fw-accion); }
+
+@media (min-width: 900px) {
+  .p-cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .p-cuatro strong { font-size: var(--fs-h3); font-weight: var(--fw-titulo); }
+}
+
+/* Comparador de los 4: tabla en escritorio; en celular y tablet, dos
+   selectores y las filas con dos valores (sin deslizar). */
+.p-comp4 { display: none; }
+
+.p-comp-cel-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.p-comp-cel-select { position: relative; display: block; }
+
+.p-comp-cel-select select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 34px 12px 14px;
+  background: var(--p-azul);
+  color: #fff;
+  font-family: var(--font-cuerpo);
+  font-size: var(--fs-cuerpo);
+  font-weight: var(--fw-accion);
+  cursor: pointer;
+}
+
+.p-comp-cel-select .icono { position: absolute; right: 14px; top: 50%; width: 12px; height: 12px; margin-top: -6px; color: #fff; pointer-events: none; }
+.p-comp-cel-select select:focus-visible { outline: 2px solid var(--p-azul); outline-offset: 2px; }
+
+.p-comp-cel-filas { margin: 0; border-radius: 16px; overflow: hidden; }
+.p-comp-cel-filas > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; padding: 10px 14px; }
+.p-comp-cel-filas > div:nth-child(odd) { background: var(--p-gris); }
+.p-comp-cel-filas dt { grid-column: 1 / -1; font-size: var(--fs-chico); color: var(--p-texto-2); }
+.p-comp-cel-filas dd { margin: 2px 0 0; font-size: var(--fs-cuerpo); font-weight: var(--fw-accion); color: var(--p-azul); }
+
+@media (min-width: 900px) {
+  .p-comp-cel { display: none; }
+  .p-comp4 { display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border-radius: 16px; overflow: hidden; font-size: var(--fs-chico); }
+  .p-comp4 thead th, .p-comp4 thead td { background: var(--p-azul); color: #fff; font-weight: var(--fw-accion); text-align: left; padding: 14px; }
+  .p-comp4 thead td { width: 20%; }
+  .p-comp4 tbody th { color: var(--p-texto-2); font-weight: var(--fw-cuerpo); text-align: left; padding: 14px; }
+  .p-comp4 tbody td { color: var(--p-azul); font-weight: var(--fw-accion); padding: 14px; }
+  .p-comp4 tbody tr:nth-child(odd) > * { background: var(--p-gris); }
+}
+
+/* Franja de 4 ítems */
+.p-franja4 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.p-franja4 li { display: grid; gap: 12px; align-content: start; background: var(--p-gris); border-radius: 16px; padding: 16px; }
+.p-franja4 .p-circulo { background: #fff; }
+.p-franja4 li > span:last-child { display: grid; gap: 4px; }
+.p-franja4 strong { font-size: var(--fs-cuerpo); font-weight: var(--fw-accion); color: var(--p-azul); line-height: 1.3; }
+.p-franja4 li > span:last-child span { font-size: var(--fs-chico); line-height: 1.45; color: var(--p-texto); }
+
+@media (min-width: 900px) {
+  .p-franja4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .p-franja4 li { display: flex; align-items: flex-start; gap: 14px; background: none; padding: 0; }
+  .p-franja4 .p-circulo { background: var(--p-gris); }
 }

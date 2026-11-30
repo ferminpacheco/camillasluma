@@ -43,84 +43,71 @@ faqs:
 {% from "components/p-macros.njk" import pimg, pprecio with context %}
 {% set d = propuestaCamillas %}
 
-{# ── 1. HERO ── foto real (<img>); en celular 520 px con el degradé solo abajo. #}
+{# ── 1. BANNER ── 360 px en celular, 400 en escritorio. Migas ocultas: la ruta
+   queda para lectores de pantalla y el BreadcrumbList sigue en el código. #}
 <section class="p-hub-hero">
   {{ pimg("/images/banner-camillas-electricas.webp", "Camillas eléctricas LUMA en un consultorio: camilla premium y camilla ginecológica", "100vw", "p-hub-hero-img", "alta") }}
   <div class="p-hub-hero-inner p-contenedor">
-    {% set migasClase = "p-migas" %}
+    {% set migasOcultas = true %}
     {% include "components/breadcrumbs.njk" %}
-    {% set migasClase = undefined %}
+    {% set migasOcultas = false %}
     <div class="p-hub-hero-texto">
       <h1>Camillas eléctricas premium para estética y consultorios</h1>
-      <p>Cuatro modelos de 3 motores para consultorios médicos y centros de estética. Garantía oficial y envíos a todo el país.</p>
+      <p>Cuatro modelos de 3 motores, con garantía oficial.</p>
       <div class="p-hub-hero-botones">
-        <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
-        <a href="/nosotros/#showrooms" class="p-btn p-btn--borde-claro" data-track="showroom_click">{% icono "calendar-check" %} Ver en showroom</a>
+        <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} <span class="p-solo-cel-i">Cotizá</span><span class="p-solo-esc-i">Pedí tu cotización</span></a>
+        <a href="/nosotros/#showrooms" class="p-btn p-btn--borde-claro" data-track="showroom_click">{% icono "calendar-check" %} <span class="p-solo-cel-i">Showroom</span><span class="p-solo-esc-i">Ver en showroom</span></a>
       </div>
     </div>
   </div>
 </section>
 
-{# ── 2. ¿PARA QUIÉN ES CADA UNA? ── guía, no comparador. #}
+{# ── 2. ¿PARA QUIÉN ES CADA UNA? ── escritorio: 3 tarjetas en fila; celular:
+   3 pestañas (arranca en Medicina estética) y una sola tarjeta. #}
+<section class="p-seccion p-para" data-p-para>
+  <div class="p-contenedor">
+    <h2 class="p-h2">¿Para quién es cada una?</h2>
+    <div class="p-para-tabs" role="tablist" aria-label="Especialidad">
+      {% for g in d.guia %}
+      <button type="button" role="tab" class="p-para-tab{% if g.inicial %} is-activa{% endif %}" id="p-para-tab-{{ loop.index }}" aria-controls="p-para-{{ loop.index }}" aria-selected="{{ 'true' if g.inicial else 'false' }}"{% if not g.inicial %} tabindex="-1"{% endif %} data-p-para-tab="{{ loop.index0 }}">{{ g.tab }}</button>
+      {% endfor %}
+    </div>
+    <div class="p-para-cards">
+      {% for g in d.guia %}
+      <div class="p-para-card{% if g.inicial %} is-activa{% endif %}" id="p-para-{{ loop.index }}" role="tabpanel" aria-labelledby="p-para-tab-{{ loop.index }}" data-p-para-card>
+        <h3 class="p-para-esp"><span class="p-para-icono">{% icono g.icon %}</span><span><span class="p-solo-cel-i">Para </span><span class="p-para-nombre">{{ g.esp }}</span><span class="p-solo-cel-i">:</span></span></h3>
+        <ul class="p-para-modelos">
+          {% for m in g.modelos %}
+          <li>
+            <a href="{{ m.url }}">
+              <span class="p-para-foto" style="--pos: {{ m.pos }};">{{ pimg(m.img, "", "96px") }}</span>
+              <span class="p-para-texto"><strong>{{ m.name }}</strong><span>{{ m.dGuia }}</span></span>
+              <span class="p-para-flecha" aria-hidden="true">→</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {# Marca para el flotante de WhatsApp: no aparece hasta pasar la guía
+     (en celular la tapaba). Ver propuesta.js → data-p-wa-despues. #}
+  <div data-p-wa-despues aria-hidden="true"></div>
+</section>
+
+{# ── 3. LOS 4 MODELOS ── 2 × 2 en celular, 4 columnas en escritorio. #}
 <section class="p-seccion">
   <div class="p-contenedor">
-    <div class="p-cabecera p-cabecera--guia">
-      <h2 class="p-h2">¿Para quién es cada una?</h2>
-      <p class="p-bajada">Elegí por tu especialidad.</p>
-    </div>
-    <ul class="p-guia">
-      {% for g in d.guia %}
-      <li>
-        <span class="p-circulo p-circulo--blanco">{% icono g.icon %}</span>
-        <div>
-          <h3>{{ g.esp }}</h3>
-          <div class="p-guia-botones">
-            {% for m in g.modelos %}<a href="{{ m.url }}" class="p-guia-btn">{{ m.name }} →</a>{% endfor %}
-          </div>
-        </div>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
-{# Marca para el flotante de WhatsApp: no aparece hasta pasar la guía
-   (en celular la tapaba). Ver propuesta.js → data-p-wa-despues. #}
-<div data-p-wa-despues aria-hidden="true"></div>
-
-{# ── 3. ¿QUÉ HACE DIFERENTE…? ── tres pilares. #}
-<section class="p-seccion p-seccion--pegada">
-  <div class="p-contenedor">
-    <h2 class="p-h2 p-h2--ancho">¿Qué hace diferente a una camilla eléctrica LUMA?</h2>
-    <ul class="p-pilares">
-      {% for x in d.pilares %}
-      <li>
-        <span class="p-circulo">{% icono x.icon %}</span>
-        <div><h3>{{ x.t }}</h3><p>{{ x.d }}</p></div>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
-{# ── 4. MODELOS DE LA LÍNEA ── #}
-<section class="p-seccion p-seccion--pegada">
-  <div class="p-contenedor">
-    <h2 class="p-h2">Modelos de la línea</h2>
-    <ul class="p-modelos">
+    <h2 class="p-h2">Los 4 modelos</h2>
+    <ul class="p-cuatro">
       {% for m in d.modelos %}
-      <li class="p-modelo">
+      <li>
         <a href="{{ m.url }}">
-          <span class="p-modelo-foto" style="--pos: {{ m.pos }};">{{ pimg(m.img, m.alt, "(max-width: 899px) 100vw, 300px") }}</span>
-          <span class="p-modelo-cuerpo">
-            <span class="p-publico">{{ m.aud }}</span>
-            <strong class="p-modelo-nombre">{{ m.name }}</strong>
-            <span class="p-modelo-d">{{ m.d }}</span>
-            <span class="p-modelo-pie">
-              <span class="p-modelo-precio">{{ pprecio(m.precio) }}{% if site.mostrar_precios %} + IVA{% endif %}</span>
-              <span class="p-modelo-ver">Ver detalle →</span>
-            </span>
-          </span>
+          <span class="p-cuatro-foto" style="--pos: {{ m.pos }};">{{ pimg(m.img, m.alt, "(max-width: 899px) 45vw, 290px") }}</span>
+          <strong>{{ m.name }}</strong>
+          <span class="p-publico">{{ m.aud }}</span>
+          <span class="p-cuatro-precio">{{ pprecio(m.precio) }}{% if site.mostrar_precios %} + IVA{% endif %}</span>
         </a>
       </li>
       {% endfor %}
@@ -128,58 +115,67 @@ faqs:
   </div>
 </section>
 
-{# ── 5. COMPARADOR ── tabla con scope; en celular se desliza de costado. #}
-<section class="p-seccion p-seccion--pegada">
+{# ── 4. COMPARÁ LOS MODELOS ── escritorio: tabla de los 4. Celular: sin
+   deslizar, dos selectores (Premium y Ginecológica por defecto) y las filas
+   con los dos valores lado a lado (propuesta.js). #}
+<section class="p-seccion">
   <div class="p-contenedor">
-    <h2 class="p-h2">¿Cuál es la indicada para vos?</h2>
-    <p class="p-bajada p-solo-cel">Deslizá para ver los 4 modelos →</p>
-    <div class="p-comparador" tabindex="0" role="region" aria-label="Comparación de los 4 modelos">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Característica</th>
-            {% for c in d.columnas %}<th scope="col">{{ c }}</th>{% endfor %}
-          </tr>
-        </thead>
-        <tbody>
-          {% for f in d.filas %}
-          <tr>
-            <th scope="row">{{ f.k }}</th>
-            {% for c in f.v %}
-            <td>{% if c.ok %}{% icono "check", "", "Sí" %}{% else %}{{ c.t }}{% endif %}</td>
-            {% endfor %}
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+    <h2 class="p-h2">Compará los modelos</h2>
+    <table class="p-comp4">
+      <thead>
+        <tr><td></td>{% for c in d.columnas %}<th scope="col">{{ c }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for f in d.filas %}
+        <tr><th scope="row">{{ f.k }}</th>{% for v in f.v %}<td>{{ v }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="p-comp-cel" data-p-comp>
+      <div class="p-comp-cel-selects">
+        {% for lado in ["A", "B"] %}
+        {% set ini = d.inicialA if lado == "A" else d.inicialB %}
+        <label class="p-comp-cel-select">
+          <span class="p-sr">{{ "Primer" if lado == "A" else "Segundo" }} modelo a comparar</span>
+          <select data-p-comp-lado="{{ lado }}">
+            {% for c in d.columnas %}<option value="{{ loop.index0 }}"{% if loop.index0 == ini %} selected{% endif %}>{{ c }}</option>{% endfor %}
+          </select>
+          {% icono "chevron-down" %}
+        </label>
+        {% endfor %}
+      </div>
+      <dl class="p-comp-cel-filas">
+        {% for f in d.filas %}
+        <div>
+          <dt>{{ f.k }}</dt>
+          <dd data-p-comp-valor="A" data-valores="{{ f.v | join('|') }}">{{ f.v[d.inicialA] }}</dd>
+          <dd data-p-comp-valor="B" data-valores="{{ f.v | join('|') }}">{{ f.v[d.inicialB] }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
     </div>
   </div>
 </section>
 
-{# ── 6. QUÉ MIRAR ANTES DE ELEGIR ── sin competidores; «Servicio técnico»
-   solo con lo ya publicado en /garantia/ (el cliente pidió no comunicar
-   detalles del postventa). #}
-<section class="p-seccion p-seccion--gris">
+{# ── 5. FRANJA ── 4 ítems (reemplaza a «¿Qué hace diferente…?», «Qué mirar
+   antes de elegir» y «Garantía y envíos», que repetían lo de arriba). #}
+<section class="p-seccion p-seccion--pegada">
   <div class="p-contenedor">
-    <h2 class="p-h2 p-h2--ancho">¿Estás comparando camillas?<br>Qué mirar antes de elegir</h2>
-    <ul class="p-mirar">
-      {% for x in d.mirar %}
-      <li>
-        <span class="p-circulo">{% icono x.icon %}</span>
-        <h3>{{ x.t }}</h3>
-        <p>{{ x.d }}</p>
-      </li>
+    <ul class="p-franja4">
+      {% for x in d.franja %}
+      <li><span class="p-circulo">{% icono x.icon %}</span><span><strong>{{ x.t }}</strong><span>{{ x.d }}</span></span></li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-{# ── 7. CIERRE ── #}
+{# ── 6. CIERRE ── #}
 <section class="p-cierre">
   {{ pimg("/images/banner-camillas-electricas.webp", "", "100vw", "p-cierre-img") }}
   <div class="p-cierre-inner p-contenedor">
     <h2>¿Cuál es la camilla ideal para tu consultorio?</h2>
-    <p>Pedí tu cotización personalizada o vení a probarlas al showroom.</p>
+    <p>Pedí tu cotización o vení a probarlas al showroom.</p>
     <div class="p-cierre-botones">
       <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
       <a href="/nosotros/#showrooms" class="p-btn p-btn--borde-claro" data-track="showroom_click">{% icono "calendar-check" %} Ver en showroom</a>
@@ -187,28 +183,7 @@ faqs:
   </div>
 </section>
 
-{# ── 8. GARANTÍA Y ENVÍOS ── #}
-<section class="p-seccion">
-  <div class="p-contenedor">
-    <h2 class="p-h2">Garantía y envíos</h2>
-    <ul class="p-gye">
-      {% for x in d.garantiaEnvios %}
-      <li>{% icono x.icon %}<span><strong>{{ x.t }}</strong> {{ x.d }}</span></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
-{# ── 9. PREGUNTAS ── las 5 de siempre, del front matter (schema FAQPage). #}
-{% set pfaqs = faqs | faqsVisibles %}
-<section class="p-seccion p-seccion--pegada p-faq">
-  <div class="p-contenedor p-faq-inner">
-    <h2 class="p-h2">Preguntas frecuentes sobre camillas eléctricas</h2>
-    {% for q in pfaqs %}
-    <details class="p-faq-item"{% if loop.first %} open{% endif %}>
-      <summary>{{ q.q }}</summary>
-      <div class="p-faq-respuesta">{{ q.a | safe }}</div>
-    </details>
-    {% endfor %}
-  </div>
-</section>
+{# ── 7. PREGUNTAS ── las 5 de siempre, del front matter (schema FAQPage),
+   todas cerradas. #}
+{% set pfTitulo = "Preguntas frecuentes sobre camillas eléctricas" %}
+{% include "components/p-faq.njk" %}
