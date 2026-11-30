@@ -32,10 +32,12 @@ faqs:
 
 {% from "components/p-macros.njk" import pimg with context %}
 
-{# ── 1. BANNER ── mismo hero que /camillas-electricas/. Migas ocultas: la
+{# ── 1. BANNER ── solo LUMA Cart y LUMA Tech: el Cart Gold no se ofrece
+   suelto, solo dentro del set Gold (pedido de LUMA, 30/11). Fotos sin el
+   carrito dorado (se recortó la franja del medio, sin retocar los carritos). Migas ocultas: la
    ruta queda para lectores de pantalla y el BreadcrumbList sigue. #}
 <section class="p-hub-hero" style="--hub-x: 50%;" data-p-wa-tapa>
-  {{ pimg("/images/banner-carritos-1.webp", "Carritos auxiliares LUMA en una cabina profesional", "100vw", "p-hub-hero-img", "alta") }}
+  {{ pimg("/images/banner-carritos-cart-tech-1.webp", "Carritos auxiliares LUMA en una cabina profesional", "100vw", "p-hub-hero-img", "alta") }}
   <div class="p-hub-hero-inner p-contenedor">
     {% set migasOcultas = true %}
     {% include "components/breadcrumbs.njk" %}
@@ -79,17 +81,10 @@ faqs:
         </a>
       </li>
     </ul>
-
-    {# ── 3. FRANJA GOLD ── #}
-    <a href="/camillas-electricas/luma-gold/" class="p-franja">
-      {{ pimg("/images/luma-gold/portada-luma-gold.webp", "", "96px", "p-franja-img") }}
-      <span class="p-franja-texto"><strong>¿Buscás la versión dorada?</strong><span>El LUMA Cart Gold viene con el set LUMA Gold.</span></span>
-      <span class="p-franja-flecha" aria-hidden="true">→</span>
-    </a>
   </div>
 </section>
 
-{# ── 4. ¿CUÁL SE ADAPTA A TU CABINA? ── 2 columnas: en celular entra sin
+{# ── 3. ¿CUÁL SE ADAPTA A TU CABINA? ── 2 columnas: en celular entra sin
    deslizar (cada fila: la característica arriba y los dos valores abajo). #}
 <section class="p-seccion">
   <div class="p-contenedor">
@@ -109,11 +104,11 @@ faqs:
   </div>
 </section>
 
-{# ── 5. SHOWROOMS ── el bloque único, con la foto de carritos. Reemplaza al
+{# ── 4. SHOWROOMS ── el bloque único, con la foto de carritos. Reemplaza al
    cierre viejo «Completá tu cabina…». #}
-{% set showroomFondo = "/images/banner-carritos-2.webp" %}
+{% set showroomFondo = "/images/banner-carritos-cart-tech-2.webp" %}
 {% include "components/bloque-showroom.njk" %}
 
-{# ── 6. PREGUNTAS ── las 3 de siempre, del front matter (schema FAQPage). #}
+{# ── 5. PREGUNTAS ── las 3 de siempre, del front matter (schema FAQPage). #}
 {% set pfTitulo = "Preguntas frecuentes sobre carritos auxiliares" %}
 {% include "components/p-faq.njk" %}

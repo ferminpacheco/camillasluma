@@ -3,7 +3,7 @@
   (propuesta 2026-11): home, Nosotros, Carritos y las fichas.
 
   Único parámetro: la foto de fondo.
-    {% set showroomFondo = "/images/banner-carritos-2.webp" %}
+    {% set showroomFondo = "/images/banner-carritos-cart-tech-2.webp" %}
     {% include "components/bloque-showroom.njk" %}
   Sin parámetro usa la de camillas de la home (banner-camillas-electricas).
 
@@ -22,7 +22,8 @@
 {% set _fondo = showroomFondo or "/images/banner-camillas-electricas.webp" %}
 {% set _alts = {
   "/images/banner-camillas-electricas.webp": "Camillas eléctricas LUMA en un consultorio iluminado",
-  "/images/banner-carritos-2.webp": "Carritos auxiliares LUMA junto a una camilla en una cabina"
+  "/images/banner-carritos-2.webp": "Carritos auxiliares LUMA junto a una camilla en una cabina",
+  "/images/banner-carritos-cart-tech-2.webp": "Carritos auxiliares LUMA Cart y LUMA Tech junto a una camilla en una cabina"
 } %}
 {% set _agendar = ("Hola! Quiero agendar una visita al showroom." | waLink) if page.url == "/nosotros/" else "/nosotros/#showrooms" %}
 <section class="p-showroom" id="showrooms" aria-labelledby="p-showroom-titulo">

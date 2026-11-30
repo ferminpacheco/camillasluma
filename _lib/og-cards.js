@@ -100,7 +100,7 @@ const PAGINAS = [
   {
     salida: "carritos-auxiliares.jpg",
     tratamiento: "foto",
-    src: "images/banner-carritos-1.webp", // 2.33
+    src: "images/banner-carritos-cart-tech-1.webp", // 1.67 · sin el Cart Gold
     alt: "Carritos auxiliares LUMA para cabinas de estética.",
   },
   {

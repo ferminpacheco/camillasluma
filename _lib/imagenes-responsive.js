@@ -38,6 +38,8 @@ const DATOS_PROPUESTA = [
 const FONDOS_HUB = [
   ["images/banner-camillas-electricas.webp", 800],
   ["images/banner-carritos-1.webp", 800],
+  ["images/banner-carritos-cart-tech-1.webp", 800],
+  ["images/banner-carritos-cart-tech-2.webp", 800],
 ];
 
 async function generar(origen, ancho) {
