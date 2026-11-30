@@ -1361,6 +1361,10 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
 
 .p-nueva .p-hub-hero h1 { color: #fff; font-size: var(--fs-h1); line-height: 1.15; margin: 0 0 10px; }
 .p-hub-hero-texto p { font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: rgba(255, 255, 255, 0.92); margin: 0 0 18px; }
+/* Home (desde el 30/11): el banner simple dice «LUMA · camillas eléctricas ·
+   equipamiento médico» con tamaño de título; el H1 sigue más abajo. */
+.p-nueva .p-hub-hero .p-hub-hero-titulo { color: #fff; font-size: var(--fs-h1); font-weight: var(--fw-titulo); line-height: 1.15; margin: 0 0 20px; }
+.p-hub-titulo-botones { margin-top: 4px; }
 .p-hub-hero-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .p-hub-hero-botones .p-btn { padding: 0 8px; gap: 6px; font-size: var(--fs-chico); white-space: nowrap; }
 
@@ -1410,7 +1414,7 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
 /* Para que el sticky funcione, html y body no pueden ser contenedores de
    scroll: «clip» recorta lo que se sale a los costados igual que el
    «hidden» de main.css, pero sin eso. */
-html:has(.p-banner-pista), body.p-home { overflow-x: clip; }
+html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 
 .p-banner {
   position: relative;
@@ -1604,9 +1608,25 @@ html:has(.p-banner-pista), body.p-home { overflow-x: clip; }
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8));
 }
 
+/* «Nuestros modelos:» arriba de las pestañas (pedido de LUMA, 30/11). */
+.p-banner-tabs-titulo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 204px;
+  z-index: 5;
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-size: var(--fs-chico);
+  font-weight: var(--fw-accion);
+  letter-spacing: 0.04em;
+}
+
 @media (max-height: 700px) and (max-width: 899px) {
   .p-banner-escena { top: 26%; }
   .p-banner-tabs { bottom: 128px; }
+  .p-banner-tabs-titulo { bottom: 166px; }
   .p-banner-info { bottom: 48px; }
 }
 
@@ -1631,6 +1651,15 @@ html:has(.p-banner-pista), body.p-home { overflow-x: clip; }
     padding: 0;
   }
   .p-banner-tab { border: 0; padding: 6px 0; display: flex; align-items: center; gap: 10px; }
+  .p-banner-tabs-titulo {
+    left: auto;
+    right: max(var(--p-gutter), calc((100vw - var(--p-ancho)) / 2));
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-100%);
+    text-align: right;
+  }
+  .p-hub-titulo-botones { justify-content: center; }
   .p-banner-tab::after { content: ""; width: 14px; height: 1.5px; background: currentColor; transition: width var(--dur-ui) var(--ease-out); }
   .p-banner-tab.is-activa::after { width: 36px; }
 }

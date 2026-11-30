@@ -62,13 +62,13 @@ const PAGINAS = [
        la URL que sí tiene que apropiarse de esa imagen. */
     salida: "home.jpg",
     tratamiento: "foto",
-    src: "images/banner-camillas-electricas.webp", // 2.36
+    src: "images/banner-home-one-premium.webp", // 1.58 · sin la Ginecológica vieja
     alt: "Línea de camillas eléctricas LUMA en un consultorio de estética.",
   },
   {
     salida: "camillas-electricas.jpg",
     tratamiento: "foto",
-    src: "images/banner-camillas-electricas.webp", // 2.36
+    src: "images/banner-home-one-premium.webp", // 1.58 · sin la Ginecológica vieja
     alt: "Línea de camillas eléctricas LUMA.",
   },
   {

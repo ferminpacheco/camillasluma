@@ -2,8 +2,11 @@
    LUMA — Datos de la home (propuesta 2026-11)
    Apéndice B del pedido (Tarsán, 27/11/2026).
 
-   Banner: recortes de /images/home/recorte-<modelo>.webp (rembg
-   isnet-general-use, umbral 60 y alfa < 25 a 0, 800 px de ancho).
+   Banner (desde el 30/11 en /camillas-electricas/, components/
+   p-banner-modelos.njk): recortes de /images/home/recorte-*.webp (rembg
+   isnet-general-use, alfa < 25 a 0, 800 px de ancho). Premium: blanca-2
+   (luz cálida en la base). Gold: camilla-luma-gold-1. One: la One blanca del
+   banner-camillas-electricas (tapizado blanco, pedido de LUMA del 30/11). Ginecológica: modelo nuevo con botonera de pie.
    `spots`: x / y en % de la caja de la foto. Los 2 primeros se ven en
    celular; el tercero (`soloEscritorio`) solo en escritorio.
    La camilla se desliza para pasar a la otra, pero NO gira: queda pendiente hasta tener fotos en
@@ -16,31 +19,32 @@ module.exports = {
     {
       tab: "PREMIUM", mark: "PREMIUM", name: "LUMA Premium", d: "Medicina estética y dermatología",
       url: "/camillas-electricas/premium/",
-      img: "/images/home/recorte-premium.webp", alt: "Camilla eléctrica LUMA Premium blanca", w: 325,
+      img: "/images/home/recorte-premium-calida.webp", alt: "Camilla eléctrica LUMA Premium blanca con luz cálida en la base", w: 325,
       spots: [
-        { x: 40, y: 88, t: "Botonera de pie", side: "right" },
-        { x: 15, y: 9, t: "Respaldo 0°–90°", tEsc: "Respaldo y piernas 0°–90°", side: "right" },
-        { x: 72, y: 72, t: "Luz LED en la base", side: "right", soloEscritorio: true },
+        { x: 46, y: 88, t: "Botonera de pie", side: "right" },
+        { x: 14, y: 12, t: "Respaldo 0°–90°", tEsc: "Respaldo y piernas 0°–90°", side: "right" },
+        { x: 70, y: 82, t: "Luz LED en la base", side: "right", soloEscritorio: true },
       ],
     },
     {
       tab: "GOLD", mark: "GOLD", name: "LUMA Gold", d: "Dorada, con silla y Cart Gold",
       url: "/camillas-electricas/luma-gold/",
-      img: "/images/home/recorte-gold.webp", alt: "Camilla eléctrica LUMA Gold con base dorada", w: 310,
+      img: "/images/home/recorte-gold-base.webp", alt: "Camilla eléctrica LUMA Gold con base dorada", w: 310,
       spots: [
-        { x: 52, y: 74, t: "Base dorada", side: "left" },
-        { x: 32, y: 58, t: "Control remoto", side: "right" },
-        { x: 20, y: 12, t: "Respaldo y piernas 0°–90°", side: "right", soloEscritorio: true },
+        { x: 72, y: 86, t: "Base dorada", side: "left" },
+        { x: 35, y: 58, t: "Control remoto", side: "right" },
+        { x: 16, y: 10, t: "Respaldo y piernas 0°–90°", side: "right", soloEscritorio: true },
       ],
     },
     {
       tab: "ONE", mark: "ONE", name: "LUMA One", d: "Medicina estética y centros de estética",
       url: "/camillas-electricas/one/",
-      img: "/images/home/recorte-one.webp", alt: "Camilla eléctrica LUMA One de 3 motores", w: 300,
+      img: "/images/home/recorte-one-blanca.webp", alt: "Camilla eléctrica LUMA One blanca de 3 motores", w: 240,
       spots: [
-        { x: 84, y: 58, t: "Apoyapiernas partido", side: "left" },
-        { x: 27, y: 81, t: "Botonera de pie", side: "right" },
-        { x: 30, y: 20, t: "Reposabrazos removibles", side: "right", soloEscritorio: true },
+        { x: 82, y: 32, t: "Reposabrazos removibles", side: "left" },
+        { x: 34, y: 82, t: "Botonera de pie", side: "right" },
+        // En celular la etiqueta taparía el apoyapiernas: solo escritorio.
+        { x: 92, y: 70, t: "Apoyapiernas partido", side: "left", soloEscritorio: true },
       ],
     },
     {

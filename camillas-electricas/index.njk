@@ -2,7 +2,7 @@
 layout: hub.njk
 # Propuesta 2026-11: datos en _data/propuestaCamillas.js. La foto del hero es
 # un <img> con fetchpriority (el preload lo arma .eleventy.js).
-bodyClass: "p-nueva p-hub-camillas"
+bodyClass: "p-nueva p-hub-camillas p-sobre-foto"
 title: "Camillas Eléctricas para Estética y Consultorios | LUMA"
 description: "Línea completa de camillas eléctricas de 3 motores: Premium, Gold, One y Ginecológica. Diseño premium, garantía oficial, envíos a todo el país."
 canonical: "https://camillasluma.com/camillas-electricas/"
@@ -43,22 +43,23 @@ faqs:
 {% from "components/p-macros.njk" import pimg, pprecio with context %}
 {% set d = propuestaCamillas %}
 
-{# ── 1. BANNER ── toda la primera pantalla. Migas ocultas: la ruta queda
-   para lectores de pantalla y el BreadcrumbList sigue en el código. El
-   flotante de WhatsApp no aparece mientras se ve (data-p-wa-tapa). #}
-<section class="p-hub-hero" style="--hub-x: 100%;" data-p-wa-tapa>
-  {{ pimg("/images/banner-camillas-electricas.webp", "Camillas eléctricas LUMA en un consultorio: camilla premium y camilla ginecológica", "100vw", "p-hub-hero-img", "alta") }}
-  <div class="p-hub-hero-inner p-contenedor">
+{# ── 1. BANNER DE LOS 4 MODELOS ── el interactivo (antes en la home; pedido
+   de LUMA del 30/11): «Nuestros modelos:» arriba de las pestañas. #}
+{% include "components/p-banner-modelos.njk" %}
+
+{# ── 1b. TÍTULO ── el H1 de la página, con la bajada y los botones. Migas
+   ocultas: la ruta queda para lectores de pantalla y el BreadcrumbList sigue
+   en el código. #}
+<section class="p-seccion">
+  <div class="p-contenedor p-nosotros">
     {% set migasOcultas = true %}
     {% include "components/breadcrumbs.njk" %}
     {% set migasOcultas = false %}
-    <div class="p-hub-hero-texto">
-      <h1>Camillas eléctricas premium para estética y consultorios</h1>
-      <p>Para medicina estética, dermatología y ginecología. Cuatro modelos de 3 motores, con garantía oficial.</p>
-      <div class="p-hub-hero-botones">
-        <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} <span class="p-solo-cel-i">Cotizá</span><span class="p-solo-esc-i">Pedí tu cotización</span></a>
-        <a href="/nosotros/#showrooms" class="p-btn p-btn--borde-claro" data-track="showroom_click">{% icono "calendar-check" %} <span class="p-solo-cel-i">Showroom</span><span class="p-solo-esc-i">Ver en showroom</span></a>
-      </div>
+    <h1 class="p-nosotros-h1">Camillas eléctricas premium para estética y consultorios</h1>
+    <p class="p-nosotros-texto">Para medicina estética, dermatología y ginecología. Cuatro modelos de 3 motores, con garantía oficial.</p>
+    <div class="p-hub-hero-botones p-hub-titulo-botones">
+      <a href="{{ whatsappLink }}" class="p-btn p-btn--azul" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
+      <a href="/nosotros/#showrooms" class="p-btn p-btn--borde" data-track="showroom_click">{% icono "calendar-check" %} Ver en showroom</a>
     </div>
   </div>
 </section>
@@ -166,7 +167,7 @@ faqs:
 
 {# ── 6. CIERRE ── #}
 <section class="p-cierre">
-  {{ pimg("/images/banner-camillas-electricas.webp", "", "100vw", "p-cierre-img") }}
+  {{ pimg("/images/banner-home-one-premium.webp", "", "100vw", "p-cierre-img") }}
   <div class="p-cierre-inner p-contenedor">
     <h2>¿Cuál es la camilla ideal para tu consultorio?</h2>
     <p>Pedí tu cotización o vení a probarlas al showroom.</p>

@@ -5,7 +5,8 @@
   Único parámetro: la foto de fondo.
     {% set showroomFondo = "/images/banner-carritos-cart-tech-2.webp" %}
     {% include "components/bloque-showroom.njk" %}
-  Sin parámetro usa la de camillas de la home (banner-camillas-electricas).
+  Sin parámetro usa la de camillas de la home (banner-home-one-premium:
+  la foto de antes, recortada sin la Ginecológica del modelo viejo).
 
   Escritorio: foto a todo el ancho (600 px) con degradé azul de izquierda a
   derecha; texto a la izquierda y las dos fotitos de los showrooms abajo a
@@ -19,9 +20,10 @@
   página: main.js le agrega el «Consulta #CODE».
 #}
 {% from "components/p-macros.njk" import pimg with context %}
-{% set _fondo = showroomFondo or "/images/banner-camillas-electricas.webp" %}
+{% set _fondo = showroomFondo or "/images/banner-home-one-premium.webp" %}
 {% set _alts = {
   "/images/banner-camillas-electricas.webp": "Camillas eléctricas LUMA en un consultorio iluminado",
+  "/images/banner-home-one-premium.webp": "Camillas eléctricas LUMA One y LUMA Premium en un consultorio iluminado",
   "/images/banner-carritos-2.webp": "Carritos auxiliares LUMA junto a una camilla en una cabina",
   "/images/banner-carritos-cart-tech-2.webp": "Carritos auxiliares LUMA Cart y LUMA Tech junto a una camilla en una cabina"
 } %}
