@@ -361,8 +361,9 @@
   });
 
   /* ── Flotante de WhatsApp oculto mientras se ve un banner ───────
-     [data-p-wa-tapa] (banner de /nosotros/): ahí ya está «Pedí tu
-     cotización» y el flotante taparía los botones en celular. */
+     [data-p-wa-tapa] (banners de /nosotros/, /camillas-electricas/ y
+     /carritos-auxiliares/): ahí ya está «Pedí tu cotización» y el flotante
+     taparía los botones en celular. */
   var waTapa = document.querySelector('[data-p-wa-tapa]');
   if (waTapa && 'IntersectionObserver' in window) {
     raiz.classList.add('p-oculta-wa');

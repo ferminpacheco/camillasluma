@@ -1114,11 +1114,15 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 .p-solo-cel { display: block; }
 .p-btn.p-solo-cel { display: flex; }
 
-/* Hero: en celular 520 px con el degradé solo abajo (la foto se ve). */
+/* Hero: ocupa toda la primera pantalla debajo del header, en celular y en
+   escritorio (así no asoma la sección siguiente). En celular el degradé va
+   solo abajo, donde está el texto. */
 .p-hub-hero {
   position: relative;
   margin-top: var(--p-hh);
-  height: 360px;
+  height: calc(100vh - var(--p-hh));
+  height: calc(100svh - var(--p-hh));
+  min-height: 520px;
   overflow: hidden;
   background: var(--p-azul);
   color: #fff;
@@ -1130,7 +1134,14 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 22% 50%;
+  /* Cada página elige qué parte de la foto se ve en celular (--hub-x). */
+  object-position: var(--hub-x, 50%) 50%;
+}
+
+/* Celular: la foto ocupa la parte de arriba y se funde al azul, donde va
+   el texto. Así el producto se ve entero y no queda debajo del título. */
+@media (max-width: 899px) {
+  .p-hub-hero-img { height: 74%; }
 }
 
 .p-hub-hero::before {
@@ -1138,7 +1149,7 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to bottom, rgba(10, 41, 86, 0.2) 0%, rgba(10, 41, 86, 0.1) 22%, rgba(10, 41, 86, 0.75) 52%, rgba(10, 41, 86, 0.95) 100%);
+  background: linear-gradient(to bottom, rgba(10, 41, 86, 0.12) 0%, rgba(10, 41, 86, 0) 18%, rgba(10, 41, 86, 0) 46%, rgba(10, 41, 86, 0.92) 70%, rgba(10, 41, 86, 1) 74%);
 }
 
 .p-hub-hero-inner {
@@ -1168,7 +1179,7 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 
 @media (min-width: 900px) {
   .p-solo-cel { display: none; }
-  .p-hub-hero { height: 400px; }
+  .p-hub-hero { min-height: 560px; }
   .p-hub-hero-img { object-position: 50% 50%; }
   .p-hub-hero::before { background: linear-gradient(90deg, rgba(10, 41, 86, 0.88) 0%, rgba(10, 41, 86, 0.6) 40%, rgba(10, 41, 86, 0) 70%); }
   .p-hub-hero-inner { justify-content: center; gap: 18px; padding-top: 0; padding-bottom: 0; }
