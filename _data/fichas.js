@@ -196,9 +196,9 @@ module.exports = {
     numerosAlt: "Base de la LUMA One con luz LED y botonera",
     numeros: [
       { big: "3", small: "motores" },
-      { big: "[200]", small: "kg de carga · confirmar" },
+      { big: "200 kg", small: "carga máxima" },
       { big: "0°–90°", small: "respaldo y piernas" },
-      { big: "[60–80]", small: "cm de altura · confirmar" },
+      { big: "60–80", small: "cm de altura" },
       { big: "185 × 79", small: "cm extendida" },
       { big: "222 cm", small: "con cabezal" },
     ],
@@ -212,8 +212,8 @@ module.exports = {
         { k: "Potencia máxima", v: "300 W" },
       ] },
       { title: "Medidas y capacidad", rows: [
-        { k: "Carga máxima", v: "[200 kg · el manual dice 300]" },
-        { k: "Altura de la base", v: "[60 – 80 cm · el manual dice 57 – 79]" },
+        { k: "Carga máxima", v: "200 kg" },
+        { k: "Altura de la base", v: "60 – 80 cm" },
         { k: "Largo extendida", v: "185 cm" },
         { k: "Largo con cabezal y apoyapiernas", v: "222 cm" },
         { k: "Ancho / con reposabrazos", v: "79 cm / 83 cm" },
