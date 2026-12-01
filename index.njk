@@ -18,11 +18,11 @@ schemaWebPage: true
 {# ── 1. BANNER ── el simple (el de los 4 modelos está en la categoría).
    Rótulo, H1 (el único de la página), bajada, «Ver modelos» y WhatsApp
    (pedido del 01/12). El flotante de WhatsApp no aparece mientras se ve. #}
-<section class="p-hub-hero p-hub-hero--home" style="--hub-x: 100%;" data-p-wa-tapa>
-  {# Celular: recorte propio con la Premium entera (en la foto apaisada se
-     cortaba). Escritorio: la foto apaisada. #}
+<section class="p-hub-hero p-hub-hero--home p-hub-hero--cel" style="--hub-x: 100%; --cel-ar: 900 / 1320;" data-p-wa-tapa>
+  {# Celular: foto vertical propia (la Premium entera, con el piso extendido
+     para que el texto vaya encima con el degradé). Escritorio: la apaisada. #}
   <picture>
-    <source media="(max-width: 899px)" srcset="/images/banner-home-premium-cel.webp" width="820" height="958" data-preload="(min-width: 900px)">
+    <source media="(max-width: 899px)" srcset="/images/banner-home-cel.webp" width="900" height="1320" data-preload="(min-width: 900px)">
     {{ pimg("/images/banner-home-one-premium.webp", "Camillas eléctricas LUMA One y LUMA Premium en un consultorio", "100vw", "p-hub-hero-img", "alta") }}
   </picture>
   <div class="p-hub-hero-inner p-contenedor">

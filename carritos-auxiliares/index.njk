@@ -36,8 +36,12 @@ faqs:
    suelto, solo dentro del set Gold (pedido de LUMA, 30/11). Fotos sin el
    carrito dorado (se recortó la franja del medio, sin retocar los carritos). Migas ocultas: la
    ruta queda para lectores de pantalla y el BreadcrumbList sigue. #}
-<section class="p-hub-hero" style="--hub-x: 50%;" data-p-wa-tapa>
-  {{ pimg("/images/banner-carritos-cart-tech-1.webp", "Carritos auxiliares LUMA en una cabina profesional", "100vw", "p-hub-hero-img", "alta") }}
+<section class="p-hub-hero p-hub-hero--cel" style="--hub-x: 50%; --cel-ar: 900 / 1261;" data-p-wa-tapa>
+  {# Celular: foto vertical propia (los dos carritos enteros). #}
+  <picture>
+    <source media="(max-width: 899px)" srcset="/images/banner-carritos-cel.webp" width="900" height="1261" data-preload="(min-width: 900px)">
+    {{ pimg("/images/banner-carritos-cart-tech-1.webp", "Carritos auxiliares LUMA en una cabina profesional", "100vw", "p-hub-hero-img", "alta") }}
+  </picture>
   <div class="p-hub-hero-inner p-contenedor">
     {% set migasOcultas = true %}
     {% include "components/breadcrumbs.njk" %}

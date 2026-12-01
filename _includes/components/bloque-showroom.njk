@@ -28,8 +28,17 @@
   "/images/banner-carritos-cart-tech-2.webp": "Carritos auxiliares LUMA Cart y LUMA Tech junto a una camilla en una cabina"
 } %}
 {% set _agendar = ("Hola! Quiero agendar una visita al showroom." | waLink) if page.url == "/nosotros/" else "/nosotros/#showrooms" %}
-<section class="p-showroom" id="showrooms" aria-labelledby="p-showroom-titulo">
-  {{ pimg(_fondo, _alts[_fondo] or "", "100vw", "p-showroom-fondo") }}
+{# Celular: foto propia más vertical (la apaisada, recortada a 375 px,
+   cortaba las camillas por la mitad). #}
+{% set _cel = {
+  "/images/banner-home-one-premium.webp": ["/images/showroom-one-cel.webp", 780, 1018],
+  "/images/banner-carritos-cart-tech-2.webp": ["/images/showroom-carritos-cel.webp", 1000, 877]
+}[_fondo] %}
+<section class="p-showroom{% if _cel and _cel[1] > _cel[2] %} p-showroom--apaisada{% endif %}" id="showrooms" aria-labelledby="p-showroom-titulo">
+  <picture>
+    {% if _cel %}<source media="(max-width: 899px)" srcset="{{ _cel[0] }}" width="{{ _cel[1] }}" height="{{ _cel[2] }}">{% endif %}
+    {{ pimg(_fondo, _alts[_fondo] or "", "100vw", "p-showroom-fondo") }}
+  </picture>
   <div class="p-showroom-inner">
     <div class="p-showroom-texto">
       <p class="p-rotulo p-rotulo--claro">Showrooms en CABA</p>

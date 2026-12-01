@@ -426,16 +426,21 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 .p-showroom-fondo {
   display: block;
   width: 100%;
-  height: 280px;
+  height: 400px;
   object-fit: cover;
-  object-position: 50% 50%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  object-position: 50% 40%;
+  /* Degradé largo: el rótulo y el título van encima de la foto. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
 }
+
+/* Foto de celular apaisada (Carritos): más baja, así los dos carritos
+   entran enteros a lo ancho. */
+@media (max-width: 899px) { .p-showroom--apaisada .p-showroom-fondo { height: auto; aspect-ratio: 1000 / 877; } }
 
 .p-showroom-inner {
   max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
-  margin: -20px auto 0;
+  margin: -110px auto 0;
   padding: 0 var(--p-gutter) var(--sec);
   position: relative;
 }
@@ -1329,19 +1334,17 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
    el texto. Así el producto se ve entero y no queda debajo del título. */
 @media (max-width: 899px) {
   .p-hub-hero-img { height: 74%; }
-  /* Home: el alto de la foto sigue la proporción del recorte de celular
-     (820 × 958), así la camilla entra entera sin cortes. */
-  .p-hub-hero--home .p-hub-hero-img {
+  /* Home y Carritos: foto vertical propia de celular, arriba a todo el
+     ancho y con su proporción. Se funde al azul de a poco (degradé largo),
+     así el texto queda encima de la foto como en escritorio. */
+  .p-hub-hero--cel .p-hub-hero-img {
     height: auto;
-    min-height: 58%;
-    max-height: 74%;
-    aspect-ratio: 820 / 958;
-    object-position: 50% 50%;
-    /* El fundido al azul va en la foto (su alto cambia según la pantalla). */
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    aspect-ratio: var(--cel-ar);
+    object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
   }
-  .p-hub-hero--home::before { background: linear-gradient(to bottom, rgba(10, 41, 86, 0.12) 0%, rgba(10, 41, 86, 0) 18%); }
+  .p-hub-hero.p-hub-hero--cel::before { background: linear-gradient(to bottom, rgba(10, 41, 86, 0.12) 0%, rgba(10, 41, 86, 0) 18%, rgba(10, 41, 86, 0) 50%, rgba(10, 41, 86, 0.35) 100%); }
 }
 
 .p-hub-hero::before {
@@ -1617,6 +1620,8 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   height: 26px;
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8));
 }
+/* En celular la rayita no suma y come alto: solo en escritorio. */
+@media (max-width: 899px) { .p-banner-scroll { display: none; } }
 
 /* «Nuestros modelos:» arriba de las pestañas (pedido de LUMA, 30/11). */
 .p-banner-tabs-titulo {
@@ -1957,7 +1962,7 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-bottom: 72px;
+  padding-bottom: 24px;
 }
 
 .p-nueva .p-nos-hero h1 { color: #fff; margin: 0 0 12px; }
