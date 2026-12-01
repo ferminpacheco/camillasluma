@@ -85,8 +85,9 @@ const PAGINAS = [
   },
   {
     salida: "one.jpg",
-    tratamiento: "foto",
-    src: "images/luma-one/luma-one-9.webp", // 2.33
+    /* Tapizado blanco (LUMA, 30/11): la One blanca, vertical, va en lienzo. */
+    tratamiento: "lienzo",
+    src: "images/luma-one/luma-one-blanca-ambiente.webp", // 0.79
     alt: "Camilla eléctrica LUMA One de 3 motores en un consultorio de estética.",
   },
   {
