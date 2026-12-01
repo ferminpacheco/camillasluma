@@ -303,6 +303,16 @@ module.exports = function (eleventyConfig) {
     const attr = (n) => (img[0].match(new RegExp(`\\s${n}="([^"]*)"`)) || [])[1];
     const partes = ['<link rel="preload" as="image"', `href="${attr("src")}"`];
     if (attr("srcset")) partes.push(`imagesrcset="${attr("srcset")}"`, `imagesizes="${attr("sizes")}"`);
+    /* Con <picture>: un <source data-preload="<media del img>"> lleva la foto
+       de celular. Cada una se precarga solo en su pantalla. */
+    const fuente = html.match(/<source\b[^>]*\sdata-preload="[^"]*"[^>]*>/);
+    if (fuente) {
+      const fAttr = (n) => (fuente[0].match(new RegExp(`\\s${n}="([^"]*)"`)) || [])[1];
+      partes.push(`media="${fAttr("data-preload")}"`);
+      const cel = ['<link rel="preload" as="image"', `href="${fAttr("srcset")}"`, `media="${fAttr("media")}"`, 'fetchpriority="high">'];
+      partes.push('fetchpriority="high">');
+      return html.replace("</head>", `  ${partes.join(" ")}\n  ${cel.join(" ")}\n</head>`);
+    }
     partes.push('fetchpriority="high">');
     return html.replace("</head>", `  ${partes.join(" ")}\n</head>`);
   });

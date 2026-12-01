@@ -1329,6 +1329,19 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
    el texto. Así el producto se ve entero y no queda debajo del título. */
 @media (max-width: 899px) {
   .p-hub-hero-img { height: 74%; }
+  /* Home: el alto de la foto sigue la proporción del recorte de celular
+     (820 × 958), así la camilla entra entera sin cortes. */
+  .p-hub-hero--home .p-hub-hero-img {
+    height: auto;
+    min-height: 58%;
+    max-height: 74%;
+    aspect-ratio: 820 / 958;
+    object-position: 50% 50%;
+    /* El fundido al azul va en la foto (su alto cambia según la pantalla). */
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
+  .p-hub-hero--home::before { background: linear-gradient(to bottom, rgba(10, 41, 86, 0.12) 0%, rgba(10, 41, 86, 0) 18%); }
 }
 
 .p-hub-hero::before {

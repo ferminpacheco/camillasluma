@@ -19,7 +19,12 @@ schemaWebPage: true
    Rótulo, H1 (el único de la página), bajada, «Ver modelos» y WhatsApp
    (pedido del 01/12). El flotante de WhatsApp no aparece mientras se ve. #}
 <section class="p-hub-hero p-hub-hero--home" style="--hub-x: 100%;" data-p-wa-tapa>
-  {{ pimg("/images/banner-home-one-premium.webp", "Camillas eléctricas LUMA One y LUMA Premium en un consultorio", "100vw", "p-hub-hero-img", "alta") }}
+  {# Celular: recorte propio con la Premium entera (en la foto apaisada se
+     cortaba). Escritorio: la foto apaisada. #}
+  <picture>
+    <source media="(max-width: 899px)" srcset="/images/banner-home-premium-cel.webp" width="820" height="958" data-preload="(min-width: 900px)">
+    {{ pimg("/images/banner-home-one-premium.webp", "Camillas eléctricas LUMA One y LUMA Premium en un consultorio", "100vw", "p-hub-hero-img", "alta") }}
+  </picture>
   <div class="p-hub-hero-inner p-contenedor">
     <div class="p-hub-hero-texto">
       <p class="p-rotulo p-rotulo--claro">LUMA · Equipamiento médico</p>
