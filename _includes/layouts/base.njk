@@ -7,6 +7,7 @@
   {# GA4 (G-TN0YN9SRTJ) vive ADENTRO del contenedor GTM y carga a traves de el.
      NO agregar gtag.js ni ningun otro snippet de Analytics aca: se duplicaria
      la medicion y los datos nacen sucios. Solo GTM. #}
+  {%- if not entorno.staging %}{# sitio de prueba: sin GTM (ver _data/entorno.js) #}
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -14,6 +15,7 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-PC8NP4ZV');</script>
   <!-- End Google Tag Manager -->
+  {%- endif %}
 
   {# `seoTitle` permite que el <title> difiera del H1 (`title`). Lo usan los
      posts del blog: el H1 es editorial y el <title> lleva la keyword + marca.
@@ -31,7 +33,9 @@
      la miniatura del resultado). Si una página es noindex, va en la misma
      etiqueta: dos <meta name="robots"> se combinan, pero una sola es más
      clara. NUNCA sumar noindex acá: se controla por página. #}
-  {% if noindex %}
+  {% if entorno.staging %}
+  <meta name="robots" content="noindex, nofollow">
+  {% elif noindex %}
   <meta name="robots" content="noindex, nofollow, max-image-preview:large">
   {% else %}
   <meta name="robots" content="max-image-preview:large">
@@ -200,10 +204,12 @@
   </script>
 </head>
 <body data-wa-codigo="{{ page.url | codigoWa }}"{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  {%- if not entorno.staging %}
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PC8NP4ZV"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  {%- endif %}
 
   {# Centinela de 1px: el header detecta el scroll con IntersectionObserver
      en vez de con un listener de scroll. #}
