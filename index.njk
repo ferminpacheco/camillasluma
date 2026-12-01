@@ -15,27 +15,29 @@ schemaWebPage: true
 {% from "components/p-macros.njk" import pimg, pprecio with context %}
 {% set d = propuestaHome %}
 
-{# ── 1. BANNER ── el simple que antes tenía /camillas-electricas/ (el de
-   los 4 modelos pasó a la categoría, pedido de LUMA del 30/11). El H1 sigue
-   en la sección de abajo. El flotante de WhatsApp no aparece mientras se ve. #}
+{# ── 1. BANNER ── el simple (el de los 4 modelos está en la categoría).
+   Rótulo, H1 (el único de la página), bajada, «Ver modelos» y WhatsApp
+   (pedido del 01/12). El flotante de WhatsApp no aparece mientras se ve. #}
 <section class="p-hub-hero p-hub-hero--home" style="--hub-x: 100%;" data-p-wa-tapa>
   {{ pimg("/images/banner-home-one-premium.webp", "Camillas eléctricas LUMA One y LUMA Premium en un consultorio", "100vw", "p-hub-hero-img", "alta") }}
   <div class="p-hub-hero-inner p-contenedor">
     <div class="p-hub-hero-texto">
-      <p class="p-hub-hero-titulo">LUMA <span aria-hidden="true">·</span> camillas eléctricas <span aria-hidden="true">·</span> equipamiento médico</p>
+      <p class="p-rotulo p-rotulo--claro">LUMA · Equipamiento médico</p>
+      <h1>Camillas eléctricas premium para profesionales de la salud y la estética</h1>
+      <p>Camillas de 3 motores, carritos y luminarias para medicina estética, dermatología, cirugía plástica y ginecología. Showrooms en Palermo y Belgrano.</p>
       <div class="p-hub-hero-botones">
-        <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} <span class="p-solo-cel-i">Cotizá</span><span class="p-solo-esc-i">Pedí tu cotización</span></a>
-        <a href="/camillas-electricas/" class="p-btn p-btn--borde-claro">Ver modelos</a>
+        <a href="/camillas-electricas/" class="p-btn p-btn--blanco">Ver modelos</a>
+        <a href="{{ whatsappLink }}" class="p-btn p-btn--borde-claro" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} <span class="p-solo-cel-i">Cotizá</span><span class="p-solo-esc-i">Pedí tu cotización</span></a>
       </div>
     </div>
   </div>
 </section>
 
-{# ── 2. NOSOTROS ── el único H1 de la página. #}
+{# ── 2. NOSOTROS ── H2 (el H1 está en el banner desde el 01/12). #}
 <section class="p-seccion">
   <div class="p-contenedor p-nosotros">
     <p class="p-rotulo">Nosotros</p>
-    <h1 class="p-nosotros-h1">Camillas eléctricas premium para consultorios, clínicas y centros estéticos</h1>
+    <h2 class="p-nosotros-h1 p-h2">Camillas eléctricas premium para consultorios, clínicas y centros estéticos</h2>
     <p class="p-nosotros-texto">Pensadas para mejorar la experiencia del profesional y del paciente, con estilo, funcionalidad y confianza en cada detalle.</p>
     <a href="/nosotros/" class="p-link">Conocé LUMA →</a>
   </div>
