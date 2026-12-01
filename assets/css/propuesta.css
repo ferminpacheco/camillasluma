@@ -423,26 +423,35 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   overflow: hidden;
 }
 
+/* Celular: la foto de fondo ocupa todo el bloque y el texto va encima con
+   un degradé suave (como en escritorio), no una foto cortada y azul liso. */
 .p-showroom-fondo {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
   width: 100%;
-  height: 400px;
+  height: auto;
+  aspect-ratio: 1000 / 1043;
   object-fit: cover;
-  object-position: 50% 40%;
-  /* Degradé largo: el rótulo y el título van encima de la foto. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
 }
 
-/* Foto de celular apaisada (Carritos): más baja, así los dos carritos
-   entran enteros a lo ancho. */
-@media (max-width: 899px) { .p-showroom--apaisada .p-showroom-fondo { height: auto; aspect-ratio: 1000 / 877; } }
+.p-showroom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(10, 41, 86, 0.1) 0, rgba(10, 41, 86, 0) 120px, rgba(10, 41, 86, 0.5) 270px, rgba(10, 41, 86, 0.8) 380px, rgba(10, 41, 86, 0.8) 100%);
+}
 
 .p-showroom-inner {
-  max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
-  margin: -110px auto 0;
-  padding: 0 var(--p-gutter) var(--sec);
   position: relative;
+  z-index: 2;
+  max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
+  margin: 0 auto;
+  padding: 290px var(--p-gutter) var(--sec);
 }
 
 .p-nueva .p-showroom h2,
@@ -1334,17 +1343,13 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
    el texto. Así el producto se ve entero y no queda debajo del título. */
 @media (max-width: 899px) {
   .p-hub-hero-img { height: 74%; }
-  /* Home y Carritos: foto vertical propia de celular, arriba a todo el
-     ancho y con su proporción. Se funde al azul de a poco (degradé largo),
-     así el texto queda encima de la foto como en escritorio. */
-  .p-hub-hero--cel .p-hub-hero-img {
-    height: auto;
-    aspect-ratio: var(--cel-ar);
-    object-position: 50% 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
+  /* Home y Carritos: foto vertical propia de celular, a pantalla completa
+     (el piso sigue hasta abajo). El texto va encima con un degradé suave,
+     como en escritorio: se sigue viendo la foto detrás. */
+  .p-hub-hero--cel .p-hub-hero-img { height: 100%; object-position: 50% 0; }
+  .p-hub-hero.p-hub-hero--cel::before {
+    background: linear-gradient(to bottom, rgba(10, 41, 86, 0.12) 0%, rgba(10, 41, 86, 0) 16%, rgba(10, 41, 86, 0) 42%, rgba(10, 41, 86, 0.55) 64%, rgba(10, 41, 86, 0.82) 100%);
   }
-  .p-hub-hero.p-hub-hero--cel::before { background: linear-gradient(to bottom, rgba(10, 41, 86, 0.12) 0%, rgba(10, 41, 86, 0) 18%, rgba(10, 41, 86, 0) 50%, rgba(10, 41, 86, 0.35) 100%); }
 }
 
 .p-hub-hero::before {
