@@ -24,7 +24,7 @@
       {% for c in congresos %}
       {% set foto = propuestaHome.congresosFoto[c.slug] %}
       <li>
-        {{ pimg(foto.img if foto else c.portada.url, foto.alt if foto else c.portada.alt, "(max-width: 899px) 85vw, 290px") }}
+        {{ pimg(foto.img if foto else c.portada.url, foto.alt if foto else c.portada.alt, "(max-width: 899px) 85vw, 600px") }}
         <div>
           <p class="p-rotulo">{{ c.especialidad }}</p>
           <h3>{{ c.nombre }}</h3>

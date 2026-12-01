@@ -1800,7 +1800,7 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 /* ── 5. Elegí tu camilla ── */
 .p-elegi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 10px; }
 .p-elegi a { display: grid; gap: 6px; justify-items: start; text-decoration: none; }
-.p-elegi-foto { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--p-gris); margin-bottom: 4px; }
+.p-elegi-foto { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--p-gris); margin-bottom: 4px; }
 .p-elegi-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
 .p-elegi-tag { position: absolute; top: 8px; left: 8px; background: #fff; color: var(--p-azul); font-size: var(--fs-rotulo); font-weight: var(--fw-rotulo); letter-spacing: var(--ls-rotulo); padding: 4px 8px; border-radius: 999px; }
 .p-elegi strong { color: var(--p-azul); font-size: var(--fs-cuerpo); }
@@ -2166,7 +2166,7 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   color: var(--p-azul);
 }
 
-.p-para-foto { flex: none; width: 96px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--p-gris); }
+.p-para-foto { flex: none; width: 80px; height: 80px; border-radius: 10px; overflow: hidden; background: var(--p-gris); }
 .p-para-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
 .p-para-texto { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .p-para-texto strong { font-size: var(--fs-cuerpo); font-weight: var(--fw-accion); }
@@ -2181,7 +2181,7 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 /* Los 4 modelos */
 .p-cuatro { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
 .p-cuatro a { display: grid; gap: 6px; justify-items: start; text-decoration: none; color: var(--p-azul); }
-.p-cuatro-foto { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--p-gris); margin-bottom: 4px; }
+.p-cuatro-foto { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--p-gris); margin-bottom: 4px; }
 .p-cuatro-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
 .p-cuatro strong { font-size: var(--fs-cuerpo); font-weight: var(--fw-accion); }
 .p-cuatro-precio { font-size: var(--fs-cuerpo); font-weight: var(--fw-accion); }

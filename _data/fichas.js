@@ -23,10 +23,10 @@
 const PRECIO_PRUEBA = "USD 0.000";
 
 const R = {
-  premium: { name: "LUMA Premium", d: "Para estética", img: "/images/luma-premium/luma-premium-blanca-2.webp", url: "/camillas-electricas/premium/", alt: "Camilla eléctrica LUMA Premium blanca" },
+  premium: { name: "LUMA Premium", d: "Para estética", img: "/images/luma-premium/portada-luma-premium-blanca.webp", url: "/camillas-electricas/premium/", alt: "Camilla eléctrica LUMA Premium blanca" },
   gold: { name: "LUMA Gold", d: "Con silla y Cart Gold", img: "/images/luma-gold/portada-luma-gold.webp", url: "/camillas-electricas/luma-gold/", alt: "Set LUMA Gold: camilla dorada, silla y LUMA Cart Gold" },
-  one: { name: "LUMA One", d: "Para estética", img: "/images/luma-one/luma-one-blanca-ambiente.webp", url: "/camillas-electricas/one/", alt: "Camilla eléctrica LUMA One" },
-  gine: { name: "LUMA Ginecológica", d: "Con botonera de pie", img: "/images/luma-ginecologica/luma-ginecologica-pie-01.webp", url: "/camillas-electricas/ginecologica/", alt: "Camilla ginecológica eléctrica LUMA" },
+  one: { name: "LUMA One", d: "Para estética", img: "/images/luma-one/luma-one-marmol-sillon.webp", url: "/camillas-electricas/one/", alt: "Camilla eléctrica LUMA One" },
+  gine: { name: "LUMA Ginecológica", d: "Con botonera de pie", img: "/images/luma-ginecologica/luma-ginecologica-marmol.webp", url: "/camillas-electricas/ginecologica/", alt: "Camilla ginecológica eléctrica LUMA" },
   lum: { name: "Luminaria LED", d: "Aro que gira 360°", img: "/images/luma-luminarias/portada-luminaria-blanca.webp", url: "/luminarias/", alt: "Luminaria LED LUMA blanca" },
   cart: { name: "LUMA Cart", d: "Carrito auxiliar", img: "/images/luma-cart/image-6.webp", url: "/carritos-auxiliares/luma-cart/", alt: "Carrito auxiliar LUMA Cart" },
   tech: { name: "LUMA Tech", d: "Carrito para aparatología", img: "/images/luma-tech/luma-tech-1.webp", url: "/carritos-auxiliares/luma-tech/", alt: "Carrito para aparatología LUMA Tech" },
@@ -83,19 +83,41 @@ module.exports = {
     cat: "Camilla eléctrica de 3 motores para estética",
     precio: PRECIO_PRUEBA,
     precioNota: "+ IVA · o en pesos al oficial del día",
-    // Sin fotos con silla (solo la Gold viene con silla y carrito; LUMA,
-    // 30/11). Las de beige y negro tienen la silla encima de la camilla y no
-    // se pueden recortar: hasta tener fotos sin silla, solo blanco y sin
-    // selector de color (los 3 colores siguen en los textos).
-    colores: false,
+    // Primera foto: la del showroom de mármol (regla de todas las fichas).
+    // Sin fotos con silla: solo la Gold viene con silla y carrito (LUMA,
+    // 30/11). Las portadas de los 3 colores son las mismas fotos de antes, sin
+    // la silla (01/12). Cada color tiene la galería completa (8 fotos, mismo
+    // orden): al cambiar de color se queda en la misma posición.
+    colores: [
+      { label: "Blanco", hex: "#FFFFFF" },
+      { label: "Beige", hex: "#D8C7AE" },
+      { label: "Negro", hex: "#1A1A1A" },
+    ],
     galeria: [
-      { label: "Vista lateral", img: "/images/luma-premium/luma-premium-blanca-2.webp", alt: "Camilla eléctrica LUMA Premium blanca, vista lateral" },
-      { label: "Semirreclinada", img: "/images/luma-premium/luma-premium-blanca-1.webp", alt: "Camilla eléctrica LUMA Premium blanca en posición semirreclinada" },
-      { label: "En consultorio", img: "/images/luma-premium/luma-premium-blanca-4.webp", alt: "Camilla eléctrica LUMA Premium blanca en un consultorio" },
-      { label: "Camilla plana", img: "/images/luma-premium/luma-premium-blanca-5.webp", alt: "Camilla eléctrica LUMA Premium blanca en posición plana" },
-      { label: "Base con LED", img: "/images/luma-premium/luma-premium-blanca-3.webp", alt: "Base de la camilla LUMA Premium con botonera de pie y luz LED" },
-      { label: "Detalle de la base", img: "/images/luma-premium/luma-premium-blanca-6.webp", alt: "Detalle de la base de la LUMA Premium con luz LED" },
-      { label: "En cabina", img: "/images/luma-premium/luma-premium-blanca-7.webp", alt: "Camilla eléctrica LUMA Premium blanca en una cabina" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-premium/portada-luma-premium-blanca.webp", alt: "Camilla eléctrica LUMA Premium blanca en el showroom" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-premium/luma-premium-blanca-2.webp", alt: "Camilla eléctrica LUMA Premium blanca, vista lateral" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-premium/luma-premium-blanca-1.webp", alt: "Camilla eléctrica LUMA Premium blanca en posición semirreclinada" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-premium/luma-premium-blanca-4.webp", alt: "Camilla eléctrica LUMA Premium blanca en un consultorio" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-premium/luma-premium-blanca-5.webp", alt: "Camilla eléctrica LUMA Premium blanca en posición plana" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-premium/luma-premium-blanca-3.webp", alt: "Base de la camilla LUMA Premium con botonera de pie y luz LED" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-premium/luma-premium-blanca-6.webp", alt: "Detalle de la base de la LUMA Premium con luz LED" },
+      { color: "Blanco", label: "Blanco", img: "/images/luma-premium/luma-premium-blanca-7.webp", alt: "Camilla eléctrica LUMA Premium blanca en una cabina" },
+      { color: "Beige", label: "Beige", img: "/images/luma-premium/portada-luma-premium-beige.webp", alt: "Camilla eléctrica LUMA Premium beige en el showroom" },
+      { color: "Beige", label: "Beige", img: "/images/luma-premium/luma-premium-beige-2.webp", alt: "Camilla eléctrica LUMA Premium beige, vista lateral" },
+      { color: "Beige", label: "Beige", img: "/images/luma-premium/luma-premium-beige-1.webp", alt: "Camilla eléctrica LUMA Premium beige, en posición semirreclinada" },
+      { color: "Beige", label: "Beige", img: "/images/luma-premium/luma-premium-beige-4.webp", alt: "Camilla eléctrica LUMA Premium beige, en un consultorio" },
+      { color: "Beige", label: "Beige", img: "/images/luma-premium/luma-premium-beige-5.webp", alt: "Camilla eléctrica LUMA Premium beige, en posición plana" },
+      { color: "Beige", label: "Beige", img: "/images/luma-premium/luma-premium-beige-3.webp", alt: "Camilla eléctrica LUMA Premium beige, base con botonera de pie y luz LED" },
+      { color: "Beige", label: "Beige", img: "/images/luma-premium/luma-premium-beige-6.webp", alt: "Camilla eléctrica LUMA Premium beige, detalle de la base con luz LED" },
+      { color: "Beige", label: "Beige", img: "/images/luma-premium/luma-premium-beige-7.webp", alt: "Camilla eléctrica LUMA Premium beige, en una cabina" },
+      { color: "Negro", label: "Negro", img: "/images/luma-premium/portada-luma-premium-black.webp", alt: "Camilla eléctrica LUMA Premium negra en el showroom" },
+      { color: "Negro", label: "Negro", img: "/images/luma-premium/luma-premium-negra-2.webp", alt: "Camilla eléctrica LUMA Premium negra, vista lateral" },
+      { color: "Negro", label: "Negro", img: "/images/luma-premium/luma-premium-negra-1.webp", alt: "Camilla eléctrica LUMA Premium negra, en posición semirreclinada" },
+      { color: "Negro", label: "Negro", img: "/images/luma-premium/luma-premium-negra-4.webp", alt: "Camilla eléctrica LUMA Premium negra, en un consultorio" },
+      { color: "Negro", label: "Negro", img: "/images/luma-premium/luma-premium-negra-5.webp", alt: "Camilla eléctrica LUMA Premium negra, en posición plana" },
+      { color: "Negro", label: "Negro", img: "/images/luma-premium/luma-premium-negra-3.webp", alt: "Camilla eléctrica LUMA Premium negra, base con botonera de pie y luz LED" },
+      { color: "Negro", label: "Negro", img: "/images/luma-premium/luma-premium-negra-6.webp", alt: "Camilla eléctrica LUMA Premium negra, detalle de la base con luz LED" },
+      { color: "Negro", label: "Negro", img: "/images/luma-premium/luma-premium-negra-7.webp", alt: "Camilla eléctrica LUMA Premium negra, en una cabina" },
     ],
     beneficios: [
       { icon: "bolt", t: "3 motores independientes" },
@@ -197,11 +219,15 @@ module.exports = {
     precio: PRECIO_PRUEBA,
     precioNota: "+ IVA · o en pesos al oficial del día",
     colores: false,
+    // Mármol primero (01/12). Solo tapizado blanco: nada de luma-one-1 a 10
+    // (beige) ni del recorte luma-one-blanca-ambiente.
     galeria: [
-      // Tapizado blanco en todos lados (LUMA, 30/11): por ahora hay una sola
-      // foto de la One blanca (recortada del banner de camillas). Las de
-      // tapizado beige (luma-one-1 a 10) quedan afuera hasta tener las blancas.
-      { label: "En consultorio", img: "/images/luma-one/luma-one-blanca-ambiente.webp", alt: "Camilla eléctrica LUMA One blanca de 3 motores en un consultorio" },
+      { label: "En el showroom", img: "/images/luma-one/luma-one-marmol-sillon.webp", alt: "Camilla eléctrica LUMA One blanca en posición sillón, en el showroom" },
+      { label: "Camilla plana", img: "/images/luma-one/luma-one-marmol-camilla.webp", alt: "Camilla eléctrica LUMA One blanca en posición plana, en el showroom" },
+      { label: "Posición sillón", img: "/images/luma-one/luma-one-blanca-sillon.webp", alt: "Camilla eléctrica LUMA One blanca en posición sillón" },
+      { label: "Vista 3/4", img: "/images/luma-one/luma-one-blanca-34.webp", alt: "Camilla eléctrica LUMA One blanca, vista tres cuartos con la botonera de la base" },
+      { label: "Camilla plana", img: "/images/luma-one/luma-one-blanca-camilla.webp", alt: "Camilla eléctrica LUMA One blanca en posición plana, vista lateral" },
+      { label: "De frente", img: "/images/luma-one/luma-one-blanca-frente.webp", alt: "Camilla eléctrica LUMA One blanca de frente" },
     ],
     beneficios: [
       { icon: "bolt", t: "3 motores con botonera de pie" },
@@ -222,8 +248,8 @@ module.exports = {
       { icon: "up-down", t: "Cabezal y reposabrazos", d: "Removibles, para trabajar más cerca." },
       { icon: "gem", t: "Cobertor de cristal", d: "Protege el tapizado entre paciente y paciente." },
     ],
-    numerosImg: "/images/luma-one/luma-one-blanca-ambiente.webp",
-    numerosAlt: "Camilla eléctrica LUMA One blanca con luz LED en la base",
+    numerosImg: "/images/luma-one/luma-one-blanca-34.webp",
+    numerosAlt: "Camilla eléctrica LUMA One blanca con la botonera y la luz LED de la base",
     numeros: [
       { big: "3", small: "motores" },
       { big: "200 kg", small: "carga máxima" },
@@ -278,14 +304,16 @@ module.exports = {
     precio: PRECIO_PRUEBA,
     precioNota: "+ IVA · o en pesos al oficial del día",
     colores: false,
+    // Orden de LUMA (01/12): mármol primero. Sin repetidas (02, 04, 10, 11,
+    // 14, 15), sin piernas hacia arriba ni flechas (06, 09, 16 a 19).
     galeria: [
-      { label: "En consultorio", img: "/images/luma-ginecologica/luma-ginecologica-pie-14.webp", alt: "Camilla ginecológica eléctrica LUMA en un consultorio" },
-      { label: "Con pierneras", img: "/images/luma-ginecologica/luma-ginecologica-pie-01.webp", alt: "Camilla ginecológica eléctrica LUMA con pierneras ajustables" },
-      { label: "Posición ginecológica", img: "/images/luma-ginecologica/luma-ginecologica-pie-04.webp", alt: "Camilla ginecológica LUMA en posición ginecológica" },
-      { label: "Botonera de pie", img: "/images/luma-ginecologica/luma-ginecologica-pie-08.webp", alt: "Botonera de pie integrada en la base de la camilla ginecológica LUMA" },
-      { label: "Con luz natural", img: "/images/luma-ginecologica/luma-ginecologica-pie-15.webp", alt: "Camilla ginecológica eléctrica LUMA en un consultorio luminoso" },
+      { label: "En el showroom", img: "/images/luma-ginecologica/luma-ginecologica-marmol.webp", alt: "Camilla ginecológica eléctrica LUMA con pierneras, en el showroom" },
+      { label: "Con pierneras", img: "/images/luma-ginecologica/luma-ginecologica-pie-01.webp", alt: "Camilla ginecológica eléctrica LUMA con pierneras y botonera de pie" },
+      { label: "De frente", img: "/images/luma-ginecologica/luma-ginecologica-pie-03.webp", alt: "Camilla ginecológica eléctrica LUMA de frente" },
       { label: "Sillón", img: "/images/luma-ginecologica/luma-ginecologica-pie-05.webp", alt: "Camilla ginecológica LUMA en posición sillón" },
       { label: "Semirreclinada", img: "/images/luma-ginecologica/luma-ginecologica-pie-07.webp", alt: "Camilla ginecológica LUMA semirreclinada" },
+      { label: "Botonera de pie", img: "/images/luma-ginecologica/luma-ginecologica-pie-08.webp", alt: "Botonera de pie integrada en la base de la camilla ginecológica LUMA" },
+      { label: "Cabezal", img: "/images/luma-ginecologica/luma-ginecologica-pie-12.webp", alt: "Cabezal de la camilla ginecológica LUMA" },
       { label: "Control de mano", img: "/images/luma-ginecologica/luma-ginecologica-pie-13.webp", alt: "Control de mano de la camilla ginecológica LUMA" },
     ],
     beneficios: [

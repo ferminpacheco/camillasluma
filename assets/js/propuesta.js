@@ -211,8 +211,11 @@
     });
     colores.forEach(function (b) {
       b.addEventListener('click', function () {
+        // La foto que se ve pasa a la misma posición en el color elegido.
+        var pos = Math.max(0, delGrupo().indexOf(actual));
         grupo = b.dataset.pColor;
-        ir(delGrupo()[0]);
+        var lista = delGrupo();
+        ir(lista[Math.min(pos, lista.length - 1)]);
       });
     });
     if (ant) ant.addEventListener('click', function () { paso(-1); });

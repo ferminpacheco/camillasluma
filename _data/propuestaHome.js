@@ -5,8 +5,8 @@
    Banner (desde el 30/11 en /camillas-electricas/, components/
    p-banner-modelos.njk): recortes de /images/home/recorte-*.webp (rembg
    isnet-general-use, alfa < 25 a 0, 800 px de ancho). Premium: blanca-2
-   (luz cálida en la base). Gold: camilla-luma-gold-1. One: la One blanca del
-   banner-camillas-electricas (tapizado blanco, pedido de LUMA del 30/11). Ginecológica: modelo nuevo con botonera de pie.
+   (luz cálida en la base). Gold: camilla-luma-gold-1. One: luma-one-blanca-sillon
+   (01/12). Ginecológica: luma-ginecologica-marmol (01/12).
    `spots`: x / y en % de la caja de la foto. Los 2 primeros se ven en
    celular; el tercero (`soloEscritorio`) solo en escritorio.
    La camilla se desliza para pasar a la otra, pero NO gira: queda pendiente hasta tener fotos en
@@ -39,22 +39,22 @@ module.exports = {
     {
       tab: "ONE", mark: "ONE", name: "LUMA One", d: "Medicina estética y centros de estética",
       url: "/camillas-electricas/one/",
-      img: "/images/home/recorte-one-blanca.webp", alt: "Camilla eléctrica LUMA One blanca de 3 motores", w: 240,
+      img: "/images/home/recorte-one-sillon.webp", alt: "Camilla eléctrica LUMA One blanca de 3 motores en posición sillón", w: 300,
       spots: [
-        { x: 82, y: 32, t: "Reposabrazos removibles", side: "left" },
-        { x: 34, y: 82, t: "Botonera de pie", side: "right" },
+        { x: 50, y: 37, t: "Reposabrazos removibles", side: "left" },
+        { x: 50, y: 95, t: "Botonera de pie", side: "right" },
         // En celular la etiqueta taparía el apoyapiernas: solo escritorio.
-        { x: 92, y: 70, t: "Apoyapiernas partido", side: "left", soloEscritorio: true },
+        { x: 10, y: 52, t: "Apoyapiernas partido", side: "right", soloEscritorio: true },
       ],
     },
     {
       tab: "GINECOLÓGICA", mark: "GINECO", name: "LUMA Ginecológica", d: "Con botonera de pie",
       url: "/camillas-electricas/ginecologica/",
-      img: "/images/home/recorte-ginecologica.webp", alt: "Camilla ginecológica eléctrica LUMA con pierneras", w: 262,
+      img: "/images/home/recorte-ginecologica-marmol.webp", alt: "Camilla ginecológica eléctrica LUMA con pierneras", w: 262,
       spots: [
-        { x: 88, y: 42, t: "Pierneras removibles", side: "left" },
-        { x: 50, y: 93, t: "Botonera de pie", side: "left" },
-        { x: 52, y: 80, t: "LED en la base", side: "right", soloEscritorio: true },
+        { x: 86, y: 44, t: "Pierneras removibles", side: "left" },
+        { x: 24, y: 93, t: "Botonera de pie", side: "right" },
+        { x: 33, y: 81, t: "LED en la base", side: "right", soloEscritorio: true },
       ],
     },
   ],
