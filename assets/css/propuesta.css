@@ -1363,12 +1363,6 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
 .p-hub-hero-texto p { font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: rgba(255, 255, 255, 0.92); margin: 0 0 18px; }
 .p-hub-titulo-botones { margin-top: 4px; }
 .p-hub-hero-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-/* Home (01/12): rótulo, H1 y bajada largos. En celular, letra un poco más
-   chica para que el H1 y la bajada no pasen de 3 líneas cada uno a 375 px. */
-@media (max-width: 899px) {
-  .p-nueva .p-hub-hero--home h1 { font-size: min(23px, 6.1vw); line-height: 1.18; }
-  .p-hub-hero--home .p-hub-hero-texto > p:not(.p-rotulo) { font-size: min(13px, 3.45vw); line-height: 1.5; }
-}
 .p-hub-hero-botones .p-btn { padding: 0 8px; gap: 6px; font-size: var(--fs-chico); white-space: nowrap; }
 
 @media (min-width: 900px) {
