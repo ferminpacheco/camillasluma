@@ -6,7 +6,7 @@
    p-banner-modelos.njk): recortes de /images/home/recorte-*.webp (rembg
    isnet-general-use, alfa < 25 a 0, 800 px de ancho). Premium:
    recorte-premium-base-real (02/12, comentarios de Micaela: columna
-   redondeada, luz LED azul en la base y botonera, como la real). Gold: camilla-luma-gold-1. One: luma-one-blanca-sillon
+   redondeada, luz cálida en la base y botonera, como la real). Gold: camilla-luma-gold-1. One: luma-one-blanca-sillon
    (01/12). Ginecológica: luma-ginecologica-marmol (01/12).
    `spots`: x / y en % de la caja de la foto. Los 2 primeros se ven en
    celular; el tercero (`soloEscritorio`) solo en escritorio.
@@ -20,7 +20,7 @@ module.exports = {
     {
       tab: "PREMIUM", mark: "PREMIUM", name: "LUMA Premium", d: "Medicina estética y dermatología",
       url: "/camillas-electricas/premium/",
-      img: "/images/home/recorte-premium-base-real.webp", alt: "Camilla eléctrica LUMA Premium blanca con luz LED azul en la base", w: 325,
+      img: "/images/home/recorte-premium-base-real.webp", alt: "Camilla eléctrica LUMA Premium blanca con luz cálida en la base", w: 325,
       spots: [
         { x: 46, y: 88, t: "Botonera de pie", side: "right" },
         { x: 14, y: 12, t: "Respaldo 0°–90°", tEsc: "Respaldo y piernas 0°–90°", side: "right" },

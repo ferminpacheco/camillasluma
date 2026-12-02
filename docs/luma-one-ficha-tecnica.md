@@ -1,3 +1,5 @@
+> **Carga máxima vigente: 200 kg (confirmado por LUMA, oct-2026). El 300 kg del manual del fabricante NO se usa.**
+
 # LUMA One — Ficha técnica
 
 > **Fuente:** *Electric Lash Beauty Bed — Product Installation Manual* (manual de instalación del fabricante, original en inglés, sin marca).
@@ -27,7 +29,7 @@
 | Ángulo de reclinación del respaldo | 0° a 90° |
 | Ángulo de regulación del apoyapiernas | 0° a 90° |
 | Recorrido de elevación (tabla de specs del manual) | 12 cm |
-| Rango de altura de la base (diagrama del manual) | 57 – 79 cm ⚠️ *ver 10.1* |
+| Rango de altura de la base (diagrama del manual) | 60 – 80 cm (dato de la web, validado con LUMA; el manual dice 57–79) |
 
 ### 2.3 Materiales y construcción
 

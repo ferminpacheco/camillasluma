@@ -22,6 +22,8 @@ LEÉLO antes de ejecutar cualquier fase. Seguí el orden de la sección 12
 - NUNCA schema `Review` / `AggregateRating` sobre testimonios placeholder.
   Riesgo de penalización. Solo con reseñas reales.
 - Todo en VOSEO. Sin "Contáctanos" / "Completá" mezclados.
+- Medidas: ante una diferencia, manda la tabla "Catálogo y specs · FUENTE ÚNICA de medidas"
+  de Tarsán (cliente LUMA), no los manuales del fabricante.
 - Un solo H1 por página.
 
 ## Convenciones técnicas
