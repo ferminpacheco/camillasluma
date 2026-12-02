@@ -13,7 +13,7 @@
 #}
 {% macro pimg(src, alt, sizes = "100vw", clase = "", prioridad = "") -%}
 {%- set inf = imagenesInfo[src] -%}
-<img src="{{ src }}"{% if inf and inf.srcset %} srcset="{{ inf.srcset }}" sizes="{{ sizes }}"{% endif %} alt="{{ alt }}"{% if clase %} class="{{ clase }}"{% endif %}{% if inf %} width="{{ inf.w }}" height="{{ inf.h }}"{% endif %}{% if prioridad == "alta" %} fetchpriority="high" loading="eager"{% elif prioridad == "baja" %} fetchpriority="low" loading="eager"{% elif prioridad == "eager" %} loading="eager"{% else %} loading="lazy"{% endif %} decoding="async">
+<img src="{{ inf.src if inf else src }}"{% if inf and inf.srcset %} srcset="{{ inf.srcset }}" sizes="{{ sizes }}"{% endif %} alt="{{ alt }}"{% if clase %} class="{{ clase }}"{% endif %}{% if inf %} width="{{ inf.w }}" height="{{ inf.h }}"{% endif %}{% if prioridad == "alta" %} fetchpriority="high" loading="eager"{% elif prioridad == "baja" %} fetchpriority="low" loading="eager"{% elif prioridad == "eager" %} loading="eager"{% else %} loading="lazy"{% endif %} decoding="async">
 {%- endmacro %}
 
 {#

@@ -2,7 +2,8 @@
   SHOWROOMS — «Vení a probarla». Un solo bloque para todo el sitio
   (propuesta 2026-11): home, Nosotros, Carritos y las fichas.
 
-  Único parámetro: la foto de fondo.
+  Parámetros: la foto de fondo (showroomFondo) y el título (showroomTitulo,
+  por defecto «Vení a probarla»; en Carritos «Vení a probarlos»).
     {% set showroomFondo = "/images/banner-carritos-cart-tech-2.webp" %}
     {% include "components/bloque-showroom.njk" %}
   Sin parámetro usa la de camillas de la home (banner-home-one-premium:
@@ -25,20 +26,24 @@
   "/images/banner-camillas-electricas.webp": "Camillas eléctricas LUMA en un consultorio iluminado",
   "/images/banner-home-one-premium.webp": "Camillas eléctricas LUMA One y LUMA Premium en un consultorio iluminado",
   "/images/banner-carritos-2.webp": "Carritos auxiliares LUMA junto a una camilla en una cabina",
-  "/images/banner-carritos-cart-tech-2.webp": "Carritos auxiliares LUMA Cart y LUMA Tech junto a una camilla en una cabina"
+  "/images/banner-carritos-cart-tech-2.webp": "Carritos auxiliares LUMA Cart y LUMA Tech junto a una camilla en una cabina",
+  "/images/banner-carritos-cart-tech-1.webp": "Carritos auxiliares LUMA Cart y LUMA Tech en una cabina profesional"
 } %}
+{# Foto de celular según la de escritorio: los carritos tienen la suya
+   (el mismo recorte del banner de Carritos); el resto, la One. #}
+{% set _cel = {
+  "/images/banner-carritos-cart-tech-1.webp": ["/images/showroom-carritos-cel.webp", 1000, 796, 40]
+}[_fondo] or ["/images/showroom-one-cel.webp", 1000, 1043, 110] %}
 {% set _agendar = ("Hola! Quiero agendar una visita al showroom." | waLink) if page.url == "/nosotros/" else "/nosotros/#showrooms" %}
-{# Celular: la foto va de fondo de todo el bloque, así que necesita una
-   vertical: la One del showroom (ampliada), en todas las páginas. #}
-<section class="p-showroom" id="showrooms" aria-labelledby="p-showroom-titulo">
+<section class="p-showroom{% if _fondo == '/images/banner-carritos-cart-tech-1.webp' %} p-showroom--carritos{% endif %}" id="showrooms" aria-labelledby="p-showroom-titulo" style="--sr-ar: {{ _cel[1] }} / {{ _cel[2] }}; --sr-k: {{ (_cel[2] / _cel[1]) | round(3) }}; --sr-off: {{ _cel[3] }}px;">
   <picture>
-    <source media="(max-width: 899px)" srcset="/images/showroom-one-cel.webp" width="1000" height="1043">
+    <source media="(max-width: 899px)" srcset="{{ _cel[0] | asset }}" width="{{ _cel[1] }}" height="{{ _cel[2] }}">
     {{ pimg(_fondo, _alts[_fondo] or "", "100vw", "p-showroom-fondo") }}
   </picture>
   <div class="p-showroom-inner">
     <div class="p-showroom-texto">
       <p class="p-rotulo p-rotulo--claro">Showrooms en CABA</p>
-      <h2 id="p-showroom-titulo">Vení a probarla</h2>
+      <h2 id="p-showroom-titulo">{{ showroomTitulo or "Vení a probarla" }}</h2>
       <ul class="p-showroom-etiquetas">
         {# Palermo y Belgrano son links a WhatsApp con el pedido de turno de
            cada showroom (comentarios de Micaela, 02/12). main.js les agrega

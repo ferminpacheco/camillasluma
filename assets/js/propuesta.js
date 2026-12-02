@@ -361,6 +361,30 @@
       t.addEventListener('click', function () { bElegir(Number(t.dataset.pBtab)); });
     });
 
+    /* Celular: medir para que nada se superponga (ver .is-medido en el CSS).
+       El bloque del nombre puede ocupar 2 o 3 renglones según el ancho, y en
+       pantallas bajas (iPhone SE) la camilla tiene que achicarse. */
+    var tabsCaja = banner.querySelector('.p-banner-tabs');
+    var titCaja = banner.querySelector('.p-banner-tabs-titulo');
+    var esEscritorio = window.matchMedia('(min-width: 900px)');
+    function bMedir() {
+      if (esEscritorio.matches) { banner.classList.remove('is-medido'); return; }
+      var alto = 0;
+      banner.querySelectorAll('.p-banner-info').forEach(function (i) { alto = Math.max(alto, i.offsetHeight); });
+      banner.style.setProperty('--info-h', alto + 'px');
+      banner.style.setProperty('--tabs-h', (tabsCaja ? tabsCaja.offsetHeight : 40) + 'px');
+      banner.style.setProperty('--cam-h', '9999px');
+      banner.classList.add('is-medido');
+      var escena = banner.querySelector('.p-banner-slide.is-activa .p-banner-escena') || banner.querySelector('.p-banner-escena');
+      if (!titCaja || !escena) return;
+      // Debajo de la camilla van el reflejo y la plataforma: 70 px de aire.
+      var libre = titCaja.getBoundingClientRect().top - escena.getBoundingClientRect().top - 70;
+      banner.style.setProperty('--cam-h', Math.max(110, Math.round(libre)) + 'px');
+    }
+    bMedir();
+    window.addEventListener('resize', bMedir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(bMedir);
+
     if (porScroll) {
       var bPendiente = false;
       function bAlScroll() {

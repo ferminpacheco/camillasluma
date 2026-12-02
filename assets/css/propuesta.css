@@ -433,7 +433,7 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1000 / 1043;
+  aspect-ratio: var(--sr-ar, 1000 / 1043);
   object-fit: cover;
   -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
@@ -444,7 +444,9 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to bottom, rgba(10, 41, 86, 0.1) 0, rgba(10, 41, 86, 0) 120px, rgba(10, 41, 86, 0.5) 270px, rgba(10, 41, 86, 0.8) 380px, rgba(10, 41, 86, 0.8) 100%);
+  /* --sr-alto: alto de la foto de celular (ancho × proporción). */
+  --sr-alto: calc(100vw * var(--sr-k, 1.043));
+  background: linear-gradient(to bottom, rgba(10, 41, 86, 0.1) 0, rgba(10, 41, 86, 0) calc(var(--sr-alto) * 0.3), rgba(10, 41, 86, 0.5) calc(var(--sr-alto) * 0.66), rgba(10, 41, 86, 0.8) calc(var(--sr-alto) * 0.93), rgba(10, 41, 86, 0.8) 100%);
 }
 
 .p-showroom-inner {
@@ -452,7 +454,7 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
   z-index: 2;
   max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
   margin: 0 auto;
-  padding: 290px var(--p-gutter) var(--sec);
+  padding: calc(100vw * var(--sr-k, 1.043) - var(--sr-off, 110px)) var(--p-gutter) var(--sec);
 }
 
 .p-nueva .p-showroom h2,
@@ -535,6 +537,8 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
     align-items: center;
   }
   .p-showroom-botones { display: flex; gap: 12px; }
+  /* Carritos: encuadre un poco más arriba, para que el Tech no se corte. */
+  .p-showroom--carritos .p-showroom-fondo { object-position: 50% 38%; }
   .p-showroom-etiquetas { margin-bottom: 24px; }
   .p-showroom-etiquetas li { padding: 6px 12px; }
   .p-showroom-pastilla { padding: 6px 12px; }
@@ -1366,7 +1370,16 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
   /* Home y Carritos: foto vertical propia de celular, a pantalla completa
      (el piso sigue hasta abajo). El texto va encima con un degradé suave,
      como en escritorio: se sigue viendo la foto detrás. */
-  .p-hub-hero--cel .p-hub-hero-img { height: 100%; object-position: 50% 0; }
+  /* Siempre al ancho de la pantalla (02/12): en celulares altos la foto ya
+     no se agranda por el alto ni corta los productos a los costados; si
+     sobra alto, se funde con el azul de abajo. */
+  .p-hub-hero--cel .p-hub-hero-img {
+    height: auto;
+    aspect-ratio: var(--cel-ar);
+    object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
   .p-hub-hero.p-hub-hero--cel::before {
     background: linear-gradient(to bottom, rgba(10, 41, 86, 0.12) 0%, rgba(10, 41, 86, 0) 16%, rgba(10, 41, 86, 0) 42%, rgba(10, 41, 86, 0.55) 64%, rgba(10, 41, 86, 0.82) 100%);
   }
@@ -1671,6 +1684,19 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   .p-banner-tabs { bottom: 128px; }
   .p-banner-tabs-titulo { bottom: 166px; }
   .p-banner-info { bottom: 48px; }
+}
+
+/* Celular, cualquier alto (02/12): nada se superpone. propuesta.js mide el
+   bloque del nombre más alto de las 4 (--info-h) y el de las pestañas
+   (--tabs-h): las pestañas y «Nuestros modelos:» se apoyan encima del
+   nombre, y la camilla se achica para entrar en lo que queda (--cam-h).
+   Sin JS quedan las medidas fijas de arriba. */
+@media (max-width: 899px) {
+  .p-banner { --info-b: 40px; }
+  .p-banner.is-medido .p-banner-info { bottom: var(--info-b); }
+  .p-banner.is-medido .p-banner-tabs { bottom: calc(var(--info-b) + var(--info-h) + 14px); }
+  .p-banner.is-medido .p-banner-tabs-titulo { bottom: calc(var(--info-b) + var(--info-h) + 14px + var(--tabs-h) + 4px); }
+  .p-banner.is-medido .p-banner-camilla { width: min(var(--w), 86vw, calc(34svh * (var(--ar))), calc(var(--cam-h) * (var(--ar)))); }
 }
 
 @media (min-width: 900px) {
