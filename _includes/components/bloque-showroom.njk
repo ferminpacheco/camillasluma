@@ -40,8 +40,11 @@
       <p class="p-rotulo p-rotulo--claro">Showrooms en CABA</p>
       <h2 id="p-showroom-titulo">Vení a probarla</h2>
       <ul class="p-showroom-etiquetas">
-        <li>{% icono "map-marker-alt" %} Palermo</li>
-        <li>{% icono "map-marker-alt" %} Belgrano</li>
+        {# Palermo y Belgrano son links a WhatsApp con el pedido de turno de
+           cada showroom (comentarios de Micaela, 02/12). main.js les agrega
+           el «Consulta #CODE» como a todo link a wa.me. #}
+        <li><a class="p-showroom-pastilla" href="{{ 'Hola, quiero agendar una visita al showroom de Palermo' | waLink }}" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "map-marker-alt" %} Palermo</a></li>
+        <li><a class="p-showroom-pastilla" href="{{ 'Hola, quiero agendar una visita al showroom de Belgrano' | waLink }}" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "map-marker-alt" %} Belgrano</a></li>
         <li>Con turno previo</li>
       </ul>
       <div class="p-showroom-minis">

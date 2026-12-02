@@ -289,7 +289,12 @@
     });
   }
 
-  /* ── Home: banner con las 4 camillas ──────────────────────────
+  /* ── Banner con las 4 camillas (/camillas-electricas/) ──────────
+     Desde el 02/12 la plantilla ya no lleva [data-p-banner-pista] ni
+     [data-p-rota]: no cambia con el scroll vertical ni rota sola. Queda el
+     código de esos modos por si se vuelven a pedir.
+     ─────────────────────────────────────────────────────────────── */
+  /* (Antes:)
      Scrollear hacia abajo pasa por las 4 camillas y recién después sigue
      la página: el banner queda pegado arriba (sticky) dentro de
      [data-p-banner-pista], que mide una pantalla más 3,5 tramos de scroll.
@@ -343,6 +348,9 @@
 
     function bProgramar() {
       clearInterval(bTimer);
+      // Sin rotación automática (02/12, comentarios de Micaela): la camilla
+      // cambia solo con las pestañas o deslizando a los costados.
+      if (!banner.hasAttribute('data-p-rota')) return;
       if (porScroll || sinMovimiento || Object.keys(bPausas).length) return;
       bTimer = setInterval(function () { bIr(bActual + 1); }, 5000);
     }
@@ -388,11 +396,21 @@
       toqueTimer = setTimeout(function () { bSeguir('toque'); }, 8000);
     }
 
+    /* Solo un gesto claramente horizontal cambia de camilla: si el dedo se
+       mueve más en vertical que en horizontal es scroll de la página (el
+       touch-action: pan-y del CSS se lo deja al navegador) y el carrusel no
+       se mueve. Hay que pasar 40 px a los costados para cambiar. La foto es
+       un link a la ficha: se puede arrastrar desde ella, y si hubo
+       arrastre el toque no abre la ficha. */
+    var recienArrastrado = false;
     banner.addEventListener('pointerdown', function (e) {
-      if (e.button > 0 || e.target.closest('a, button')) return;
+      if (e.button > 0 || e.target.closest('a:not([data-p-bfoto]), button')) return;
       pausarPorToque();
-      arrastre = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, activo: false, el: camillaActual() };
+      arrastre = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, dy: 0, activo: false, el: camillaActual() };
     });
+    banner.addEventListener('click', function (e) {
+      if (recienArrastrado && e.target.closest('[data-p-bfoto]')) { e.preventDefault(); }
+    }, true);
     banner.addEventListener('pointermove', function (e) {
       if (!arrastre || e.pointerId !== arrastre.id) return;
       var dx = e.clientX - arrastre.x0;
@@ -406,6 +424,7 @@
         banner.classList.add('is-arrastrando');
       }
       arrastre.dx = dx;
+      arrastre.dy = dy;
       if (!sinMovimiento) mover(arrastre.el, dx, false);
     });
     function soltar(e) {
@@ -414,11 +433,13 @@
       arrastre = null;
       banner.classList.remove('is-arrastrando');
       if (!a.activo) return;
+      recienArrastrado = true;
+      setTimeout(function () { recienArrastrado = false; }, 350);
       var destino = bActual + (a.dx < 0 ? 1 : -1);
       // Con la pista no da la vuelta: antes de la primera o después de la
       // última, la camilla vuelve a su lugar.
       if (porScroll && bLimitar(destino) === bActual) destino = null;
-      if (Math.abs(a.dx) >= UMBRAL && e.type === 'pointerup' && destino !== null) {
+      if (Math.abs(a.dx) >= UMBRAL && Math.abs(a.dx) > Math.abs(a.dy) && e.type === 'pointerup' && destino !== null) {
         bElegir(destino);
         // La anterior se desvanece donde quedó y después vuelve a su lugar.
         setTimeout(function () { mover(a.el, 0, false); }, sinMovimiento ? 0 : 620);

@@ -2,12 +2,13 @@
   BANNER DE LOS 4 MODELOS — camillas recortadas, pestañas y puntos.
   Desde el 30/11 (pedido de LUMA) va en /camillas-electricas/ y la home lleva
   el banner simple. Datos: propuestaHome.banner (_data/propuestaHome.js).
-  100svh: al scrollear hacia abajo pasa por las 4 (queda fijo dentro de
-  .p-banner-pista) y recién después sigue la página. También se elige con
-  las pestañas o deslizando a los costados (propuesta.js).
+  Una pantalla (100svh). Desde el 02/12 (comentarios de Micaela) la camilla
+  cambia SOLO con las pestañas o con un deslizamiento horizontal claro: el
+  scroll vertical baja la página y no mueve el carrusel (antes el banner
+  quedaba fijo y cada tramo de scroll pasaba a la camilla siguiente, y eso
+  confundía). Tampoco rota solo. La foto de cada camilla lleva a su ficha.
 #}
 {% from "components/p-macros.njk" import pimg with context %}
-<div class="p-banner-pista" data-p-banner-pista>
 <section class="p-banner" data-p-banner aria-roledescription="carrusel" aria-label="Modelos de camillas LUMA">
   <div class="p-banner-luz" aria-hidden="true"></div>
   {% for b in propuestaHome.banner %}
@@ -16,7 +17,7 @@
     <div class="p-banner-escena">
       {% set binf = imagenesInfo[b.img] %}
       <div class="p-banner-camilla" style="--w: {{ b.w }}px; --ar: {{ binf.w }} / {{ binf.h }};">
-        {{ pimg(b.img, b.alt, "(max-width: 899px) 340px, 720px", "p-banner-img", "alta" if loop.first else "eager") }}
+        <a href="{{ b.url }}" class="p-banner-foto" data-p-bfoto{% if not loop.first %} tabindex="-1"{% endif %}>{{ pimg(b.img, b.alt, "(max-width: 899px) 340px, 720px", "p-banner-img", "alta" if loop.first else "eager") }}</a>
         <span class="p-banner-reflejo" aria-hidden="true">{{ pimg(b.img, "", "(max-width: 899px) 340px, 720px", "", "eager") }}</span>
         {% for sp in b.spots %}
         <span class="p-spot p-spot--{{ sp.side }}{% if sp.soloEscritorio %} p-spot--esc{% endif %}" style="left: {{ sp.x }}%; top: {{ sp.y }}%;">
@@ -47,4 +48,3 @@
   </div>
   <span class="p-banner-scroll" aria-hidden="true"></span>
 </section>
-</div>
