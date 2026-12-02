@@ -3,9 +3,9 @@
 
   Columnas Camillas / Carritos / Luminarias / LUMA (Luminarias con columna
   propia desde el 02/12, comentarios de Micaela) y Contacto + Showrooms.
-  En celular las 4 columnas van de a 2.
-  En celular Contacto y Showrooms van uno debajo del otro: en 2 columnas el
-  mail se montaba sobre la columna de al lado.
+  Celular (02/12): Camillas, Carritos y Luminarias son desplegables con «+»;
+  abajo LUMA y Showrooms en la misma fila, y Contacto debajo. Sin el link
+  «Garantía oficial 12 meses» (Garantía queda en LUMA).
   Abajo NO lleva espacio extra: el lugar para la barra fija de las fichas lo
   reserva la ficha (ver .pf-ficha en propuesta.css), no el footer.
   Los dos botones de WhatsApp usan `whatsappLink`: main.js les agrega el
@@ -31,9 +31,12 @@
     </div>
 
     <nav class="pf-footer-nav" aria-label="Navegación del footer">
-      <div class="pf-footer-col">
-        <p class="pf-footer-titulo">Camillas</p>
-        <ul>
+      {# Camillas, Carritos y Luminarias: en celular son desplegables (botón
+         con «+»); en escritorio, columnas siempre abiertas. Sin JS quedan
+         abiertas. propuesta.js los maneja (data-pf-desp). #}
+      <div class="pf-footer-col pf-desp" data-pf-desp>
+        <p class="pf-footer-titulo pf-desp-titulo"><button type="button" class="pf-desp-boton" aria-expanded="true" aria-controls="pf-desp-camillas">Camillas<span class="pf-desp-icono" aria-hidden="true"></span></button></p>
+        <ul id="pf-desp-camillas">
           <li><a href="/camillas-electricas/">Ver todas</a></li>
           <li><a href="/camillas-electricas/premium/">Premium</a></li>
           <li><a href="/camillas-electricas/luma-gold/">Gold</a></li>
@@ -41,17 +44,17 @@
           <li><a href="/camillas-electricas/ginecologica/">Ginecológica</a></li>
         </ul>
       </div>
-      <div class="pf-footer-col">
-        <p class="pf-footer-titulo">Carritos</p>
-        <ul>
+      <div class="pf-footer-col pf-desp" data-pf-desp>
+        <p class="pf-footer-titulo pf-desp-titulo"><button type="button" class="pf-desp-boton" aria-expanded="true" aria-controls="pf-desp-carritos">Carritos<span class="pf-desp-icono" aria-hidden="true"></span></button></p>
+        <ul id="pf-desp-carritos">
           <li><a href="/carritos-auxiliares/">Ver todos</a></li>
           <li><a href="/carritos-auxiliares/luma-cart/">Luma Cart</a></li>
           <li><a href="/carritos-auxiliares/luma-tech/">Luma Tech</a></li>
         </ul>
       </div>
-      <div class="pf-footer-col">
-        <p class="pf-footer-titulo">Luminarias</p>
-        <ul>
+      <div class="pf-footer-col pf-desp" data-pf-desp>
+        <p class="pf-footer-titulo pf-desp-titulo"><button type="button" class="pf-desp-boton" aria-expanded="true" aria-controls="pf-desp-luminarias">Luminarias<span class="pf-desp-icono" aria-hidden="true"></span></button></p>
+        <ul id="pf-desp-luminarias">
           <li><a href="/luminarias/">Ver todas</a></li>
         </ul>
       </div>
@@ -64,6 +67,12 @@
           <li><a href="/blog/">Blog</a></li>
         </ul>
       </div>
+      {# Showrooms: en celular va al lado de LUMA; en escritorio va abajo de
+         Contacto (.pf-footer-showrooms-esc). #}
+      <div class="pf-footer-col pf-footer-col--showrooms">
+        <p class="pf-footer-titulo">Showrooms</p>
+        <p class="pf-footer-showrooms-cel">{{ site.showroom_palermo }}<br>{{ site.showroom_belgrano }}</p>
+      </div>
     </nav>
 
     <div class="pf-footer-contacto">
@@ -73,11 +82,8 @@
         <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
         <p>Lun a Vie · 8 a 17 hs</p>
       </div>
-      <div class="pf-footer-bloque">
-        <p class="pf-footer-titulo pf-footer-titulo--cel">Showrooms</p>
-        <p class="pf-footer-showrooms-cel">{{ site.showroom_palermo }}<br>{{ site.showroom_belgrano }}</p>
-        <p class="pf-footer-showrooms-esc">Showrooms en Palermo y Belgrano, CABA</p>
-        <p class="pf-footer-garantia"><a href="{{ site.garantia_url }}">Garantía oficial {{ site.garantia_meses }} meses →</a></p>
+      <div class="pf-footer-bloque pf-footer-showrooms-esc">
+        <p>Showrooms en Palermo y Belgrano, CABA</p>
       </div>
     </div>
 

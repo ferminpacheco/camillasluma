@@ -552,5 +552,21 @@
     }, { threshold: 0.15 }).observe(waTapa);
   }
 
+  /* ── Footer: Camillas, Carritos y Luminarias desplegables en celular ──
+     Arrancan cerrados (sin JS quedan abiertos). En escritorio el CSS los
+     muestra siempre abiertos y el botón no hace nada. */
+  document.querySelectorAll('[data-pf-desp]').forEach(function (col) {
+    var boton = col.querySelector('.pf-desp-boton');
+    if (!boton) return;
+    function poner(abierto) {
+      col.classList.toggle('is-cerrado', !abierto);
+      boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    }
+    var esc = window.matchMedia('(min-width: 1024px)');
+    poner(esc.matches);
+    esc.addEventListener('change', function () { poner(esc.matches); });
+    boton.addEventListener('click', function () { if (!esc.matches) poner(col.classList.contains('is-cerrado')); });
+  });
+
   window.__pSinMovimiento = sinMovimiento;
 })();

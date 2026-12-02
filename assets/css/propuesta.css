@@ -369,8 +369,9 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 .pf-footer-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 16px;
+  gap: 0 16px;
 }
+.pf-footer-nav > .pf-footer-col:not(.pf-desp) { padding-top: 24px; }
 
 .pf-footer-nav ul { list-style: none; margin: 0; padding: 0; }
 .pf-footer-nav li { margin: 0 0 4px; font-size: var(--fs-chico); line-height: 1.45; }
@@ -385,8 +386,38 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
 .pf-footer-contacto .pf-footer-titulo { font-size: var(--fs-rotulo); margin-bottom: 10px; }
 .pf-footer-showrooms-esc { display: none; }
 
-.pf-footer-garantia { margin-top: 10px !important; }
-.pf-footer-garantia a { color: #fff; font-weight: var(--fw-accion); text-decoration: underline; text-underline-offset: 3px; }
+/* Celular: Camillas, Carritos y Luminarias son desplegables a todo el
+   ancho, con «+» que pasa a «−» (propuesta.js, data-pf-desp). LUMA y
+   Showrooms van en la misma fila. */
+.pf-desp { grid-column: 1 / -1; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+.pf-desp:first-child { border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.pf-desp .pf-footer-titulo { margin: 0; }
+.pf-desp-boton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  background: none;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  font-size: var(--fs-cuerpo);
+  letter-spacing: var(--ls-rotulo);
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.pf-desp-boton:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+.pf-desp-icono { position: relative; width: 14px; height: 14px; flex: none; }
+.pf-desp-icono::before,
+.pf-desp-icono::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 1.5px; background: currentColor; transition: transform var(--dur-ui) var(--ease-out); }
+.pf-desp-icono::after { transform: rotate(90deg); }
+.pf-desp-boton[aria-expanded="true"] .pf-desp-icono::after { transform: rotate(0deg); }
+.pf-desp ul { padding-bottom: 14px; }
+.pf-desp.is-cerrado ul { display: none; }
+.pf-footer-col--showrooms p:not(.pf-footer-titulo) { margin: 0; font-size: var(--fs-chico); line-height: 1.45; }
 
 .pf-footer-legal {
   max-width: calc(var(--p-ancho) + 2 * var(--p-gutter));
@@ -408,10 +439,19 @@ body:not(.p-nueva) > main > *:first-child { padding-top: calc(var(--p-hh) + 24px
     align-items: start;
   }
   .pf-footer-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .pf-desp { grid-column: auto; }
   .pf-footer-logo { width: 84px; }
   .pf-footer-contacto { padding-top: 0; gap: 8px; }
-  .pf-footer-titulo--cel, .pf-footer-showrooms-cel { display: none; }
+  .pf-footer-col--showrooms { display: none; }
   .pf-footer-showrooms-esc { display: block; margin-top: 8px !important; }
+  /* Escritorio: los desplegables son columnas comunes, siempre abiertas. */
+  .pf-desp, .pf-desp:first-child { border: 0; }
+  .pf-desp .pf-footer-titulo { margin: 0 0 10px; }
+  .pf-desp-boton { padding: 0; font-size: inherit; cursor: default; pointer-events: none; }
+  .pf-desp-icono { display: none; }
+  .pf-desp ul { padding-bottom: 0; }
+  .pf-desp.is-cerrado ul { display: block; }
+  .pf-footer-nav > .pf-footer-col:not(.pf-desp) { padding-top: 0; }
 }
 
 /* ── SHOWROOMS (bloque-showroom.njk: home, Nosotros, Carritos y fichas) ──
