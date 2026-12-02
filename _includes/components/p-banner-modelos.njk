@@ -22,7 +22,7 @@
         {% for sp in b.spots %}
         <span class="p-spot p-spot--{{ sp.side }}{% if sp.soloEscritorio %} p-spot--esc{% endif %}" style="left: {{ sp.x }}%; top: {{ sp.y }}%;">
           <span class="p-spot-punto" aria-hidden="true"></span>
-          <span class="p-spot-texto">{% if sp.tEsc %}<span class="p-solo-cel-i">{{ sp.t }}</span><span class="p-solo-esc-i">{{ sp.tEsc }}</span>{% else %}{{ sp.t }}{% endif %}</span>
+          <span class="p-spot-texto">{% if sp.tEsc %}<span class="p-solo-cel-i">{{ sp.t }}</span><span class="p-solo-esc-i">{{ sp.tEsc }}</span>{% elif sp.t.length > 16 %}{% set _pal = sp.t.split(" ") %}{{ _pal.slice(0, -1).join(" ") }}<br class="p-spot-br">{{ _pal | last }}{% else %}{{ sp.t }}{% endif %}</span>
         </span>
         {% endfor %}
       </div>

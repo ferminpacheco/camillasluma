@@ -1646,10 +1646,14 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   -webkit-backdrop-filter: blur(6px);
           backdrop-filter: blur(6px);
 }
-/* Celular: las etiquetas largas («Reposabrazos removibles») bajan a 2 líneas
-   para no salirse de la pantalla en anchos chicos. */
-@media (max-width: 899px) {
-  .p-spot-texto { white-space: normal; max-width: 8.5em; text-wrap: balance; border-radius: 16px; line-height: 1.25; }
+/* Celular: las etiquetas de más de 16 letras («Reposabrazos removibles»)
+   llevan un corte fijo (.p-spot-br, en p-banner-modelos.njk) y van en 2
+   líneas; así la pastilla mide lo que la línea más larga, sin aire de más.
+   Las cortas siguen en una línea. */
+.p-spot-texto:has(.p-spot-br) { border-radius: 16px; line-height: 1.25; }
+@media (min-width: 900px) {
+  .p-spot-br { display: none; }
+  .p-spot-texto:has(.p-spot-br) { border-radius: 999px; line-height: inherit; }
 }
 
 /* Info y pestañas */
@@ -2359,21 +2363,21 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 /* Cobertura: tarjetas grises como las del bloque de garantía de la home. */
 .p-gar-cubre .p-bajada { max-width: 760px; }
 
-/* Exclusiones: filas blancas con ícono, sobre la banda gris. */
+/* Exclusiones: filas grises con ícono, sobre fondo blanco. */
 .p-gar-pierde .p-bajada { margin-bottom: 16px; }
 .p-gar-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .p-gar-lista li {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #fff;
+  background: var(--p-gris);
   border-radius: 14px;
   padding: 14px 16px;
   font-size: var(--fs-cuerpo);
   line-height: 1.5;
   color: var(--p-texto);
 }
-.p-gar-lista .p-circulo { background: var(--p-gris); }
+.p-gar-lista .p-circulo { background: #fff; }
 
 /* Contacto: banda azul con los botones del sitio nuevo. */
 .p-gar-contacto .p-bajada { margin-bottom: 20px; }
