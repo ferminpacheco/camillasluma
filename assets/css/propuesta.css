@@ -1145,9 +1145,12 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
 .p-numeros-grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 
 .p-numeros-grilla li {
-  /* Tarjetas en el azul de marca con texto blanco (04/12). */
+  /* Tarjetas con el mismo degradé azul de las bandas (--p-banda, como
+     «Consultorios reales») y texto blanco (04/12). */
   background: var(--p-azul);
+  background: var(--p-banda);
   border-radius: 12px;
+  align-content: center;
   padding: 12px 6px;
   text-align: center;
   display: grid;
