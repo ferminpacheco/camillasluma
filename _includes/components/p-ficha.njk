@@ -12,8 +12,10 @@
 
   Medición: «Pedí tu cotización» (bloque de compra y barra fija) y «Consultar
   por WhatsApp» del showroom son links wa.me con `whatsappLink`: main.js les
-  suma el «Consulta #PRE/GLD/ONE/GIN». «Agendá tu visita al showroom» sigue
-  yendo a /nosotros/#showrooms, como hoy.
+  suma el «Consulta #PRE/GLD/ONE/GIN». «Agendá tu visita al showroom» va a
+  /showroom/#showrooms (desde el 04/12; antes /nosotros/#showrooms). El
+  botón «Ver en 360°» y la sección #vista-360 mandan visor360_ir y
+  showroom_virtual_click por dataLayer (propuesta.js).
 #}
 {% from "components/p-macros.njk" import pimg, pprecio with context %}
 {% set f = fichas[ficha] %}
@@ -46,6 +48,9 @@
           {% if nFotos > 1 %}
           <button type="button" class="p-ficha-flecha p-ficha-flecha--ant" data-p-ant aria-label="Foto anterior"{% if nGrupo0 < 2 %} hidden{% endif %}>{% icono "chevron-left" %}</button>
           <button type="button" class="p-ficha-flecha p-ficha-flecha--sig" data-p-sig aria-label="Foto siguiente"{% if nGrupo0 < 2 %} hidden{% endif %}>{% icono "chevron-right" %}</button>
+          {% endif %}
+          {% if visor360[f.codigo] %}
+          <a href="#vista-360" class="p-ficha-360" data-evento="visor360_ir" data-ubicacion="ficha" data-modelo="{{ f.codigo }}">{% icono "giro-360" %} Ver en 360°</a>
           {% endif %}
           <span class="p-ficha-contador" aria-live="polite"><span data-p-num>1</span> / <span data-p-total>{{ nGrupo0 }}</span></span>
           <div class="p-ficha-selector" role="group" aria-label="{{ 'Colores' if f.colores else 'Fotos' }} de la {{ f.name }}">
@@ -84,7 +89,7 @@
         </ul>
         <div class="p-ficha-botones">
           <a href="{{ whatsappLink }}" class="p-btn p-btn--azul p-btn--ancho" target="_blank" rel="noopener" data-p-cotizar data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
-          <a href="/nosotros/#showrooms" class="p-btn p-btn--borde p-btn--ancho" data-track="showroom_click">{% icono "calendar-check" %} Agendá tu visita al showroom</a>
+          <a href="/showroom/#showrooms" class="p-btn p-btn--borde p-btn--ancho" data-track="showroom_click">{% icono "calendar-check" %} Agendá tu visita al showroom</a>
         </div>
         <p class="p-ficha-garantia-cel">
           <span>{% icono "shield-alt" %} Garantía {{ site.garantia_meses }} meses</span>
@@ -151,6 +156,26 @@
       </ul>
     </div>
   </section>
+
+  {# ── 4b. VISTA 360° ── la camilla gira arrastrando (components/p-visor360.njk,
+     fotos de _data/visor360.js). Solo en las camillas que tienen sus 36 fotos. #}
+  {% if visor360[f.codigo] %}
+  <section class="p-seccion p-360-seccion" id="vista-360" aria-labelledby="p-360-titulo">
+    <div class="p-contenedor p-360-grilla">
+      <div class="p-360-texto">
+        <p class="p-rotulo">Vista 360°</p>
+        <h2 class="p-h2" id="p-360-titulo">Mirala desde todos los ángulos</h2>
+        <p class="p-bajada">Girá la {{ f.name }} con el dedo o con el mouse y recorrela completa: respaldo, base y terminaciones.</p>
+        <div class="p-360-botones">
+          <a href="{{ whatsappLink }}" class="p-btn p-btn--azul" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
+          <a href="/showroom/#{{ f.codigo }}" class="p-360-link" data-evento="showroom_virtual_click" data-ubicacion="ficha" data-modelo="{{ f.codigo }}">Ver las 4 camillas en 360° {% icono "chevron-right" %}</a>
+        </div>
+      </div>
+      {% set v360Clave = f.codigo %}
+      {% include "components/p-visor360.njk" %}
+    </div>
+  </section>
+  {% endif %}
 
   {# ── 5. CRUCE A LA GOLD ── solo en la Premium. #}
   {% if f.cruce %}

@@ -14,9 +14,10 @@
   la derecha. Celular: foto arriba (280 px) que funde al azul y, debajo,
   rótulo, título, pastillas, las fotitos en dos columnas y los botones.
 
-  id="showrooms": el ancla del menú y del footer (/nosotros/#showrooms).
-  Medición: «Agendá tu visita al showroom» sigue yendo a /nosotros/#showrooms
-  (en /nosotros/ mismo, que ya está en el bloque, abre WhatsApp con el
+  id="showrooms": el ancla del footer y de los botones de showroom
+  (/showroom/#showrooms; /nosotros/#showrooms sigue andando para los blogs).
+  Medición: «Agendá tu visita al showroom» va a /showroom/#showrooms (en
+  /nosotros/ y /showroom/, que ya tienen el bloque, abre WhatsApp con el
   pedido de turno). «Consultar por WhatsApp» es el link wa.me de la
   página: main.js le agrega el «Consulta #CODE».
 #}
@@ -34,7 +35,7 @@
 {% set _cel = {
   "/images/banner-carritos-cart-tech-1.webp": ["/images/showroom-carritos-cel.webp", 1000, 796, 40]
 }[_fondo] or ["/images/showroom-one-cel.webp", 1000, 1043, 110] %}
-{% set _agendar = ("Hola! Quiero agendar una visita al showroom." | waLink) if page.url == "/nosotros/" else "/nosotros/#showrooms" %}
+{% set _agendar = ("Hola! Quiero agendar una visita al showroom." | waLink) if page.url in ["/nosotros/", "/showroom/"] else "/showroom/#showrooms" %}
 <section class="p-showroom{% if _fondo == '/images/banner-carritos-cart-tech-1.webp' %} p-showroom--carritos{% endif %}" id="showrooms" aria-labelledby="p-showroom-titulo" style="--sr-ar: {{ _cel[1] }} / {{ _cel[2] }}; --sr-k: {{ (_cel[2] / _cel[1]) | round(3) }}; --sr-off: {{ _cel[3] }}px;">
   <picture>
     <source media="(max-width: 899px)" srcset="{{ _cel[0] | asset }}" width="{{ _cel[1] }}" height="{{ _cel[2] }}">
@@ -63,7 +64,7 @@
         </figure>
       </div>
       <div class="p-showroom-botones">
-        <a href="{{ _agendar }}" class="p-btn p-btn--blanco" data-track="showroom_click"{% if page.url == "/nosotros/" %} target="_blank" rel="noopener"{% endif %}>{% icono "calendar-check" %} Agendá tu visita al showroom</a>
+        <a href="{{ _agendar }}" class="p-btn p-btn--blanco" data-track="showroom_click"{% if page.url in ["/nosotros/", "/showroom/"] %} target="_blank" rel="noopener"{% endif %}>{% icono "calendar-check" %} Agendá tu visita al showroom</a>
         <a href="{{ whatsappLink }}" class="p-btn p-btn--borde-claro" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Consultar por WhatsApp</a>
       </div>
     </div>

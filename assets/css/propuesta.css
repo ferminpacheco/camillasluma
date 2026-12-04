@@ -2397,3 +2397,233 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   .p-gar-lista li { padding: 18px 20px; }
   .p-gar-botones { display: flex; gap: 12px; }
 }
+
+
+/* ── VISOR 360° (components/p-visor360.njk) ───────
+   Las fotos son renders a cuadro completo (camilla dentro de un consultorio
+   de mármol): sin marco ni fondo liso. Escritorio y tablet: la foto entera
+   (16:9). Celular: recorte 4:3 para que la camilla se vea más grande; el
+   encuadre horizontal de cada modelo (--v360-x) lo calcula `npm run
+   visor360` para que la camilla entre en los 36 ángulos. Un modelo que no
+   entra lleva .p-360--entera y queda en 16:9 también en celular. */
+
+.p-360 { min-width: 0; }
+.p-360-escena {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--p-radio);
+  background: var(--p-gris);
+  cursor: grab;
+  /* Girar es arrastrar a los costados; el scroll vertical sigue. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+          user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.p-360--entera .p-360-escena { aspect-ratio: 16 / 9; }
+.p-360-escena.is-agarrada { cursor: grabbing; }
+.p-360-escena:focus-visible { outline: 2px solid var(--p-azul); outline-offset: 3px; }
+.p-360-escena img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--v360-x, 50%) 50%;
+  pointer-events: none;
+}
+.p-360-pista {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  background: #fff;
+  color: var(--p-azul);
+  font-size: var(--fs-chico);
+  font-weight: var(--fw-accion);
+  border-radius: 999px;
+  padding: 6px 14px;
+  box-shadow: 0 1px 6px rgba(10, 41, 86, 0.10);
+  pointer-events: none;
+  transition: opacity var(--dur-fast, 0.2s) ease;
+}
+.p-360-pista .icono { width: 14px; height: 14px; }
+.p-360.is-usado .p-360-pista { opacity: 0; }
+/* Barrita de carga de las 36 fotos (se va al terminar). */
+.p-360-carga {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--p-azul);
+  transform: scaleX(var(--p-360-avance, 0));
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+}
+.p-360.is-cargando .p-360-carga { opacity: 0.55; }
+
+.p-360-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.p-360-girar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--p-borde);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--p-azul);
+  font-family: var(--font-cuerpo);
+  font-size: var(--fs-chico);
+  font-weight: var(--fw-accion);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.p-360-girar:hover { background: var(--p-pildora); }
+.p-360-girar .icono { width: 14px; height: 14px; }
+.p-360-girar[aria-pressed="true"] { background: var(--p-azul); border-color: var(--p-azul); color: #fff; }
+.p-360-nota {
+  font-size: var(--fs-rotulo);
+  line-height: 1.35;
+  color: var(--p-texto-2);
+  text-align: right;
+}
+
+@media (min-width: 600px) {
+  .p-360-escena { aspect-ratio: 16 / 9; }
+  .p-360-escena img { object-position: 50% 50%; }
+  .p-360-pista { bottom: 16px; }
+  .p-360-nota { font-size: var(--fs-chico); }
+}
+
+/* Sección de la ficha (#vista-360): texto y botones a la izquierda, visor a
+   la derecha. En celular el visor va antes que los botones. */
+.p-360-seccion { scroll-margin-top: var(--p-hh); }
+.p-360-grilla { display: grid; gap: 8px; }
+.p-360-texto { display: contents; }
+.p-360-texto > .p-rotulo, .p-360-texto > .p-h2, .p-360-texto > .p-bajada { order: 1; margin-bottom: 0; }
+.p-360-grilla > .p-360 { order: 2; margin: 8px 0; }
+.p-360-botones { order: 3; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.p-360-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--p-azul);
+  font-size: var(--fs-cuerpo);
+  font-weight: var(--fw-accion);
+  text-decoration: none;
+}
+.p-360-link:hover { text-decoration: underline; }
+.p-360-link .icono { width: 11px; height: 11px; }
+
+@media (min-width: 900px) {
+  .p-360-grilla { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: 48px; }
+  .p-360-texto { display: block; }
+  .p-360-texto > .p-h2 { margin-bottom: 8px; }
+  .p-360-texto > .p-bajada { margin-bottom: 24px; }
+  .p-360-grilla > .p-360 { margin: 0; }
+  .p-360-botones { align-items: flex-start; }
+  .p-360-link { justify-content: flex-start; }
+}
+
+/* Botón «Ver en 360°» sobre la foto de la ficha. */
+.p-ficha-360 {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  color: var(--p-azul);
+  font-size: var(--fs-chico);
+  font-weight: var(--fw-accion);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  box-shadow: 0 1px 6px rgba(10, 41, 86, 0.12);
+}
+.p-ficha-360:hover { background: var(--p-pildora); color: var(--p-azul); }
+.p-ficha-360 .icono { width: 14px; height: 14px; }
+
+/* ── SHOWROOM (/showroom/) ─────────────────────────
+   1. Banner selector: el p-hub-hero del rediseño partido en dos fotos
+      (físico y virtual). Escritorio: rótulo, H1 y bajada arriba sobre el
+      azul, y las dos mitades ocupan el resto de la primera pantalla.
+      Celular: las dos opciones una debajo de la otra. */
+.p-sr-hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
+.p-sr-hero::before { display: none; }
+.p-sr-hero-cabeza { padding-top: 20px; padding-bottom: 20px; }
+.p-nueva .p-sr-hero h1 { color: #fff; font-size: var(--fs-h1); line-height: 1.15; margin: 4px 0 8px; }
+.p-sr-hero-bajada { margin: 0; color: rgba(255, 255, 255, 0.92); font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); }
+.p-sr-opciones { flex: 1; display: grid; grid-template-columns: 1fr; }
+.p-sr-opcion { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; color: #fff; text-decoration: none; }
+.p-sr-opcion-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--sr-y-cel, 50%); transition: transform 0.5s ease; }
+.p-sr-opcion::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10, 41, 86, 0) 35%, rgba(10, 41, 86, 0.85) 100%); }
+.p-sr-opcion-texto { position: absolute; left: var(--p-gutter); right: var(--p-gutter); bottom: 18px; z-index: 1; display: grid; justify-items: start; gap: 6px; }
+.p-sr-opcion-rotulo { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-chico); color: rgba(255, 255, 255, 0.92); }
+.p-sr-opcion-rotulo .icono { width: 13px; height: 13px; }
+.p-sr-opcion strong { font-size: var(--fs-h2); line-height: 1.15; font-weight: var(--fw-accion); }
+.p-sr-opcion .p-btn { margin-top: 6px; }
+@media (hover: hover) { .p-sr-opcion:hover .p-sr-opcion-img { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .p-sr-opcion-img { transition: none; } }
+
+@media (min-width: 900px) {
+  .p-sr-hero { height: calc(100vh - var(--p-hh)); height: calc(100svh - var(--p-hh)); min-height: 600px; }
+  .p-sr-hero-cabeza { padding-top: 28px; padding-bottom: 28px; }
+  .p-sr-opciones { grid-template-columns: 1fr 1fr; }
+  .p-sr-opcion { aspect-ratio: auto; height: 100%; }
+  .p-sr-opcion-img { object-position: var(--sr-x, 50%) 50%; }
+  .p-sr-opcion + .p-sr-opcion { border-left: 2px solid var(--p-azul); }
+  .p-sr-opcion-texto { left: 40px; right: 40px; bottom: 36px; }
+}
+
+/* 2. Showroom virtual: pestañas (2 × 2 en celular, una fila en escritorio)
+      y, por modelo, el visor con los datos de la camilla al lado. */
+.p-sv { scroll-margin-top: var(--p-hh); }
+.p-sv .p-bajada { margin-bottom: 8px; }
+.p-sv-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 16px; }
+.p-sv-tab {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid var(--p-borde);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--p-azul);
+  font-family: var(--font-cuerpo);
+  font-size: var(--fs-cuerpo);
+  font-weight: var(--fw-accion);
+  cursor: pointer;
+}
+.p-sv-tab:hover { background: var(--p-pildora); }
+.p-sv-tab.is-activo { background: var(--p-azul); border-color: var(--p-azul); color: #fff; }
+.p-sv-info { display: grid; gap: 16px; margin-top: 20px; }
+.p-sv-info .p-h2 { margin-bottom: 2px; }
+.p-sv-cat { color: var(--p-texto-2); font-size: var(--fs-bajada); margin: 0 0 12px; }
+.p-sv-info-botones { display: grid; gap: 12px; align-content: start; }
+
+@media (min-width: 900px) {
+  .p-sv-tabs { display: flex; margin: 8px 0 24px; }
+  .p-sv-tab { padding: 0 22px; }
+  /* Visor a la izquierda y datos de la camilla a la derecha. */
+  .p-sv-panel:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: center; }
+  .p-sv-info { margin-top: 0; gap: 24px; }
+}

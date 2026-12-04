@@ -963,7 +963,8 @@ document.querySelectorAll('[data-galeria-clientes]').forEach(seccion => {
   };
 
   const hash = window.location.hash;
-  if (hash && redirects[hash]) {
+  // Solo en la home: en /showroom/ #premium y #ginecologica son pestañas del visor.
+  if (location.pathname === '/' && hash && redirects[hash]) {
     window.location.replace(redirects[hash]);
   }
 })();

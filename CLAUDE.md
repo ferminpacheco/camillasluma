@@ -24,8 +24,9 @@ LEÉLO antes de ejecutar cualquier fase. Seguí el orden de la sección 12
 - Todo en VOSEO. Sin "Contáctanos" / "Completá" mezclados.
 - Medidas: ante una diferencia, manda la tabla "Catálogo y specs · FUENTE ÚNICA de medidas"
   de Tarsán (cliente LUMA), no los manuales del fabricante.
-- Luz LED de la base: Premium y Gold = blanca cálida (nunca azul). One = azul.
-  Confirmado por Marcelo, 02/12/2026.
+- Luz LED de la base: Premium y Gold = blanca cálida (nunca azul).
+  One y Ginecológica = azul. Confirmado por Marcelo (02/12/2026; Ginecológica
+  confirmada por LUMA el 04/12/2026).
   Las Premium anteriores venían con luz azul: las fotos REALES de clientes y
   exposiciones quedan como están (no se recolorean). La regla aplica a fotos
   de producto/renders y a los textos.

@@ -1,0 +1,35 @@
+{#
+  VISOR 360° — la camilla gira arrastrando con el dedo o el mouse.
+  Son 36 fotos (una cada 10°) de _data/visor360.js, en dos tamaños: 1600 px
+  (escritorio) y 960 px (celular, con <picture>). La primera tiene carga
+  diferida; propuesta.js pide las otras 35 recién cuando el visor se acerca
+  a la pantalla, en el mismo tamaño que eligió el navegador.
+
+  Uso:
+    {% set v360Clave = "premium" %}      ← clave de _data/visor360.js
+    {% include "components/p-visor360.njk" %}
+  Sin entrada para esa clave, no dibuja nada. Sin JS queda la foto fija.
+#}
+{% set _v = visor360[v360Clave] %}
+{% if _v %}
+{% set _ini = ("00" + _v.inicio) | string %}
+{% set _ini = _ini.slice(-3) %}
+<div class="p-360{% if _v.x == '16:9' %} p-360--entera{% endif %}" data-p-360 data-dir="{{ _v.dir }}" data-v="{{ _v.v }}" data-cuadros="{{ visor360.cuadros }}" data-inicio="{{ _v.inicio }}" data-modelo="{{ v360Clave }}"{% if _v.x != '16:9' and _v.x != '50%' %} style="--v360-x: {{ _v.x }};"{% endif %}>
+  <div class="p-360-escena" data-p-360-escena role="slider" tabindex="0"
+       aria-label="Vista 360° de la {{ _v.nombre }}. Arrastrá o usá las flechas del teclado para girarla."
+       aria-valuemin="0" aria-valuemax="350" aria-valuenow="{{ _v.inicio }}" aria-valuetext="{{ _v.inicio }} grados">
+    {# Celular (hasta 899 px): siempre la de 960, aunque la pantalla sea 3x:
+       en el recorte 4:3 rinde ~1,8 píxeles por punto y pesa la mitad. #}
+    <picture>
+      <source media="(max-width: 899px)" srcset="{{ _v.dir }}{{ _ini }}-960.webp?v={{ _v.v }}" width="960" height="540">
+      <img src="{{ _v.dir }}{{ _ini }}.webp?v={{ _v.v }}" alt="{{ _v.alt }}" width="1600" height="900" loading="lazy" decoding="async" draggable="false" data-p-360-img>
+    </picture>
+    <span class="p-360-pista" data-p-360-pista>{% icono "giro-360" %} Arrastrá para girarla</span>
+    <span class="p-360-carga" data-p-360-carga aria-hidden="true"></span>
+  </div>
+  <div class="p-360-barra">
+    <button type="button" class="p-360-girar" data-p-360-girar aria-pressed="false">{% icono "giro-360" %} <span data-p-360-girar-texto>Girar sola</span></button>
+    <span class="p-360-nota">Imagen 3D de referencia. Prevalece el producto real.</span>
+  </div>
+</div>
+{% endif %}

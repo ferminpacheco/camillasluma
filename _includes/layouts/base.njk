@@ -183,9 +183,12 @@
         "isPartOf": {
           "@id": "{{ site.url }}/#website"
         },
-        "about": {
+        "about": {% if schemaAbout %}[
+          { "@id": "{{ site.url }}/#organization" }{% for a in schemaAbout %},
+          { "@id": "{{ a }}" }{% endfor %}
+        ]{% else %}{
           "@id": "{{ site.url }}/#organization"
-        },
+        }{% endif %},
         "primaryImageOfPage": {
           "@id": "{{ site.url }}{{ ogImagenFinal }}#imagen"
         },

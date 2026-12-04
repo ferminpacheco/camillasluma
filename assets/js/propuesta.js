@@ -568,5 +568,227 @@
     boton.addEventListener('click', function () { if (!esc.matches) poner(col.classList.contains('is-cerrado')); });
   });
 
+  /* ── Medición: eventos propios del sitio por dataLayer (GTM) ───────
+     GTM los toma con un activador de «Evento personalizado» y los manda a
+     GA4. NO se mandan por acá whatsapp_click ni visita_showroom_click:
+     esos dos ya los dispara GTM con sus activadores de clic (wa.me y
+     #showrooms) y se contarían doble. En staging no hay GTM: el push queda
+     en el arreglo y no sale a ningún lado. */
+  function medir(evento, datos) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      var e = { event: evento };
+      for (var k in datos) if (Object.prototype.hasOwnProperty.call(datos, k)) e[k] = datos[k];
+      window.dataLayer.push(e);
+    } catch (err) {}
+  }
+  // Links con data-evento="nombre" (+ data-ubicacion, data-modelo).
+  document.querySelectorAll('[data-evento]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var d = { ubicacion: a.dataset.ubicacion || '' };
+      if (a.dataset.modelo) d.modelo = a.dataset.modelo;
+      medir(a.dataset.evento, d);
+    });
+  });
+
+  /* ── Visor 360° ───────────────────────────────────────────────
+     [data-p-360]: 36 fotos (una cada 10°) en data-dir, en 1600 px o 960 px
+     (el mismo tamaño que eligió el navegador para la primera: 960 en
+     celular). Se piden recién cuando el visor se acerca a la pantalla, y
+     solo el de la pestaña visible (un panel [hidden] no se cruza con la
+     pantalla). Primero 12 cuadros (uno cada 30°) para poder girar enseguida;
+     después el resto. Mientras falta un cuadro se muestra el más cercano
+     que ya bajó. Girar = arrastrar a los costados (dedo o mouse), flechas
+     del teclado o «Girar sola». La primera vez que se ve entera da una
+     vuelta de muestra (no con «reducir movimiento»). Sin JS queda la foto
+     fija. Medición: visor360_giro una vez por modelo y por visita. */
+  var visores360 = [];
+  document.querySelectorAll('[data-p-360]').forEach(function (caja) {
+    var escena = caja.querySelector('[data-p-360-escena]');
+    var img = caja.querySelector('[data-p-360-img]');
+    var boton = caja.querySelector('[data-p-360-girar]');
+    var botonTexto = caja.querySelector('[data-p-360-girar-texto]');
+    if (!escena || !img) return;
+    var N = Number(caja.dataset.cuadros) || 36;
+    var paso = 360 / N;
+    var dir = caja.dataset.dir;
+    var ver = caja.dataset.v ? '?v=' + caja.dataset.v : '';
+    var modelo = caja.dataset.modelo || '';
+    var i = Math.round((Number(caja.dataset.inicio) || 0) / paso) % N;
+    var fotos = null, cargadas = 0, lista = false;
+    var reloj = null, agarre = null, yaMostro = false, pendiente = false;
+
+    // Tamaño: el que ya eligió el navegador para la primera foto (960 en
+    // celular, por el <picture>). Si todavía no la eligió, por el ancho.
+    function sufijo() {
+      if (img.currentSrc) return /-960\.webp/.test(img.currentSrc) ? '-960' : '';
+      return window.matchMedia('(max-width: 899px)').matches ? '-960' : '';
+    }
+    function ruta(k, suf) { return dir + ('00' + Math.round(k * paso)).slice(-3) + suf + '.webp' + ver; }
+
+    function pintar(k) {
+      k = ((k % N) + N) % N;
+      i = k;
+      if (fotos) {
+        // El cuadro pedido o, si todavía no bajó, el más cercano que ya está.
+        for (var d = 0; d <= N / 2; d++) {
+          var a = fotos[(k + d) % N], b = fotos[(k - d + N) % N];
+          if (a.pLista) { img.src = a.src; break; }
+          if (b.pLista) { img.src = b.src; break; }
+        }
+      }
+      escena.setAttribute('aria-valuenow', Math.round(i * paso));
+      escena.setAttribute('aria-valuetext', Math.round(i * paso) + ' grados');
+    }
+
+    function cargar() {
+      if (fotos) return;
+      var suf = sufijo();
+      fotos = [];
+      caja.classList.add('is-cargando');
+      // Desde acá manda el src que pone pintar(). Antes de sacar el srcset se
+      // fija el src en el mismo tamaño, así el celular no baja la de 1600.
+      img.src = ruta(i, suf);
+      var fuente = img.parentNode && img.parentNode.querySelector('source');
+      if (fuente) fuente.parentNode.removeChild(fuente);
+      img.removeAttribute('srcset');
+      img.decoding = 'sync';          // cambiar ya decodificada: sin parpadeo
+      function una(f, ok) {
+        f.pLista = ok;
+        cargadas++;
+        caja.style.setProperty('--p-360-avance', (cargadas / N).toFixed(3));
+        if (cargadas === N) {
+          lista = true;
+          caja.classList.remove('is-cargando');
+          if (pendiente) { pendiente = false; muestra(); }
+        }
+      }
+      for (var k = 0; k < N; k++) fotos.push(new Image());
+      // Orden: cada 30° primero, después el resto.
+      var orden = [];
+      for (var r = 0; r < 3; r++) for (var k2 = r; k2 < N; k2 += 3) orden.push(k2);
+      orden.forEach(function (k) {
+        var f = fotos[k];
+        f.onload = function () {
+          if (f.decode) f.decode().then(function () { una(f, true); }, function () { una(f, true); });
+          else una(f, true);
+        };
+        f.onerror = function () { una(f, false); };
+        f.src = ruta(k, suf);
+      });
+    }
+
+    function parar() {
+      if (reloj) { clearInterval(reloj); reloj = null; }
+      if (boton) boton.setAttribute('aria-pressed', 'false');
+      if (botonTexto) botonTexto.textContent = 'Girar sola';
+    }
+    function girar(vueltas) {
+      parar();
+      var quedan = vueltas ? vueltas * N : Infinity;
+      reloj = setInterval(function () {
+        pintar(i + 1);
+        if (--quedan <= 0) parar();
+      }, 1000 / 12);
+      if (!vueltas && boton) { boton.setAttribute('aria-pressed', 'true'); if (botonTexto) botonTexto.textContent = 'Pausar'; }
+    }
+    // Vuelta de muestra: una sola vez, con las 36 fotos ya bajadas.
+    function muestra() {
+      if (yaMostro || sinMovimiento || caja.closest('[hidden]')) return;
+      if (!lista) { pendiente = true; return; }
+      yaMostro = true;
+      girar(1);
+    }
+    // La persona lo usó (arrastre, teclado o botón): una vez por modelo y
+    // por visita, aunque el mismo modelo esté en dos visores de la página.
+    function usado() {
+      caja.classList.add('is-usado');
+      yaMostro = true; pendiente = false;
+      if (caja.dataset.pMedido) return;
+      caja.dataset.pMedido = '1';
+      var clave = 'luma_v360_' + modelo;
+      try { if (sessionStorage.getItem(clave)) return; sessionStorage.setItem(clave, '1'); } catch (e) {}
+      medir('visor360_giro', { modelo: modelo });
+    }
+
+    escena.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      cargar(); parar(); usado();
+      agarre = { id: e.pointerId, x: e.clientX, i: i };
+      escena.classList.add('is-agarrada');
+      try { escena.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    escena.addEventListener('pointermove', function (e) {
+      if (!agarre || e.pointerId !== agarre.id) return;
+      // Un ancho de la escena ≈ una vuelta menos un sexto.
+      var px = Math.max(6, escena.clientWidth / N * 1.2);
+      var k = agarre.i - Math.round((e.clientX - agarre.x) / px);
+      if (((k % N) + N) % N !== i) pintar(k);
+    });
+    function soltar() { agarre = null; escena.classList.remove('is-agarrada'); }
+    escena.addEventListener('pointerup', soltar);
+    escena.addEventListener('pointercancel', soltar);
+    escena.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    escena.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      cargar(); parar(); usado();
+      pintar(i + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    if (boton) boton.addEventListener('click', function () {
+      cargar(); usado();
+      if (reloj) parar(); else girar(0);
+    });
+
+    if ('IntersectionObserver' in window) {
+      // A 150 px de entrar en pantalla: bajar las fotos (no antes: en /showroom/
+      // el visor queda justo debajo del banner). Entera a la vista: vuelta de muestra.
+      new IntersectionObserver(function (e, obs) {
+        if (e[0].isIntersecting) { cargar(); obs.disconnect(); }
+      }, { rootMargin: '0px 0px 150px 0px' }).observe(caja);
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) muestra(); else if (reloj && !(boton && boton.matches('[aria-pressed="true"]'))) parar();
+      }, { threshold: 0.6 }).observe(escena);
+    } else {
+      cargar();
+    }
+    visores360.push({ caja: caja, parar: parar });
+  });
+
+  /* ── Showroom: pestañas de modelos del visor ─────────────────────
+     /showroom/#gold abre esa camilla y baja hasta el visor (links desde las
+     fichas o los anuncios). Ojo: main.js redirige #premium y #ginecologica
+     a las fichas, pero solo en la home. */
+  document.querySelectorAll('[data-p-sv]').forEach(function (sv) {
+    var tabs = [].slice.call(sv.querySelectorAll('[data-p-sv-tab]'));
+    var paneles = [].slice.call(sv.querySelectorAll('[data-p-sv-panel]'));
+    function elegir(clave, foco) {
+      tabs.forEach(function (t) {
+        var on = t.dataset.pSvTab === clave;
+        t.classList.toggle('is-activo', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (on && foco) t.focus();
+      });
+      visores360.forEach(function (v) { v.parar(); });
+      paneles.forEach(function (p) { p.hidden = p.dataset.pSvPanel !== clave; });
+      try { history.replaceState(null, '', '#' + clave); } catch (e) {}
+    }
+    tabs.forEach(function (t, n) {
+      t.addEventListener('click', function () { elegir(t.dataset.pSvTab); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        var m = (n + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        elegir(tabs[m].dataset.pSvTab, true);
+      });
+    });
+    var pedido = (location.hash || '').slice(1);
+    if (pedido && tabs.some(function (t) { return t.dataset.pSvTab === pedido; })) {
+      elegir(pedido);
+      sv.scrollIntoView({ block: 'start' });
+    }
+  });
+
   window.__pSinMovimiento = sinMovimiento;
 })();

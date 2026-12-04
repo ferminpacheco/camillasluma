@@ -1,0 +1,110 @@
+---
+layout: hub.njk
+# Showroom: físico (Palermo y Belgrano, bloque-showroom.njk) y virtual 360°
+# (las 4 camillas, _data/visor360.js). Los textos de cada camilla salen de
+# _data/fichas.js.
+bodyClass: "p-nueva p-sr-pagina"
+title: "Showroom LUMA: camillas eléctricas en Palermo, Belgrano y 360°"
+description: "Probá las camillas eléctricas LUMA con turno en nuestros showrooms de Palermo y Belgrano, o girá la Premium, Gold, One y Ginecológica en 360° desde donde estés."
+canonical: "https://camillasluma.com/showroom/"
+waMensaje: "Hola! Vi el showroom de LUMA en la web y quiero más información."
+schemaWebPage: true
+# El WebPage apunta a los dos showrooms (LocalBusiness de /nosotros/) sin
+# repetirlos.
+schemaAbout:
+  - "https://camillasluma.com/#showroom-palermo"
+  - "https://camillasluma.com/#showroom-belgrano"
+schemaHub:
+  items:
+    - name: "LUMA Premium"
+      url: "/camillas-electricas/premium/"
+    - name: "LUMA Gold"
+      url: "/camillas-electricas/luma-gold/"
+    - name: "LUMA One"
+      url: "/camillas-electricas/one/"
+    - name: "LUMA Ginecológica"
+      url: "/camillas-electricas/ginecologica/"
+---
+{% from "components/p-macros.njk" import pimg with context %}
+
+{# ── 1. BANNER SELECTOR ── el p-hub-hero del rediseño, partido en dos fotos.
+   Las dos opciones bajan dentro de la misma página. #}
+<section class="p-hub-hero p-sr-hero" data-p-wa-tapa>
+  <div class="p-sr-hero-cabeza p-contenedor">
+    {% set migasOcultas = true %}
+    {% include "components/breadcrumbs.njk" %}
+    {% set migasOcultas = false %}
+    <p class="p-rotulo p-rotulo--claro">Showroom LUMA</p>
+    <h1>Conocé las camillas LUMA en persona o en 360°</h1>
+    <p class="p-sr-hero-bajada">Vení con turno a Palermo o Belgrano, o girá los 4 modelos desde donde estés.</p>
+  </div>
+  <div class="p-sr-opciones">
+    {# Físico: la misma foto del bloque de showrooms (Premium con luz cálida y
+       One), con su versión de celular, como en bloque-showroom.njk. #}
+    <a href="#showrooms" class="p-sr-opcion" style="--sr-x: 55%; --sr-y-cel: 72%;" data-evento="showroom_fisico_click" data-ubicacion="banner">
+      <picture>
+        <source media="(max-width: 899px)" srcset="{{ '/images/showroom-one-cel.webp' | asset }}" width="1000" height="1043">
+        {{ pimg("/images/banner-home-one-premium.webp", "Camillas eléctricas LUMA One y LUMA Premium en un consultorio", "(max-width: 899px) 100vw, 50vw", "p-sr-opcion-img", "alta") }}
+      </picture>
+      <span class="p-sr-opcion-texto">
+        <span class="p-sr-opcion-rotulo">{% icono "map-marker-alt" %} Palermo y Belgrano · Con turno</span>
+        <strong>Showroom físico</strong>
+        <span class="p-btn p-btn--blanco">Ver los showrooms</span>
+      </span>
+    </a>
+    <a href="#showroom-virtual" class="p-sr-opcion" data-evento="showroom_virtual_click" data-ubicacion="banner">
+      {# Virtual: el cuadro de inicio de la Premium en el consultorio de mármol,
+         con la misma URL que usa el visor (se baja una sola vez). #}
+      {% set _vp = visor360.premium %}
+      <picture>
+        <source media="(max-width: 899px)" srcset="{{ _vp.dir }}030-960.webp?v={{ _vp.v }}" width="960" height="540">
+        <img class="p-sr-opcion-img" src="{{ _vp.dir }}030.webp?v={{ _vp.v }}" alt="Camilla eléctrica LUMA Premium en el showroom virtual 360°" width="1600" height="900" loading="eager" decoding="async">
+      </picture>
+      <span class="p-sr-opcion-texto">
+        <span class="p-sr-opcion-rotulo">{% icono "giro-360" %} Premium, Gold, One y Ginecológica</span>
+        <strong>Showroom virtual 360°</strong>
+        <span class="p-btn p-btn--blanco">Girar las camillas</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+{# ── 2. SHOWROOM VIRTUAL ── pestañas (2 × 2 en celular) y un visor por modelo. #}
+<section class="p-seccion p-sv" id="showroom-virtual" data-p-sv aria-labelledby="p-sv-titulo">
+  <div class="p-contenedor">
+    <p class="p-rotulo">Showroom virtual 360°</p>
+    <h2 class="p-h2" id="p-sv-titulo">Girá cada camilla desde todos los ángulos</h2>
+    <p class="p-bajada">Elegí un modelo y arrastralo con el dedo o con el mouse.</p>
+    <div class="p-sv-tabs" role="tablist" aria-label="Modelos de camillas">
+      {% for clave in visor360.orden %}
+      <button type="button" class="p-sv-tab{% if loop.first %} is-activo{% endif %}" role="tab" id="p-sv-tab-{{ clave }}" aria-controls="p-sv-panel-{{ clave }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-p-sv-tab="{{ clave }}">{{ visor360[clave].nombre | replace("LUMA ", "") }}</button>
+      {% endfor %}
+    </div>
+    {% for clave in visor360.orden %}
+    {% set f = fichas[clave] %}
+    <div class="p-sv-panel" role="tabpanel" id="p-sv-panel-{{ clave }}" aria-labelledby="p-sv-tab-{{ clave }}" data-p-sv-panel="{{ clave }}"{% if not loop.first %} hidden{% endif %}>
+      {% set v360Clave = clave %}
+      {% include "components/p-visor360.njk" %}
+      <div class="p-sv-info">
+        <div class="p-sv-info-texto">
+          <h3 class="p-h2">{{ f.name }}</h3>
+          <p class="p-sv-cat">{{ f.cat }}</p>
+          <ul class="p-ficha-beneficios">
+            {% for b in f.beneficios %}
+            <li><span class="p-ficha-beneficio-icono">{% icono b.icon %}</span>{{ b.t }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="p-sv-info-botones">
+          <a href="{{ ('Hola! Vi la Camilla ' + f.name + ' en el showroom virtual y quiero más información.') | waLink }}" class="p-btn p-btn--azul p-btn--ancho" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
+          <a href="{{ f.url or ('/camillas-electricas/' + ('luma-gold' if clave == 'gold' else clave) + '/') }}" class="p-btn p-btn--borde p-btn--ancho">Ver la ficha completa</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{# ── 3. SHOWROOM FÍSICO ── el bloque único (id="showrooms"). En esta página
+   «Agendá tu visita» abre WhatsApp directo, como en Nosotros. #}
+{% include "components/bloque-showroom.njk" %}
