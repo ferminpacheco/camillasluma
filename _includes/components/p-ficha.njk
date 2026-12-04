@@ -209,8 +209,10 @@
     </div>
   </section>
 
-  {# ── 6b. VER MÁS ── lo que se acortó de la ficha anterior, en desplegables
-     cerrados (sin perder información). #}
+  {# ── 6b. VER MÁS ── desde el 04/12 solo «Cuidado y mantenimiento» (One y
+     Ginecológica): «Para quién es», «Tratamientos», «Características» y
+     «¿Por qué LUMA?» se borraron porque repetían las tarjetas (lo que no
+     estaba en ninguna tarjeta pasó a la que corresponde, en _data/fichas.js). #}
   {% if f.verMas and f.verMas.length %}
   <section class="p-seccion p-seccion--pegada">
     <div class="p-contenedor">
@@ -254,7 +256,7 @@
           <li><strong>{{ n.big }}</strong><span>{{ n.small }}</span></li>
           {% endfor %}
         </ul>
-        <p class="p-numeros-nota">{{ f.numerosNota }}</p>
+        {% if f.numerosNota %}<p class="p-numeros-nota">{{ f.numerosNota }}</p>{% endif %}
       </div>
     </div>
   </section>
@@ -269,8 +271,6 @@
   {# ── REELS DE INSTAGRAM ── los de `instagram_reels` del front matter de cada
      página. Con la lista vacía (Gold, hasta que pasen los suyos) no sale. #}
   {% if instagram_reels and instagram_reels.length %}
-  {% set reelsTitulo = "La " + (f.reelsNombre or f.name) + " en acción" %}
-  {% set reelsBajada = f.reelsBajada or "Mirá la camilla funcionando en consultorios reales, en nuestro Instagram." %}
   {% set reelsFullBleed = f.codigo == "premium" %}
   {% include "components/bloque-reels.njk" %}
   {% endif %}

@@ -1145,7 +1145,8 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
 .p-numeros-grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 
 .p-numeros-grilla li {
-  background: var(--p-gris);
+  /* Tarjetas en el azul de marca con texto blanco (04/12). */
+  background: var(--p-azul);
   border-radius: 12px;
   padding: 12px 6px;
   text-align: center;
@@ -1153,8 +1154,8 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
   gap: 2px;
 }
 
-.p-numeros-grilla strong { color: var(--p-azul); font-size: var(--fs-h3); font-weight: var(--fw-accion); line-height: 1.2; }
-.p-numeros-grilla span { font-size: var(--fs-chico); line-height: 1.3; color: var(--p-texto-2); }
+.p-numeros-grilla strong { color: #fff; font-size: var(--fs-h3); font-weight: var(--fw-accion); line-height: 1.2; }
+.p-numeros-grilla span { font-size: var(--fs-chico); line-height: 1.3; color: rgba(255, 255, 255, 0.78); }
 .p-numeros-nota { font-size: var(--fs-chico); color: var(--p-texto-2); margin: 12px 0 0; line-height: var(--lh-cuerpo); }
 
 /* En celular el título va arriba de la foto. */

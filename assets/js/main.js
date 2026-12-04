@@ -763,7 +763,26 @@ document.querySelectorAll('[data-reels-carousel]').forEach(carousel => {
 
 /* Los reels ya no usan embed.js: cada tarjeta es un <iframe> de
    instagram.com/.../embed/ recortado por CSS, con loading="lazy" nativo.
-   Eso saca ~150 kB de JS de terceros de la pagina. */
+   Eso saca ~150 kB de JS de terceros de la pagina.
+
+   Reproducir (04/12): el iframe muestra la portada con el botón de play
+   antes de que su JS cargue, y un toque en ese momento no reproduce (abre
+   Instagram o no hace nada, según el navegador). Cada tarjeta tiene una tapa
+   que abre el reel en Instagram; cuando el reproductor de ese iframe avisa
+   «MOUNTED» por postMessage, la tapa se saca y el toque reproduce ahí. */
+if (document.querySelector('[data-reel-tapa]')) {
+  window.addEventListener('message', e => {
+    if (!/^https:\/\/(www\.)?instagram\.com$/.test(e.origin)) return;
+    let tipo = '';
+    try { tipo = (typeof e.data === 'string' ? JSON.parse(e.data) : e.data).type; } catch (err) { return; }
+    if (tipo !== 'MOUNTED') return;
+    document.querySelectorAll('.reel-frame').forEach(fr => {
+      if (fr.contentWindow !== e.source) return;
+      const marco = fr.closest('.reel-marco');
+      if (marco && marco.querySelector('[data-reel-tapa]')) marco.classList.add('is-listo');
+    });
+  });
+}
 
 /* ── GALERÍA DE CLIENTES (cinta continua) ──────
    Markup: _includes/components/galeria-clientes.njk
