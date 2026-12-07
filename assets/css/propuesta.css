@@ -1861,6 +1861,11 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
      está a 10 px del borde de la pantalla). */
   .p-banner--render .p-banner-info { padding-left: 30px; padding-right: 30px; }
 }
+/* Celulares angostos (360 px): un poco menos de aire para que las bajadas
+   («…con silla y carrito auxiliar») entren en 2 líneas. */
+@media (max-width: 370px) {
+  .p-banner--render .p-banner-info { padding-left: 24px; padding-right: 24px; gap: 8px; }
+}
 
 @media (min-width: 900px) {
   .p-banner-vidrio { display: none; }
