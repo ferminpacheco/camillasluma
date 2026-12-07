@@ -634,6 +634,7 @@
     if (!escena || !img) return;
     var N = Number(caja.dataset.cuadros) || 36;
     var paso = 360 / N;
+    var VUELTA_MS = 9000; // «Girar sola» y vuelta de muestra: 9 s por vuelta
     var dir = caja.dataset.dir;
     var ver = caja.dataset.v ? '?v=' + caja.dataset.v : '';
     var modelo = caja.dataset.modelo || '';
@@ -709,10 +710,12 @@
     function girar(vueltas) {
       parar();
       var quedan = vueltas ? vueltas * N : Infinity;
+      // Una vuelta completa en VUELTA_MS (07/12: antes era 3 s, 12 cuadros
+      // por segundo, y se veía demasiado rápido).
       reloj = setInterval(function () {
         pintar(i + 1);
         if (--quedan <= 0) parar();
-      }, 1000 / 12);
+      }, VUELTA_MS / N);
       if (!vueltas && boton) { boton.setAttribute('aria-pressed', 'true'); if (botonTexto) botonTexto.textContent = 'Pausar'; }
     }
     // Vuelta de muestra: una sola vez, con las 36 fotos ya bajadas.
