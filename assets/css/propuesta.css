@@ -1798,9 +1798,8 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
    recorte queda adentro. Header arriba con un degradé, y abajo una tarjeta
    de vidrio (.p-banner-vidrio) detrás de «Nuestros modelos», las pestañas,
    el nombre y el botón.
-   Escritorio: la foto 16:9 ocupa el alto libre debajo del header sin
-   recortar la camilla; si sobra ancho, los costados se completan con la
-   foto del visor desenfocada (--fondo) y el borde de la foto se funde. */
+   Escritorio: la foto ancha (3456 × 1440) a todo el ancho debajo del
+   header, sin relleno desenfocado. */
 .p-banner--render { container-type: size; background: #0A2956; }
 .p-banner--render .p-banner-luz { display: none; }
 .p-banner--render .p-banner-escena,
@@ -1869,32 +1868,25 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 
 @media (min-width: 900px) {
   .p-banner-vidrio { display: none; }
-  /* Fondo: la foto del visor, desenfocada, cubriendo todo (solo se ve en
-     los costados que la foto nítida no llega a cubrir). */
-  .p-banner--render .p-banner-recorte::before {
-    content: "";
-    position: absolute;
-    inset: -60px;
-    background: var(--fondo) center / cover no-repeat;
-    filter: blur(36px) brightness(0.92);
-  }
-  /* Alto libre debajo del header; si la pantalla es angosta, manda el ancho
-     (la camilla ocupa ~la mitad del ancho de la foto). */
+  /* Foto ancha (2,4 : 1) a todo el ancho, debajo del header: cubre el
+     alto libre y recorta solo costados (consultorio); en pantallas más
+     anchas que 2,4 : 1 recorta arriba y abajo por igual. Arriba se funde
+     con el azul del header. */
   .p-banner--render .p-banner-lienzo {
-    --lh: min(100cqh - var(--p-hh), 100cqw);
+    --lh: max(100cqh - var(--p-hh), 100cqw / 2.4);
     height: var(--lh);
-    width: calc(var(--lh) * 16 / 9);
-    left: calc((100cqw - var(--lh) * 16 / 9) / 2);
+    width: calc(var(--lh) * 2.4);
+    /* Corrida 3 % a la izquierda: la camilla queda en el aire que dejan
+       el nombre (abajo a la izquierda) y «Nuestros modelos» (derecha);
+       sin dejar nunca un hueco a la derecha en pantallas muy anchas. */
+    left: max(100cqw - var(--lh) * 2.4, (100cqw - var(--lh) * 2.4) / 2 - 3cqw);
     top: calc(var(--p-hh) + (100cqh - var(--p-hh) - var(--lh)) / 2);
   }
   .p-banner--render .p-banner-foto {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
-    mask-composite: intersect;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
   }
-  /* Degradé: arriba (header), abajo a la izquierda (nombre y botones) y a
-     la derecha (pestañas). El centro, donde está la camilla, queda limpio. */
+  /* Degradé abajo (nombre y botones). La camilla queda limpia. */
   .p-banner--render .p-banner-recorte::after {
     content: "";
     position: absolute;
@@ -1902,16 +1894,14 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
     z-index: 2;
     pointer-events: none;
     background:
-      linear-gradient(to bottom, rgba(6, 27, 58, 0.55) 0, rgba(6, 27, 58, 0) 120px),
-      linear-gradient(to top, rgba(6, 27, 58, 0.78) 0, rgba(6, 27, 58, 0.35) 22%, rgba(6, 27, 58, 0) 42%),
-      linear-gradient(to left, rgba(6, 27, 58, 0.6) 0, rgba(6, 27, 58, 0) 30%);
+      linear-gradient(to top, rgba(6, 27, 58, 0.78) 0, rgba(6, 27, 58, 0.35) 22%, rgba(6, 27, 58, 0) 42%);
   }
   /* «Nuestros modelos» (07/12): tarjeta de vidrio, como las etiquetas de
      los puntos, con letra más grande para que se lea sobre el mármol. */
   .p-banner--render .p-banner-modelos {
     position: absolute;
     z-index: 5;
-    right: max(var(--p-gutter), calc((100vw - var(--p-ancho)) / 2));
+    right: max(32px, calc((100vw - 1640px) / 2));
     top: 50%;
     transform: translateY(-50%);
     display: flex;
