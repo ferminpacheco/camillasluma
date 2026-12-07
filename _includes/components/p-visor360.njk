@@ -14,7 +14,7 @@
 {% if _v %}
 {% set _ini = ("00" + _v.inicio) | string %}
 {% set _ini = _ini.slice(-3) %}
-<div class="p-360{% if _v.x == '16:9' %} p-360--entera{% endif %}" data-p-360 data-dir="{{ _v.dir }}" data-v="{{ _v.v }}" data-cuadros="{{ visor360.cuadros }}" data-inicio="{{ _v.inicio }}" data-modelo="{{ v360Clave }}"{% if _v.x != '16:9' and _v.x != '50%' %} style="--v360-x: {{ _v.x }};"{% endif %}>
+<div class="p-360" data-p-360 data-dir="{{ _v.dir }}" data-v="{{ _v.v }}" data-cuadros="{{ visor360.cuadros }}" data-inicio="{{ _v.inicio }}" data-modelo="{{ v360Clave }}" style="--v360-x: {{ _v.x }};">
   <div class="p-360-escena" data-p-360-escena role="slider" tabindex="0"
        aria-label="Vista 360° de la {{ _v.nombre }}. Arrastrá o usá las flechas del teclado para girarla."
        aria-valuemin="0" aria-valuemax="350" aria-valuenow="{{ _v.inicio }}" aria-valuetext="{{ _v.inicio }} grados">

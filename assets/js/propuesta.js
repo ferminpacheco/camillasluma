@@ -332,8 +332,20 @@
       bIr(i);
     }
 
+    /* Render de mármol (bannerRender): las fotos de los modelos que no se
+       ven arrancan sin src (data-src / data-srcset) y se piden después del
+       load, o antes si la persona elige ese modelo. */
+    function bCargar(s) {
+      s.querySelectorAll('source[data-srcset]').forEach(function (f) { f.srcset = f.dataset.srcset; f.removeAttribute('data-srcset'); });
+      s.querySelectorAll('img[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+    }
+    function bCargarTodas() { bslides.forEach(bCargar); }
+    if (document.readyState === 'complete') setTimeout(bCargarTodas, 200);
+    else window.addEventListener('load', function () { setTimeout(bCargarTodas, 200); });
+
     function bIr(i) {
       bActual = (i + bslides.length) % bslides.length;
+      bCargar(bslides[bActual]);
       bslides.forEach(function (s, k) {
         var on = k === bActual;
         s.classList.toggle('is-activa', on);
@@ -374,12 +386,23 @@
       banner.style.setProperty('--info-h', alto + 'px');
       banner.style.setProperty('--tabs-h', (tabsCaja ? tabsCaja.offsetHeight : 40) + 'px');
       banner.style.setProperty('--cam-h', '9999px');
+      banner.style.setProperty('--cam-mt', '0px');
       banner.classList.add('is-medido');
       var escena = banner.querySelector('.p-banner-slide.is-activa .p-banner-escena') || banner.querySelector('.p-banner-escena');
       if (!titCaja || !escena) return;
-      // Debajo de la camilla van el reflejo y la plataforma: 70 px de aire.
-      var libre = titCaja.getBoundingClientRect().top - escena.getBoundingClientRect().top - 70;
+      // Debajo de la camilla van el reflejo y la plataforma: 70 px de aire
+      // (con el render de mármol no hay reflejo: 16 px).
+      var aire = banner.classList.contains('p-banner--render') ? 16 : 70;
+      var libre = titCaja.getBoundingClientRect().top - escena.getBoundingClientRect().top - aire;
       banner.style.setProperty('--cam-h', Math.max(110, Math.round(libre)) + 'px');
+      // Render: la tarjeta 4:3 queda centrada en el alto que sobra entre el
+      // header y «Nuestros modelos:» (si no, en pantallas altas quedaba un
+      // hueco azul grande abajo).
+      if (aire === 16) {
+        var cuadro = escena.querySelector('.p-banner-cuadro');
+        var altoCuadro = cuadro ? Math.min(libre, cuadro.offsetWidth * 3 / 4) : 0;
+        banner.style.setProperty('--cam-mt', Math.max(0, Math.round((libre - altoCuadro) / 2)) + 'px');
+      }
     }
     bMedir();
     window.addEventListener('resize', bMedir);
@@ -408,7 +431,7 @@
     var arrastre = null;
     var toqueTimer = 0;
 
-    function camillaActual() { return bslides[bActual].querySelector('.p-banner-camilla'); }
+    function camillaActual() { return bslides[bActual].querySelector('.p-banner-camilla, .p-banner-cuadro'); }
     function mover(el, dx, animar) {
       if (!el) return;
       el.style.transition = animar && !sinMovimiento ? 'transform 260ms cubic-bezier(0.23, 1, 0.32, 1)' : 'none';

@@ -14,12 +14,14 @@
    La clave es el `codigo` de _data/fichas.js. Lo usan:
      - components/p-visor360.njk (el visor)
      - components/p-ficha.njk (botón «Ver en 360°» y sección #vista-360)
+     - components/p-banner-modelos.njk (cuadro fijo `inicio` de cada modelo)
      - showroom/index.njk (las 4 juntas, con pestañas)
    Una camilla sin entrada acá no muestra el bloque.
 
    `inicio`: ángulo de la primera foto que se ve (antes de girar).
-   `x`: encuadre de celular (object-position horizontal del recorte 4:3), o
-   "16:9" si ese modelo va con la foto entera también en celular.
+   `x`: encuadre de celular del visor (object-position horizontal del
+   recorte 4:3). `xBanner`: el de la tarjeta 4:3 del banner de la categoría
+   (cuadro `inicio`). Los dos salen de `npm run visor360`.
    `v`: huella de las 72 fotos del modelo. Va en la URL de cada cuadro
    (?v=…) para que, si se reemplazan, nadie vea las viejas de la caché de un
    año del servidor.
@@ -65,7 +67,8 @@ for (const [clave, m] of Object.entries(modelos)) {
     ...m,
     dir: `/images/360/${clave}/`,
     inicio: 30,
-    x: encuadre[clave] || "50%",
+    x: (encuadre[clave] && encuadre[clave].visor && encuadre[clave].visor.x) || "50%",
+    xBanner: (encuadre[clave] && encuadre[clave].banner && encuadre[clave].banner.x) || "50%",
     v: huella(clave),
   };
 }

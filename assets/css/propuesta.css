@@ -1783,6 +1783,57 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   .p-banner-tab.is-activa::after { width: 36px; }
 }
 
+/* ── 1b. Banner con el render de mármol (propuestaHome.bannerRender, 04/12) ──
+   .p-banner-lienzo mide siempre lo que la foto entera (16:9): los puntos van
+   en % de la foto. Celular: tarjeta 4:3 a todo el ancho debajo del header,
+   corrida según --xb (0 = borde izquierdo de la foto, 1 = derecho; sale de
+   `npm run visor360`). Escritorio: la foto cubre el banner entero (como
+   object-fit: cover, con unidades del contenedor) y un degradé oscurece solo
+   donde van el header, el nombre y las pestañas. Los puntos van en una capa
+   aparte (.p-banner-puntos), fuera del recorte, para que las etiquetas no
+   se corten en el borde de la tarjeta. */
+.p-banner--render .p-banner-escena { top: var(--p-hh); display: block; }
+.p-banner-cuadro { position: relative; width: 100%; aspect-ratio: 4 / 3; margin: 0 auto; }
+.p-banner-recorte { position: absolute; inset: 0; overflow: hidden; }
+.p-banner-lienzo { position: absolute; top: 0; height: 100%; aspect-ratio: 16 / 9; left: calc(-33.333% * var(--xb, 0.5)); }
+.p-banner-puntos { pointer-events: none; }
+.p-banner-render { display: block; width: 100%; height: 100%; -webkit-user-drag: none; pointer-events: none; }
+.p-banner--render.is-medido .p-banner-cuadro { width: min(100%, calc(var(--cam-h) * 4 / 3)); }
+.p-banner--render.is-medido .p-banner-escena { margin-top: var(--cam-mt, 0px); }
+@media (hover: hover) and (pointer: fine) {
+  .p-banner--render .p-banner-foto { cursor: grab; }
+}
+
+@media (min-width: 900px) {
+  .p-banner--render { container-type: size; background: #0A2956; }
+  .p-banner--render .p-banner-luz { display: none; }
+  .p-banner--render .p-banner-escena,
+  .p-banner--render .p-banner-cuadro { position: absolute; inset: 0; top: 0; width: auto; aspect-ratio: auto; margin: 0; }
+  .p-banner--render .p-banner-lienzo {
+    --lw: max(100cqw, 100cqh * 16 / 9);
+    width: var(--lw);
+    height: calc(var(--lw) * 9 / 16);
+    aspect-ratio: auto;
+    left: calc((100cqw - var(--lw)) / 2);
+    top: calc((100cqh - var(--lw) * 9 / 16) / 2);
+  }
+  /* Degradé: arriba (header), abajo a la izquierda (nombre y botones) y a
+     la derecha (pestañas). El centro, donde está la camilla, queda limpio. */
+  .p-banner--render .p-banner-recorte::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(6, 27, 58, 0.55) 0, rgba(6, 27, 58, 0) 120px),
+      linear-gradient(to top, rgba(6, 27, 58, 0.78) 0, rgba(6, 27, 58, 0.35) 22%, rgba(6, 27, 58, 0) 42%),
+      linear-gradient(to left, rgba(6, 27, 58, 0.55) 0, rgba(6, 27, 58, 0) 28%);
+  }
+  .p-banner--render .p-banner-tab { color: rgba(255, 255, 255, 0.72); }
+  .p-banner--render .p-banner-tab.is-activa { color: #fff; }
+}
+
 /* ── 2. Nosotros ── el único H1 de la home. Celular a la izquierda; desde
    tablet, centrado en 880 px y la oración en 640 px. */
 .p-nosotros-h1 { margin: 0 0 14px; }
@@ -2401,19 +2452,20 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 
 /* ── VISOR 360° (components/p-visor360.njk) ───────
    Las fotos son renders a cuadro completo (camilla dentro de un consultorio
-   de mármol): sin marco ni fondo liso. Escritorio y tablet: la foto entera
-   (16:9). Celular: recorte 4:3 para que la camilla se vea más grande; el
-   encuadre horizontal de cada modelo (--v360-x) lo calcula `npm run
-   visor360` para que la camilla entre en los 36 ángulos. Un modelo que no
-   entra lleva .p-360--entera y queda en 16:9 también en celular. */
+   de mármol): de borde a borde, sin recuadro ni fondo. La caja tiene un
+   aspect-ratio fijo, igual para los 4 modelos (no depende de la foto):
+   celular (hasta 899 px) 4:3 a todo el ancho de la pantalla, sin márgenes
+   (con los renders de mármol definitivos, 07/12, el 1:1 cortaba la camilla
+   en los ángulos en diagonal: cabezal de Premium y Gold, apoyapiernas de la
+   One; el 4:3 la deja entera, como pide el LEEME de los renders);
+   desde 900 px, la foto entera (16:9). El encuadre horizontal del recorte
+   de celular de cada modelo (--v360-x) lo calcula `npm run visor360`. */
 
 .p-360 { min-width: 0; }
 .p-360-escena {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: var(--p-radio);
-  background: var(--p-gris);
   cursor: grab;
   /* Girar es arrastrar a los costados; el scroll vertical sigue. */
   touch-action: pan-y;
@@ -2421,7 +2473,6 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
           user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.p-360--entera .p-360-escena { aspect-ratio: 16 / 9; }
 .p-360-escena.is-agarrada { cursor: grabbing; }
 .p-360-escena:focus-visible { outline: 2px solid var(--p-azul); outline-offset: 3px; }
 .p-360-escena img {
@@ -2503,8 +2554,13 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   text-align: right;
 }
 
-@media (min-width: 600px) {
-  .p-360-escena { aspect-ratio: 16 / 9; }
+/* Celular: a todo el ancho de la pantalla (sale del margen del contenedor). */
+@media (max-width: 899px) {
+  .p-360 { margin-left: calc(-1 * var(--p-gutter)); margin-right: calc(-1 * var(--p-gutter)); }
+  .p-360-barra { padding: 0 var(--p-gutter); }
+}
+@media (min-width: 900px) {
+  .p-360-escena { aspect-ratio: 16 / 9; border-radius: var(--p-radio); }
   .p-360-escena img { object-position: 50% 50%; }
   .p-360-pista { bottom: 16px; }
   .p-360-nota { font-size: var(--fs-chico); }
@@ -2516,7 +2572,7 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 .p-360-grilla { display: grid; gap: 8px; }
 .p-360-texto { display: contents; }
 .p-360-texto > .p-rotulo, .p-360-texto > .p-h2, .p-360-texto > .p-bajada { order: 1; margin-bottom: 0; }
-.p-360-grilla > .p-360 { order: 2; margin: 8px 0; }
+.p-360-grilla > .p-360 { order: 2; margin-top: 8px; margin-bottom: 8px; }
 .p-360-botones { order: 3; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
 .p-360-link {
   display: inline-flex;
@@ -2533,7 +2589,7 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 .p-360-link .icono { width: 11px; height: 11px; }
 
 @media (min-width: 900px) {
-  .p-360-grilla { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: 48px; }
+  .p-360-grilla { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); align-items: center; gap: 40px; }
   .p-360-texto { display: block; }
   .p-360-texto > .p-h2 { margin-bottom: 8px; }
   .p-360-texto > .p-bajada { margin-bottom: 24px; }
@@ -2564,35 +2620,89 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 .p-ficha-360 .icono { width: 14px; height: 14px; }
 
 /* ── SHOWROOM (/showroom/) ─────────────────────────
-   1. Banner selector: el p-hub-hero del rediseño partido en dos fotos
-      (físico y virtual). Escritorio: rótulo, H1 y bajada arriba sobre el
-      azul, y las dos mitades ocupan el resto de la primera pantalla.
-      Celular: las dos opciones una debajo de la otra. */
-.p-sr-hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
+   1. Banner selector: el p-hub-hero del rediseño, con dos fotos que llenan
+      el alto de la pantalla menos el header (svh: no salta cuando aparece
+      o se va la barra del navegador). Sin banda ni velo azul: el rótulo, el
+      H1 y la bajada van sobre las fotos con un degradé solo arriba, y el
+      texto de cada opción con un degradé solo abajo. Escritorio: dos mitades
+      lado a lado. Celular: una arriba de la otra, más bajas, y el texto de
+      cada opción en una línea con el botón chico. */
+.p-sr-hero {
+  height: calc(100vh - var(--p-hh));
+  height: calc(100svh - var(--p-hh));
+  min-height: 520px;
+}
 .p-sr-hero::before { display: none; }
-.p-sr-hero-cabeza { padding-top: 20px; padding-bottom: 20px; }
-.p-nueva .p-sr-hero h1 { color: #fff; font-size: var(--fs-h1); line-height: 1.15; margin: 4px 0 8px; }
-.p-sr-hero-bajada { margin: 0; color: rgba(255, 255, 255, 0.92); font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); }
-.p-sr-opciones { flex: 1; display: grid; grid-template-columns: 1fr; }
-.p-sr-opcion { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; color: #fff; text-decoration: none; }
-.p-sr-opcion-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--sr-y-cel, 50%); transition: transform 0.5s ease; }
-.p-sr-opcion::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10, 41, 86, 0) 35%, rgba(10, 41, 86, 0.85) 100%); }
-.p-sr-opcion-texto { position: absolute; left: var(--p-gutter); right: var(--p-gutter); bottom: 18px; z-index: 1; display: grid; justify-items: start; gap: 6px; }
-.p-sr-opcion-rotulo { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-chico); color: rgba(255, 255, 255, 0.92); }
-.p-sr-opcion-rotulo .icono { width: 13px; height: 13px; }
-.p-sr-opcion strong { font-size: var(--fs-h2); line-height: 1.15; font-weight: var(--fw-accion); }
-.p-sr-opcion .p-btn { margin-top: 6px; }
+.p-sr-opciones { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr 1fr; }
+.p-sr-opcion { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; min-height: 0; }
+.p-sr-opcion-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.p-sr-opcion--fisico .p-sr-opcion-img { object-position: 45% 50%; }
+.p-sr-opcion--virtual .p-sr-opcion-img { object-position: 47% 60%; }
+/* Degradé solo donde va el texto de la opción. */
+.p-sr-opcion::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to top, rgba(10, 41, 86, 0.82) 0%, rgba(10, 41, 86, 0) 100%); pointer-events: none; }
+/* Arriba de la primera foto (celular) o de las dos (escritorio): el título. */
+.p-sr-hero-cabeza {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  padding-top: 18px;
+  padding-bottom: 56px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10, 41, 86, 0.78) 0%, rgba(10, 41, 86, 0.45) 60%, rgba(10, 41, 86, 0) 100%);
+  max-width: none;
+}
+.p-sr-hero-cabeza > * { max-width: calc(var(--p-ancho)); margin-left: auto; margin-right: auto; }
+.p-nueva .p-sr-hero h1 { color: #fff; font-size: var(--fs-h1); line-height: 1.12; margin: 4px auto 6px; text-shadow: 0 1px 12px rgba(10, 41, 86, 0.35); }
+.p-sr-hero-bajada { margin-top: 0; margin-bottom: 0; color: rgba(255, 255, 255, 0.95); font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); }
+.p-sr-hero-cabeza .p-rotulo { margin-bottom: 0; }
+
+/* Sello que dice qué es cada foto: real o render. */
+.p-sr-sello {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-rotulo);
+  font-weight: var(--fw-accion);
+  letter-spacing: 0.02em;
+  color: var(--p-azul);
+  background: rgba(255, 255, 255, 0.92);
+}
+.p-sr-sello .icono { width: 12px; height: 12px; }
+
+.p-sr-opcion-texto { position: absolute; left: var(--p-gutter); right: 140px; bottom: 14px; z-index: 1; display: grid; justify-items: start; gap: 2px; }
+.p-sr-opcion-rotulo { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-rotulo); color: rgba(255, 255, 255, 0.92); }
+.p-sr-opcion-rotulo .icono { width: 12px; height: 12px; }
+.p-sr-opcion strong { font-size: var(--fs-h3); line-height: 1.15; font-weight: var(--fw-accion); }
+.p-sr-opcion .p-btn { display: none; }
 @media (hover: hover) { .p-sr-opcion:hover .p-sr-opcion-img { transform: scale(1.03); } }
 @media (prefers-reduced-motion: reduce) { .p-sr-opcion-img { transition: none; } }
 
 @media (min-width: 900px) {
-  .p-sr-hero { height: calc(100vh - var(--p-hh)); height: calc(100svh - var(--p-hh)); min-height: 600px; }
-  .p-sr-hero-cabeza { padding-top: 28px; padding-bottom: 28px; }
-  .p-sr-opciones { grid-template-columns: 1fr 1fr; }
-  .p-sr-opcion { aspect-ratio: auto; height: 100%; }
-  .p-sr-opcion-img { object-position: var(--sr-x, 50%) 50%; }
-  .p-sr-opcion + .p-sr-opcion { border-left: 2px solid var(--p-azul); }
-  .p-sr-opcion-texto { left: 40px; right: 40px; bottom: 36px; }
+  .p-sr-hero { min-height: 600px; }
+  .p-sr-opciones { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .p-sr-opcion + .p-sr-opcion { border-left: 2px solid #fff; }
+  .p-sr-hero-cabeza { padding-top: 40px; padding-bottom: 96px; background: linear-gradient(to bottom, rgba(10, 41, 86, 0.62) 0%, rgba(10, 41, 86, 0.3) 55%, rgba(10, 41, 86, 0) 100%); }
+  .p-sr-opcion::after { height: 45%; }
+  .p-sr-opcion-texto { left: 40px; right: 40px; bottom: 36px; gap: 6px; }
+  .p-sr-opcion-rotulo { font-size: var(--fs-chico); }
+  .p-sr-opcion-rotulo .icono { width: 13px; height: 13px; }
+  .p-sr-opcion strong { font-size: var(--fs-h2); }
+  .p-sr-opcion .p-btn { display: inline-flex; margin-top: 8px; }
+  .p-sr-sello { right: 24px; bottom: auto; top: auto; bottom: 40px; }
+}
+@media (max-width: 899px) {
+  /* La segunda tarjeta lleva el separador blanco arriba. */
+  .p-sr-opcion + .p-sr-opcion { border-top: 2px solid #fff; }
+  /* La primera foto se corre un poco para abajo: arriba está el título. */
+  .p-sr-opcion--fisico .p-sr-opcion-img { object-position: 45% 30%; }
 }
 
 /* 2. Showroom virtual: pestañas (2 × 2 en celular, una fila en escritorio)
@@ -2624,6 +2734,6 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   .p-sv-tabs { display: flex; margin: 8px 0 24px; }
   .p-sv-tab { padding: 0 22px; }
   /* Visor a la izquierda y datos de la camilla a la derecha. */
-  .p-sv-panel:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: center; }
+  .p-sv-panel:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: center; }
   .p-sv-info { margin-top: 0; gap: 24px; }
 }

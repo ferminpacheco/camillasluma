@@ -7,27 +7,64 @@
   scroll vertical baja la página y no mueve el carrusel (antes el banner
   quedaba fijo y cada tramo de scroll pasaba a la camilla siguiente, y eso
   confundía). Tampoco rota solo. La foto de cada camilla lleva a su ficha.
+
+  Desde el 04/12, con propuestaHome.bannerRender, cada modelo va con su
+  render de mármol (el cuadro `inicio` del visor 360, la misma URL: si la
+  persona después abre el visor, ya está en caché). Escritorio: la foto 16:9
+  cubre todo el banner. Celular: tarjeta 4:3 a todo el ancho, corrida según
+  el encuadre `xBanner` (npm run visor360). El lienzo (.p-banner-lienzo) mide
+  siempre lo que la foto entera, así los puntos van en % de la foto. Los
+  puntos van en una capa aparte del recorte para que sus etiquetas no se
+  corten en el borde de la tarjeta. La foto del modelo activo va con prioridad
+  alta (y precarga); las otras 3 se piden después del load (propuesta.js).
 #}
 {% from "components/p-macros.njk" import pimg with context %}
-<section class="p-banner" data-p-banner aria-roledescription="carrusel" aria-label="Modelos de camillas LUMA">
+{% set _render = propuestaHome.bannerRender %}
+<section class="p-banner{% if _render %} p-banner--render{% endif %}" data-p-banner aria-roledescription="carrusel" aria-label="Modelos de camillas LUMA">
   <div class="p-banner-luz" aria-hidden="true"></div>
   {% for b in propuestaHome.banner %}
   <div class="p-banner-slide{% if loop.first %} is-activa{% endif %}" data-p-bslide id="p-banner-{{ loop.index }}" role="tabpanel" aria-label="{{ b.name }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+    {% if _render %}
+    {% set _v = visor360[b.codigo] %}
+    {% set _c = ("00" ~ _v.inicio).slice(-3) %}
+    {% set _spots = b.spotsRender %}
+    <div class="p-banner-escena">
+      <div class="p-banner-cuadro" style="--xb: {{ (_v.xBanner | replace("%", "") | float) / 100 }};">
+        <div class="p-banner-recorte">
+          <a href="{{ b.url }}" class="p-banner-lienzo p-banner-foto" data-p-bfoto{% if not loop.first %} tabindex="-1"{% endif %}>
+            <picture>
+              <source media="(max-width: 899px)" {{ "srcset" if loop.first else "data-srcset" }}="{{ _v.dir }}{{ _c }}-960.webp?v={{ _v.v }}" width="960" height="540"{% if loop.first %} data-preload="(min-width: 900px)"{% endif %}>
+              <img class="p-banner-render" {{ "src" if loop.first else "data-src" }}="{{ _v.dir }}{{ _c }}.webp?v={{ _v.v }}" alt="{{ b.altRender }}" width="1600" height="900"{% if loop.first %} fetchpriority="high" loading="eager"{% else %} data-p-bdiferida{% endif %} decoding="async" draggable="false">
+            </picture>
+          </a>
+        </div>
+        <div class="p-banner-lienzo p-banner-puntos">
+        {% for sp in _spots %}
+        <span class="p-spot p-spot--{{ sp.side }}{% if sp.soloEscritorio %} p-spot--esc{% endif %}" style="left: {{ sp.x }}%; top: {{ sp.y }}%;">
+          <span class="p-spot-punto" aria-hidden="true"></span>
+          <span class="p-spot-texto">{% if sp.tEsc %}<span class="p-solo-cel-i">{{ sp.t }}</span><span class="p-solo-esc-i">{{ sp.tEsc }}</span>{% elif sp.t.length > 16 %}{% set _pal = sp.t.split(" ") %}{{ _pal.slice(0, -1).join(" ") }} <br class="p-spot-br">{{ _pal | last }}{% else %}{{ sp.t }}{% endif %}</span>
+        </span>
+        {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% else %}
     <span class="p-banner-marca" aria-hidden="true" style="--largo: {{ b.mark | length }};">{{ b.mark }}</span>
     <div class="p-banner-escena">
       {% set binf = imagenesInfo[b.img] %}
       <div class="p-banner-camilla" style="--w: {{ b.w }}px; --ar: {{ binf.w }} / {{ binf.h }};">
         <a href="{{ b.url }}" class="p-banner-foto" data-p-bfoto{% if not loop.first %} tabindex="-1"{% endif %}>{{ pimg(b.img, b.alt, "(max-width: 899px) 340px, 720px", "p-banner-img", "alta" if loop.first else "eager") }}</a>
         <span class="p-banner-reflejo" aria-hidden="true">{{ pimg(b.img, "", "(max-width: 899px) 340px, 720px", "", "eager") }}</span>
-        {% for sp in b.spots %}
+        {% set _spots = b.spots %}{% for sp in _spots %}
         <span class="p-spot p-spot--{{ sp.side }}{% if sp.soloEscritorio %} p-spot--esc{% endif %}" style="left: {{ sp.x }}%; top: {{ sp.y }}%;">
           <span class="p-spot-punto" aria-hidden="true"></span>
-          <span class="p-spot-texto">{% if sp.tEsc %}<span class="p-solo-cel-i">{{ sp.t }}</span><span class="p-solo-esc-i">{{ sp.tEsc }}</span>{% elif sp.t.length > 16 %}{% set _pal = sp.t.split(" ") %}{{ _pal.slice(0, -1).join(" ") }}<br class="p-spot-br">{{ _pal | last }}{% else %}{{ sp.t }}{% endif %}</span>
+          <span class="p-spot-texto">{% if sp.tEsc %}<span class="p-solo-cel-i">{{ sp.t }}</span><span class="p-solo-esc-i">{{ sp.tEsc }}</span>{% elif sp.t.length > 16 %}{% set _pal = sp.t.split(" ") %}{{ _pal.slice(0, -1).join(" ") }} <br class="p-spot-br">{{ _pal | last }}{% else %}{{ sp.t }}{% endif %}</span>
         </span>
         {% endfor %}
       </div>
       <span class="p-banner-plataforma" aria-hidden="true"></span>
     </div>
+    {% endif %}
     <div class="p-banner-info p-contenedor">
       <div>
         <p class="p-banner-nombre">{{ b.name }}</p>
