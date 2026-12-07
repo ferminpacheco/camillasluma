@@ -78,11 +78,15 @@
     </div>
   </div>
   {% endfor %}
+  {# .p-banner-modelos: en celular no existe (display: contents); en
+     escritorio con el render es la tarjeta de vidrio de las pestañas. #}
+  <div class="p-banner-modelos">
   <p class="p-banner-tabs-titulo" aria-hidden="true">Nuestros modelos:</p>
   <div class="p-banner-tabs" role="tablist" aria-label="Nuestros modelos">
     {% for b in propuestaHome.banner %}
     <button type="button" role="tab" class="p-banner-tab{% if loop.first %} is-activa{% endif %}" data-p-btab="{{ loop.index0 }}" aria-controls="p-banner-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ b.tab }}</button>
     {% endfor %}
+  </div>
   </div>
   <span class="p-banner-scroll" aria-hidden="true"></span>
 </section>

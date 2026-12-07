@@ -1856,8 +1856,41 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
       linear-gradient(to top, rgba(6, 27, 58, 0.78) 0, rgba(6, 27, 58, 0.35) 22%, rgba(6, 27, 58, 0) 42%),
       linear-gradient(to left, rgba(6, 27, 58, 0.6) 0, rgba(6, 27, 58, 0) 30%);
   }
-  .p-banner--render .p-banner-tab { color: rgba(255, 255, 255, 0.72); }
+  /* «Nuestros modelos» (07/12): tarjeta de vidrio, como las etiquetas de
+     los puntos, con letra más grande para que se lea sobre el mármol. */
+  .p-banner--render .p-banner-modelos {
+    position: absolute;
+    z-index: 5;
+    right: max(var(--p-gutter), calc((100vw - var(--p-ancho)) / 2));
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    padding: 22px 26px 18px;
+    border-radius: 20px;
+    background: rgba(10, 30, 60, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: 0 18px 40px rgba(6, 27, 58, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+            backdrop-filter: blur(14px) saturate(140%);
+  }
+  .p-banner--render .p-banner-tabs-titulo,
+  .p-banner--render .p-banner-tabs { position: static; transform: none; }
+  .p-banner--render .p-banner-tabs-titulo { font-size: 1.0625rem; letter-spacing: 0.02em; }
+  .p-banner--render .p-banner-tabs { gap: 2px; }
+  .p-banner--render .p-banner-tab { color: rgba(255, 255, 255, 0.8); font-size: 0.875rem; padding: 7px 0; }
   .p-banner--render .p-banner-tab.is-activa { color: #fff; }
+  @media (hover: hover) and (pointer: fine) {
+    .p-banner--render .p-banner-tab:hover { color: #fff; }
+  }
+}
+/* Fuera de la tarjeta de escritorio, el contenedor no existe: título y
+   pestañas se ubican solos sobre el banner, como antes. */
+.p-banner-modelos { display: contents; }
+@media (min-width: 900px) {
+  .p-banner--render .p-banner-modelos { display: flex; }
 }
 
 /* ── 2. Nosotros ── el único H1 de la home. Celular a la izquierda; desde
