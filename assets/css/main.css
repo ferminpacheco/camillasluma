@@ -3795,7 +3795,7 @@ body > section:first-of-type {
 
 .reels-seccion {
   padding: var(--space-lg) 5%;
-  background: var(--color-fondo);
+  background: var(--color-blanco);
 }
 
 .reels-inner {
@@ -3842,7 +3842,7 @@ body > section:first-of-type {
   border-radius: 50%;
   object-fit: cover;
   background: var(--color-blanco);
-  border: 2px solid var(--color-fondo);
+  border: 2px solid var(--color-blanco);
   box-sizing: border-box;
   display: block;
 }
@@ -4007,6 +4007,15 @@ a.reels-seguir:hover {
   left: -20.16%;
   width: 140.32%;
 }
+
+/* Tapa transparente sobre el iframe (ver bloque-reels.njk): abre el reel en
+   Instagram hasta que el reproductor avisa que está listo. */
+.reel-tapa {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.reel-marco.is-listo .reel-tapa { display: none; }
 
 /* Queda tapado por el iframe cuando Instagram carga bien. */
 .reel-fallback {
