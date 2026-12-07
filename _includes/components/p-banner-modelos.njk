@@ -9,18 +9,17 @@
   confundía). Tampoco rota solo. La foto de cada camilla lleva a su ficha.
 
   Desde el 04/12, con propuestaHome.bannerRender, cada modelo va con su
-  render de mármol (el cuadro `inicio` del visor 360, la misma URL: si la
-  persona después abre el visor, ya está en caché). Siempre la foto de 1600
-  (la de 960 en celular se veía pixelada) y la camilla ENTERA (07/12):
-  escritorio: la foto ocupa el alto libre debajo del header, sin recortar
-  la camilla, y los costados se completan con la misma foto desenfocada
-  (--fondo, la de 960). Celular: tarjeta a todo el ancho, tan alta como
-  permite la camilla (`cajaRender` en propuestaHome), encuadrada por JS
-  (bMedir en propuesta.js). El lienzo (.p-banner-lienzo) mide
-  siempre lo que la foto entera, así los puntos van en % de la foto. Los
-  puntos van en una capa aparte del recorte para que sus etiquetas no se
-  corten en el borde de la tarjeta. La foto del modelo activo va con prioridad
-  alta (y precarga); las otras 3 se piden después del load (propuesta.js).
+  render de mármol. Desde el 07/12, renders propios del banner
+  (/images/banner-camillas/): escritorio 16:9 (1600 o 2560 según la
+  pantalla) que ocupa el alto libre debajo del header, con los costados
+  completados por la foto del visor desenfocada (--fondo); celular, foto
+  vertical a pantalla completa (780 o 1170) con todo encima: header,
+  puntos y una tarjeta de vidrio (.p-banner-vidrio) con «Nuestros modelos»,
+  el nombre y el botón. El lienzo (.p-banner-lienzo) mide siempre lo que
+  la foto entera, así los puntos van en % de la foto (--xe/--ye escritorio,
+  --xc/--yc celular). Los puntos van en una capa aparte del recorte para
+  que sus etiquetas no se corten. La foto del modelo activo va con
+  prioridad alta; las otras 3 se piden después del load (propuesta.js).
 #}
 {% from "components/p-macros.njk" import pimg with context %}
 {% set _render = propuestaHome.bannerRender %}
@@ -31,17 +30,21 @@
     {% if _render %}
     {% set _v = visor360[b.codigo] %}
     {% set _c = ("00" ~ _v.inicio).slice(-3) %}
+    {% set _r = "/images/banner-camillas/" ~ b.codigo %}
     {% set _spots = b.spotsRender %}
     <div class="p-banner-escena">
-      <div class="p-banner-cuadro" data-caja="{{ b.cajaRender | join(',') }}" style="--fondo: url('{{ _v.dir }}{{ _c }}-960.webp?v={{ _v.v }}');">
+      <div class="p-banner-cuadro" style="--fondo: url('{{ _v.dir }}{{ _c }}-960.webp?v={{ _v.v }}');">
         <div class="p-banner-recorte">
           <a href="{{ b.url }}" class="p-banner-lienzo p-banner-foto" data-p-bfoto{% if not loop.first %} tabindex="-1"{% endif %}>
-            <img class="p-banner-render" {{ "src" if loop.first else "data-src" }}="{{ _v.dir }}{{ _c }}.webp?v={{ _v.v }}" alt="{{ b.altRender }}" width="1600" height="900"{% if loop.first %} fetchpriority="high" loading="eager"{% else %} data-p-bdiferida{% endif %} decoding="async" draggable="false">
+            <picture>
+              <source media="(max-width: 899px)" {{ "srcset" if loop.first else "data-srcset" }}="{{ _r }}-celular-780.webp 780w, {{ _r }}-celular-1170.webp 1170w" sizes="100vw" width="1170" height="2532">
+              <img class="p-banner-render" {{ "src" if loop.first else "data-src" }}="{{ _r }}-escritorio-1600.webp" {{ "srcset" if loop.first else "data-srcset" }}="{{ _r }}-escritorio-1600.webp 1600w, {{ _r }}-escritorio-2560.webp 2560w" sizes="calc((100vh - 72px) * 1.78)" alt="{{ b.altRender }}" width="2560" height="1440"{% if loop.first %} fetchpriority="high" loading="eager"{% else %} data-p-bdiferida{% endif %} decoding="async" draggable="false">
+            </picture>
           </a>
         </div>
         <div class="p-banner-lienzo p-banner-puntos">
         {% for sp in _spots %}
-        <span class="p-spot p-spot--{{ sp.side }}{% if sp.soloEscritorio %} p-spot--esc{% endif %}" style="left: {{ sp.x }}%; top: {{ sp.y }}%;">
+        <span class="p-spot p-spot--{{ sp.side }}{% if sp.soloEscritorio %} p-spot--esc{% endif %}" data-lado-cel="{{ sp.cel[2] }}" style="--xe: {{ sp.x }}%; --ye: {{ sp.y }}%; --xc: {{ sp.cel[0] }}%; --yc: {{ sp.cel[1] }}%;">
           <span class="p-spot-punto" aria-hidden="true"></span>
           <span class="p-spot-texto">{% if sp.tEsc %}<span class="p-solo-cel-i">{{ sp.t }}</span><span class="p-solo-esc-i">{{ sp.tEsc }}</span>{% elif sp.t.length > 16 %}{% set _pal = sp.t.split(" ") %}{{ _pal.slice(0, -1).join(" ") }} <br class="p-spot-br">{{ _pal | last }}{% else %}{{ sp.t }}{% endif %}</span>
         </span>
@@ -66,6 +69,7 @@
       <span class="p-banner-plataforma" aria-hidden="true"></span>
     </div>
     {% endif %}
+    {% if _render %}<span class="p-banner-vidrio" aria-hidden="true"></span>{% endif %}
     <div class="p-banner-info p-contenedor">
       <div>
         <p class="p-banner-nombre">{{ b.name }}</p>
@@ -79,7 +83,9 @@
   </div>
   {% endfor %}
   {# .p-banner-modelos: en celular no existe (display: contents); en
-     escritorio con el render es la tarjeta de vidrio de las pestañas. #}
+     escritorio con el render es la tarjeta de vidrio de las pestañas.
+     La tarjeta de vidrio de celular (.p-banner-vidrio) va dentro de cada
+     slide, debajo del nombre y el botón (si fuera afuera los taparía). #}
   <div class="p-banner-modelos">
   <p class="p-banner-tabs-titulo" aria-hidden="true">Nuestros modelos:</p>
   <div class="p-banner-tabs" role="tablist" aria-label="Nuestros modelos">

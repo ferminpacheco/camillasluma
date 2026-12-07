@@ -1789,37 +1789,81 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 }
 
 /* ── 1b. Banner con el render de mármol (propuestaHome.bannerRender, 04/12) ──
-   07/12: la camilla siempre ENTERA y con la foto de 1600.
-   .p-banner-lienzo mide siempre lo que la foto entera (16:9): los puntos van
-   en % de la foto. Van en una capa aparte (.p-banner-puntos), fuera del
-   recorte, para que las etiquetas no se corten en el borde.
-   Celular: tarjeta a todo el ancho debajo del header. bMedir (propuesta.js)
-   calcula con `cajaRender` el alto de la tarjeta (--ch, igual para los 4
-   modelos) y, por modelo, el tamaño y la posición de la foto (--l, --lx,
-   --ly) para que la camilla entre entera y lo más grande posible.
-   Escritorio: la foto ocupa el alto libre debajo del header sin recortar la
-   camilla; si sobra ancho, los costados se completan con la misma foto
-   desenfocada (--fondo) y el borde de la foto se funde. */
-.p-banner--render .p-banner-escena { top: var(--p-hh); display: block; }
-.p-banner-cuadro { position: relative; width: 100%; aspect-ratio: 4 / 3; margin: 0 auto; }
+   07/12: renders propios del banner (/images/banner-camillas/).
+   .p-banner-lienzo mide siempre lo que la foto entera: los puntos van en %
+   de la foto y en una capa aparte (.p-banner-puntos), fuera del recorte,
+   para que las etiquetas no se corten.
+   Celular: foto vertical (1170 × 2532) que cubre todo el banner, centrada;
+   la camilla está entre el 32 % y el 67 % del alto, así que con cualquier
+   recorte queda adentro. Header arriba con un degradé, y abajo una tarjeta
+   de vidrio (.p-banner-vidrio) detrás de «Nuestros modelos», las pestañas,
+   el nombre y el botón.
+   Escritorio: la foto 16:9 ocupa el alto libre debajo del header sin
+   recortar la camilla; si sobra ancho, los costados se completan con la
+   foto del visor desenfocada (--fondo) y el borde de la foto se funde. */
+.p-banner--render { container-type: size; background: #0A2956; }
+.p-banner--render .p-banner-luz { display: none; }
+.p-banner--render .p-banner-escena,
+.p-banner--render .p-banner-cuadro { position: absolute; inset: 0; top: 0; width: auto; aspect-ratio: auto; margin: 0; display: block; }
 .p-banner-recorte { position: absolute; inset: 0; overflow: hidden; }
-.p-banner-lienzo { position: absolute; top: 0; left: -16.667%; height: 100%; aspect-ratio: 16 / 9; }
+.p-banner-lienzo {
+  position: absolute;
+  --lw: max(100cqw, 100cqh * 1170 / 2532);
+  width: var(--lw);
+  height: calc(var(--lw) * 2532 / 1170);
+  left: calc((100cqw - var(--lw)) / 2);
+  top: var(--ly, calc((100cqh - var(--lw) * 2532 / 1170) / 2));
+}
 .p-banner-puntos { pointer-events: none; }
 .p-banner-render { display: block; width: 100%; height: 100%; -webkit-user-drag: none; pointer-events: none; }
-.p-banner--render.is-medido .p-banner-cuadro { width: 100%; aspect-ratio: auto; height: var(--ch, 75vw); }
-.p-banner--render.is-medido .p-banner-lienzo { height: var(--l); width: calc(var(--l) * 16 / 9); aspect-ratio: auto; left: var(--lx); top: var(--ly); }
-.p-banner--render.is-medido .p-banner-escena { margin-top: var(--cam-mt, 0px); }
+.p-banner--render .p-spot { left: var(--xe); top: var(--ye); }
 @media (hover: hover) and (pointer: fine) {
   .p-banner--render .p-banner-foto { cursor: grab; }
 }
 
+@media (max-width: 899px) {
+  /* Degradé arriba (header) y abajo (debajo de la tarjeta). */
+  .p-banner--render .p-banner-recorte::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(6, 27, 58, 0.6) 0, rgba(6, 27, 58, 0) 130px),
+      linear-gradient(to top, rgba(6, 27, 58, 0.45) 0, rgba(6, 27, 58, 0) 34%);
+  }
+  /* Puntos sobre la foto vertical: los 3, con su lado de celular. */
+  .p-banner--render .p-spot { left: var(--xc); top: var(--yc); flex-direction: row; transform: translate(-9px, -50%); }
+  .p-banner--render .p-spot[data-lado-cel="left"] { flex-direction: row-reverse; transform: translate(calc(-100% + 9px), -50%); }
+  .p-banner--render .p-spot--esc { display: flex; }
+  .p-banner--render .p-spot-texto { font-size: 0.75rem; padding: 4px 9px; }
+  /* Tarjeta de vidrio: desde 16 px debajo del nombre hasta 14 px arriba
+     de «Nuestros modelos:» (las medidas las pone propuesta.js). */
+  .p-banner-vidrio { display: none; }
+  .p-banner--render.is-medido .p-banner-vidrio {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    left: 10px;
+    right: 10px;
+    bottom: calc(var(--info-b) - 18px);
+    height: calc(var(--info-h) + 14px + var(--tabs-h) + 4px + var(--tit-h, 20px) + 18px + 14px);
+    border-radius: 24px;
+    background: rgba(10, 30, 60, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: 0 18px 40px rgba(6, 27, 58, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+            backdrop-filter: blur(14px) saturate(140%);
+  }
+  .p-banner--render .p-banner-tab { color: rgba(255, 255, 255, 0.72); }
+  .p-banner--render .p-banner-tab.is-activa { color: #fff; }
+  /* Header transparente sobre la foto: el degradé ya da contraste. */
+}
+
 @media (min-width: 900px) {
-  .p-banner--render { container-type: size; background: #0A2956; }
-  .p-banner--render .p-banner-luz { display: none; }
-  .p-banner--render .p-banner-escena,
-  .p-banner--render .p-banner-cuadro { position: absolute; inset: 0; top: 0; width: auto; aspect-ratio: auto; margin: 0; }
-  /* Fondo: la misma foto, desenfocada, cubriendo todo (solo se ve en los
-     costados que la foto nítida no llega a cubrir). */
+  .p-banner-vidrio { display: none; }
+  /* Fondo: la foto del visor, desenfocada, cubriendo todo (solo se ve en
+     los costados que la foto nítida no llega a cubrir). */
   .p-banner--render .p-banner-recorte::before {
     content: "";
     position: absolute;
@@ -1833,7 +1877,6 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
     --lh: min(100cqh - var(--p-hh), 100cqw);
     height: var(--lh);
     width: calc(var(--lh) * 16 / 9);
-    aspect-ratio: auto;
     left: calc((100cqw - var(--lh) * 16 / 9) / 2);
     top: calc(var(--p-hh) + (100cqh - var(--p-hh) - var(--lh)) / 2);
   }

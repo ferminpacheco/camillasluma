@@ -19,12 +19,12 @@ module.exports = {
   /* Banner de la categoría con el render de mármol de cada modelo (04/12):
      un cuadro fijo por modelo, el mismo ángulo en los 4 (`inicio` de
      _data/visor360.js, hoy 030). Con `false` vuelve a los recortes de
-     arriba (img / spots). `cajaRender`: dónde está la camilla en el cuadro 030
-     [x0, x1, y0, y1] en fracciones de la foto (medido a ojo con margen),
-     para encuadrarla entera. Los puntos del render (`spotsRender`) van en % de
-     la foto entera 16:9 (1600 × 900), no de la caja: así sirven igual en
-     escritorio (foto a pantalla completa) y en celular (tarjeta 4:3).
-     Puntos ubicados sobre los renders de mármol definitivos (07/12). Si
+     arriba (img / spots). Renders del banner (07/12, en
+     /images/banner-camillas/): escritorio 2560 × 1440 (mismo encuadre que el
+     cuadro 030 del visor: `x`/`y` de spotsRender) y celular 1170 × 2532 a
+     pantalla completa. `cel: [x, y, lado]`: el mismo punto en % de la foto
+     vertical (datos del render); en celular se ven los 3 puntos.
+     Los dos van en % de la foto entera, no de la pantalla. Puntos ubicados sobre los renders de mármol definitivos (07/12). Si
      cambian los renders o el cuadro `inicio`, hay que revisarlos. */
   bannerRender: true,
 
@@ -33,11 +33,11 @@ module.exports = {
       tab: "PREMIUM", mark: "PREMIUM", name: "LUMA Premium", d: "Medicina estética y dermatología",
       url: "/camillas-electricas/premium/",
       img: "/images/home/recorte-premium-base-real.webp", alt: "Camilla eléctrica LUMA Premium blanca con luz cálida en la base", w: 325,
-      codigo: "premium", cajaRender: [0.26, 0.76, 0.17, 0.89], altRender: "Camilla eléctrica LUMA Premium blanca con luz cálida en la base, en un consultorio de mármol",
+      codigo: "premium", altRender: "Camilla eléctrica LUMA Premium blanca con luz cálida en la base, en un consultorio de mármol",
       spotsRender: [
-        { x: 50, y: 77, t: "Botonera de pie", side: "right" },
-        { x: 33, y: 26, t: "Respaldo 0°–90°", tEsc: "Respaldo y piernas 0°–90°", side: "right" },
-        { x: 44, y: 71, t: "Luz LED en la base", side: "left", soloEscritorio: true },
+        { x: 50, y: 77, cel: [47.6, 61.6, "right"], t: "Botonera de pie", side: "right" },
+        { x: 33, y: 26, cel: [21.9, 41.5, "right"], t: "Respaldo 0°–90°", tEsc: "Respaldo y piernas 0°–90°", side: "right" },
+        { x: 44, y: 71, cel: [38.7, 59.2, "left"], t: "Luz LED en la base", side: "left", soloEscritorio: true },
       ],
       spots: [
         { x: 46, y: 88, t: "Botonera de pie", side: "right" },
@@ -49,11 +49,11 @@ module.exports = {
       tab: "GOLD", mark: "GOLD", name: "LUMA Gold", d: "Camilla dorada, con silla y carrito auxiliar Gold",
       url: "/camillas-electricas/luma-gold/",
       img: "/images/home/recorte-gold-base.webp", alt: "Camilla eléctrica LUMA Gold con base dorada", w: 310,
-      codigo: "gold", cajaRender: [0.26, 0.76, 0.17, 0.91], altRender: "Camilla eléctrica LUMA Gold con base dorada, en un consultorio de mármol",
+      codigo: "gold", altRender: "Camilla eléctrica LUMA Gold con base dorada, en un consultorio de mármol",
       spotsRender: [
-        { x: 39, y: 77, t: "Base dorada", side: "right" },
-        { x: 52, y: 64, t: "Control remoto", side: "right" },
-        { x: 33, y: 26, t: "Respaldo y piernas 0°–90°", side: "right", soloEscritorio: true },
+        { x: 39, y: 77, cel: [31.0, 61.6, "right"], t: "Base dorada", side: "right" },
+        { x: 52, y: 64, cel: [50.6, 56.5, "right"], t: "Control remoto", side: "right" },
+        { x: 33, y: 26, cel: [21.9, 41.5, "right"], t: "Respaldo y piernas 0°–90°", side: "right", soloEscritorio: true },
       ],
       spots: [
         { x: 72, y: 86, t: "Base dorada", side: "left" },
@@ -65,11 +65,11 @@ module.exports = {
       tab: "ONE", mark: "ONE", name: "LUMA One", d: "Medicina estética y centros de estética",
       url: "/camillas-electricas/one/",
       img: "/images/home/recorte-one-sillon.webp", alt: "Camilla eléctrica LUMA One blanca de 3 motores en posición sillón", w: 300,
-      codigo: "one", cajaRender: [0.30, 0.83, 0.06, 0.88], altRender: "Camilla eléctrica LUMA One blanca en posición sillón, en un consultorio de mármol",
+      codigo: "one", altRender: "Camilla eléctrica LUMA One blanca en posición sillón, en un consultorio de mármol",
       spotsRender: [
-        { x: 35, y: 37, t: "Reposabrazos removibles", side: "right" },
-        { x: 48, y: 77, t: "Botonera de pie", side: "right" },
-        { x: 76, y: 54, t: "Apoyapiernas partido", side: "left", soloEscritorio: true },
+        { x: 35, y: 37, cel: [16.2, 45.8, "right"], t: "Reposabrazos removibles", side: "right" },
+        { x: 48, y: 77, cel: [36.2, 61.6, "right"], t: "Botonera de pie", side: "right" },
+        { x: 76, y: 54, cel: [77.3, 52.5, "left"], t: "Apoyapiernas partido", side: "left", soloEscritorio: true },
       ],
       spots: [
         { x: 50, y: 37, t: "Reposabrazos removibles", side: "left" },
@@ -82,11 +82,11 @@ module.exports = {
       tab: "GINECOLÓGICA", mark: "GINECO", name: "LUMA Ginecológica", d: "Con botonera de pie",
       url: "/camillas-electricas/ginecologica/",
       img: "/images/home/recorte-ginecologica-marmol.webp", alt: "Camilla ginecológica eléctrica LUMA con pierneras", w: 262,
-      codigo: "ginecologica", cajaRender: [0.30, 0.74, 0.03, 0.88], altRender: "Camilla ginecológica eléctrica LUMA con pierneras, en un consultorio de mármol",
+      codigo: "ginecologica", altRender: "Camilla ginecológica eléctrica LUMA con pierneras, en un consultorio de mármol",
       spotsRender: [
-        { x: 70, y: 42, t: "Pierneras removibles", side: "left" },
-        { x: 50, y: 75, t: "Botonera de pie", side: "right" },
-        { x: 44, y: 68, t: "LED en la base", side: "left", soloEscritorio: true },
+        { x: 70, y: 42, cel: [78.7, 47.8, "left"], t: "Pierneras removibles", side: "left" },
+        { x: 50, y: 75, cel: [47.5, 60.8, "right"], t: "Botonera de pie", side: "right" },
+        { x: 44, y: 68, cel: [38.4, 58.0, "left"], t: "LED en la base", side: "left", soloEscritorio: true },
       ],
       spots: [
         { x: 86, y: 44, t: "Pierneras removibles", side: "left" },

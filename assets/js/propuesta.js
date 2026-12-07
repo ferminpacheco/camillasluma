@@ -337,6 +337,7 @@
        load, o antes si la persona elige ese modelo. */
     function bCargar(s) {
       s.querySelectorAll('source[data-srcset]').forEach(function (f) { f.srcset = f.dataset.srcset; f.removeAttribute('data-srcset'); });
+      s.querySelectorAll('img[data-srcset]').forEach(function (im) { im.srcset = im.dataset.srcset; im.removeAttribute('data-srcset'); });
       s.querySelectorAll('img[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
     }
     function bCargarTodas() { bslides.forEach(bCargar); }
@@ -386,49 +387,33 @@
       banner.style.setProperty('--info-h', alto + 'px');
       banner.style.setProperty('--tabs-h', (tabsCaja ? tabsCaja.offsetHeight : 40) + 'px');
       banner.style.setProperty('--cam-h', '9999px');
-      banner.style.setProperty('--cam-mt', '0px');
       banner.classList.add('is-medido');
       var escena = banner.querySelector('.p-banner-slide.is-activa .p-banner-escena') || banner.querySelector('.p-banner-escena');
       if (!titCaja || !escena) return;
-      // Debajo de la camilla van el reflejo y la plataforma: 70 px de aire
-      // (con el render de mármol no hay reflejo: 16 px).
-      var aire = banner.classList.contains('p-banner--render') ? 16 : 70;
-      var libre = titCaja.getBoundingClientRect().top - escena.getBoundingClientRect().top - aire;
-      banner.style.setProperty('--cam-h', Math.max(110, Math.round(libre)) + 'px');
-      // Render (07/12): por modelo, la foto lo más grande posible con la
-      // camilla entera (cajaRender) y 4 % de aire. La tarjeta tiene el mismo
-      // alto en los 4 modelos (no salta al cambiar de pestaña) y queda
-      // centrada en el alto libre entre el header y «Nuestros modelos:».
-      if (aire === 16) {
-        var cuadros = banner.querySelectorAll('.p-banner-cuadro[data-caja]');
-        var W = cuadros.length ? cuadros[0].offsetWidth : 0;
-        if (!W) return;
-        var datos = [], H = libre;
-        cuadros.forEach(function (c) {
-          var k = c.dataset.caja.split(',').map(Number);
-          var bw = k[1] - k[0], bh = k[3] - k[2];
-          // Alto de la foto (L): que la camilla entre a lo ancho y a lo alto.
-          var L = Math.min(W * 0.92 / (bw * 16 / 9), libre * 0.92 / bh);
-          L = Math.max(L, W * 9 / 16);           // nunca más chica que el ancho
-          datos.push({ c: c, k: k, L: L });
-          H = Math.min(H, L);                    // la foto tiene que cubrir la tarjeta
-        });
-        H = Math.max(110, Math.round(H));
-        datos.forEach(function (d) {
-          // Con el alto final de la tarjeta: que la camilla también entre a
-          // lo alto, sin dejar de cubrir la tarjeta.
-          var L = Math.max(H, Math.min(d.L, H * 0.92 / (d.k[3] - d.k[2]))), A = L * 16 / 9;
-          var lx = W / 2 - (d.k[0] + d.k[1]) / 2 * A;
-          var ly = H / 2 - (d.k[2] + d.k[3]) / 2 * L;
-          lx = Math.min(0, Math.max(W - A, lx));
-          ly = Math.min(0, Math.max(H - L, ly));
-          d.c.style.setProperty('--l', L.toFixed(1) + 'px');
-          d.c.style.setProperty('--lx', lx.toFixed(1) + 'px');
-          d.c.style.setProperty('--ly', ly.toFixed(1) + 'px');
-        });
-        banner.style.setProperty('--ch', H + 'px');
-        banner.style.setProperty('--cam-mt', Math.max(0, Math.round((libre - H) / 2)) + 'px');
+      // Render (07/12): la foto vertical cubre todo el banner y no se mide;
+      // solo hace falta el alto de «Nuestros modelos:» para la tarjeta de
+      // vidrio (.p-banner-vidrio).
+      if (banner.classList.contains('p-banner--render')) {
+        banner.style.setProperty('--tit-h', titCaja.offsetHeight + 'px');
+        // La camilla ocupa del 32 % al 70 % del alto de la foto vertical:
+        // se centra en el hueco entre el header y la tarjeta de vidrio, sin
+        // que la foto deje de cubrir el banner (pantallas bajas: sube).
+        var lienzo = banner.querySelector('.p-banner-lienzo');
+        var vidrio = banner.querySelector('.p-banner-slide.is-activa .p-banner-vidrio') || banner.querySelector('.p-banner-vidrio');
+        if (lienzo && vidrio) {
+          banner.style.removeProperty('--ly');
+          var L = lienzo.offsetHeight, H = banner.clientHeight;
+          var arriba = banner.getBoundingClientRect().top;
+          var hueco0 = parseFloat(getComputedStyle(banner).getPropertyValue('--p-hh')) || 56;
+          var hueco1 = vidrio.getBoundingClientRect().top - arriba;
+          var ly = (hueco0 + hueco1) / 2 - 0.51 * L;
+          banner.style.setProperty('--ly', Math.round(Math.min(0, Math.max(H - L, ly))) + 'px');
+        }
+        return;
       }
+      // Debajo de la camilla van el reflejo y la plataforma: 70 px de aire.
+      var libre = titCaja.getBoundingClientRect().top - escena.getBoundingClientRect().top - 70;
+      banner.style.setProperty('--cam-h', Math.max(110, Math.round(libre)) + 'px');
     }
     bMedir();
     window.addEventListener('resize', bMedir);
