@@ -46,12 +46,12 @@ module.exports = {
       ],
     },
     {
-      tab: "GOLD", mark: "GOLD", name: "LUMA Gold", d: "Camilla dorada, con silla y carrito auxiliar Gold",
+      tab: "GOLD", mark: "GOLD", name: "LUMA Gold", d: "Camilla dorada, con silla",
       url: "/camillas-electricas/luma-gold/",
       img: "/images/home/recorte-gold-base.webp", alt: "Camilla eléctrica LUMA Gold con base dorada", w: 310,
       codigo: "gold", altRender: "Camilla eléctrica LUMA Gold con base dorada, en un consultorio de mármol",
       spotsRender: [
-        { x: 39, y: 77, cel: [31.0, 61.6, "right"], t: "Base dorada", side: "right" },
+        { x: 39, y: 77, cel: [31.0, 61.6, "left"], t: "Base dorada", side: "left" },
         { x: 52, y: 64, cel: [50.6, 56.5, "right"], t: "Control remoto", side: "right" },
         { x: 33, y: 26, cel: [21.9, 41.5, "right"], t: "Respaldo y piernas 0°–90°", side: "right", soloEscritorio: true },
       ],
