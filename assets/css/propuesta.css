@@ -1857,7 +1857,9 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   }
   .p-banner--render .p-banner-tab { color: rgba(255, 255, 255, 0.72); }
   .p-banner--render .p-banner-tab.is-activa { color: #fff; }
-  /* Header transparente sobre la foto: el degradé ya da contraste. */
+  /* Nombre y botón con 20 px de aire hasta el borde de la tarjeta (que
+     está a 10 px del borde de la pantalla). */
+  .p-banner--render .p-banner-info { padding-left: 30px; padding-right: 30px; }
 }
 
 @media (min-width: 900px) {
