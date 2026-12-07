@@ -207,7 +207,8 @@
 }
 
 .p-header .cta-header .icono { width: 14px; height: 14px; }
-.p-header .cta-header:hover { background: var(--p-pildora); }
+.p-header .cta-header:hover,
+.p-header .cta-header:focus-visible { background: var(--p-azul); color: #fff; }
 
 .p-header .menu-toggle { color: var(--p-azul); font-size: var(--fs-h2); line-height: 1; }
 
@@ -2538,7 +2539,7 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   gap: 6px;
   min-height: 36px;
   padding: 0 14px;
-  border: 1.5px solid var(--p-borde);
+  border: 1.5px solid var(--p-azul);
   border-radius: 999px;
   background: #fff;
   color: var(--p-azul);
@@ -2547,8 +2548,10 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   font-weight: var(--fw-accion);
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
-.p-360-girar:hover { background: var(--p-pildora); }
+@media (hover: hover) and (pointer: fine) { .p-360-girar:not([aria-pressed="true"]):hover { background: var(--p-pildora); } }
+.p-360-girar:focus-visible { outline: 2px solid var(--p-azul); outline-offset: 2px; }
 .p-360-girar .icono { width: 14px; height: 14px; }
 .p-360-girar[aria-pressed="true"] { background: var(--p-azul); border-color: var(--p-azul); color: #fff; }
 .p-360-nota {
@@ -2718,7 +2721,9 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   min-width: 0;
   min-height: 44px;
   padding: 0 10px;
-  border: 1.5px solid var(--p-borde);
+  /* Mismo borde que «Pedí tu cotización» del header: se leen como botones
+     también sin seleccionar (07/12). */
+  border: 1.5px solid var(--p-azul);
   border-radius: 999px;
   background: #fff;
   color: var(--p-azul);
@@ -2727,17 +2732,51 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   font-weight: var(--fw-accion);
   cursor: pointer;
 }
-.p-sv-tab:hover { background: var(--p-pildora); }
+.p-sv-tab { transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+/* Hover en celeste, no en azul lleno: el azul lleno es la pestaña elegida. */
+@media (hover: hover) and (pointer: fine) { .p-sv-tab:not(.is-activo):hover { background: var(--p-pildora); } }
+.p-sv-tab:focus-visible { outline: 2px solid var(--p-azul); outline-offset: 2px; }
 .p-sv-tab.is-activo { background: var(--p-azul); border-color: var(--p-azul); color: #fff; }
 .p-sv-info { display: grid; gap: 16px; margin-top: 20px; }
 .p-sv-info .p-h2 { margin-bottom: 2px; }
 .p-sv-cat { color: var(--p-texto-2); font-size: var(--fs-bajada); margin: 0 0 12px; }
 .p-sv-info-botones { display: grid; gap: 12px; align-content: start; }
 
+/* Celular y tablet (07/12): que el visor, el nombre y «Pedí tu cotización»
+   entren juntos en la pantalla. El botón sube antes de la lista de
+   diferenciales, y si la pantalla es baja (y ancha, como una tablet o un
+   celular acostado) el visor se achica por alto en vez de pasarse. */
+@media (max-width: 899px) {
+  .p-sv-info { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .p-sv-info-texto { display: contents; }
+  .p-sv-info .p-h2 { order: 1; }
+  .p-sv-cat { order: 2; margin: -10px 0 0; }
+  .p-sv-info-botones { order: 3; }
+  .p-sv-info .p-ficha-beneficios { order: 4; margin-top: 4px; }
+  .p-sv .p-360 {
+    --v360-w: min(calc(100% + 2 * var(--p-gutter)), max(260px, calc((100svh - var(--p-hh) - 250px) * 4 / 3)));
+    width: var(--v360-w);
+    margin-left: calc((100% - var(--v360-w)) / 2);
+    margin-right: 0;
+  }
+  .p-sv .p-360-escena { width: 100%; }
+}
+
 @media (min-width: 900px) {
   .p-sv-tabs { display: flex; margin: 8px 0 24px; }
   .p-sv-tab { padding: 0 22px; }
   /* Visor a la izquierda y datos de la camilla a la derecha. */
-  .p-sv-panel:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: center; }
+  /* Visor más grande (07/12): la sección usa hasta 1400 px de ancho y el
+     visor crece hasta donde entra entero en la pantalla (con el header y las
+     pestañas a la vista); la columna de datos queda en 300 px. */
+  .p-sv > .p-contenedor { max-width: calc(1400px + 2 * var(--p-gutter)); }
+  .p-sv-panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, min(100%, calc((100svh - var(--p-hh) - 150px) * 16 / 9))) 300px;
+    justify-content: center;
+    gap: 40px;
+    align-items: center;
+  }
   .p-sv-info { margin-top: 0; gap: 24px; }
+  .p-sv-info .p-ficha-beneficios li { white-space: normal; }
 }
