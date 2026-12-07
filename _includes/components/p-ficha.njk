@@ -167,7 +167,7 @@
         <h2 class="p-h2" id="p-360-titulo">Mirala desde todos los ángulos</h2>
         <p class="p-bajada">Girá la {{ f.name }} con el dedo o con el mouse y recorrela completa: respaldo, base y terminaciones.</p>
         <div class="p-360-botones">
-          <a href="{{ whatsappLink }}" class="p-btn p-btn--azul" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
+          {# Sin «Pedí tu cotización» (07/12): ya está en la barra fija. #}
           <a href="/showroom/#{{ f.codigo }}" class="p-360-link" data-evento="showroom_virtual_click" data-ubicacion="ficha" data-modelo="{{ f.codigo }}">Ver las 4 camillas en 360° {% icono "chevron-right" %}</a>
         </div>
       </div>

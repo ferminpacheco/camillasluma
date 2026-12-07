@@ -86,7 +86,6 @@ schemaHub:
     {% set f = fichas[clave] %}
     <div class="p-sv-panel" role="tabpanel" id="p-sv-panel-{{ clave }}" aria-labelledby="p-sv-tab-{{ clave }}" data-p-sv-panel="{{ clave }}"{% if not loop.first %} hidden{% endif %}>
       {% set v360Clave = clave %}
-      {% set v360SinNota = true %}
       {% include "components/p-visor360.njk" %}
       <div class="p-sv-info">
         <div class="p-sv-info-texto">

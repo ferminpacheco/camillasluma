@@ -2624,30 +2624,14 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 }
 .p-360.is-cargando .p-360-carga { opacity: 0.55; }
 
-.p-360-barra {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 10px;
-}
-.p-360-nota {
-  font-size: var(--fs-rotulo);
-  line-height: 1.35;
-  color: var(--p-texto-2);
-  text-align: right;
-}
-
 /* Celular: a todo el ancho de la pantalla (sale del margen del contenedor). */
 @media (max-width: 899px) {
   .p-360 { margin-left: calc(-1 * var(--p-gutter)); margin-right: calc(-1 * var(--p-gutter)); }
-  .p-360-barra { padding: 0 var(--p-gutter); }
 }
 @media (min-width: 900px) {
   .p-360-escena { aspect-ratio: 16 / 9; border-radius: var(--p-radio); }
   .p-360-escena img { object-position: 50% 50%; }
   .p-360-pista { bottom: 16px; }
-  .p-360-nota { font-size: var(--fs-chico); }
 }
 
 /* Sección de la ficha (#vista-360): texto y botones a la izquierda, visor a
