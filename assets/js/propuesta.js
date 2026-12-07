@@ -395,13 +395,39 @@
       var aire = banner.classList.contains('p-banner--render') ? 16 : 70;
       var libre = titCaja.getBoundingClientRect().top - escena.getBoundingClientRect().top - aire;
       banner.style.setProperty('--cam-h', Math.max(110, Math.round(libre)) + 'px');
-      // Render: la tarjeta 4:3 queda centrada en el alto que sobra entre el
-      // header y «Nuestros modelos:» (si no, en pantallas altas quedaba un
-      // hueco azul grande abajo).
+      // Render (07/12): por modelo, la foto lo más grande posible con la
+      // camilla entera (cajaRender) y 4 % de aire. La tarjeta tiene el mismo
+      // alto en los 4 modelos (no salta al cambiar de pestaña) y queda
+      // centrada en el alto libre entre el header y «Nuestros modelos:».
       if (aire === 16) {
-        var cuadro = escena.querySelector('.p-banner-cuadro');
-        var altoCuadro = cuadro ? Math.min(libre, cuadro.offsetWidth * 3 / 4) : 0;
-        banner.style.setProperty('--cam-mt', Math.max(0, Math.round((libre - altoCuadro) / 2)) + 'px');
+        var cuadros = banner.querySelectorAll('.p-banner-cuadro[data-caja]');
+        var W = cuadros.length ? cuadros[0].offsetWidth : 0;
+        if (!W) return;
+        var datos = [], H = libre;
+        cuadros.forEach(function (c) {
+          var k = c.dataset.caja.split(',').map(Number);
+          var bw = k[1] - k[0], bh = k[3] - k[2];
+          // Alto de la foto (L): que la camilla entre a lo ancho y a lo alto.
+          var L = Math.min(W * 0.92 / (bw * 16 / 9), libre * 0.92 / bh);
+          L = Math.max(L, W * 9 / 16);           // nunca más chica que el ancho
+          datos.push({ c: c, k: k, L: L });
+          H = Math.min(H, L);                    // la foto tiene que cubrir la tarjeta
+        });
+        H = Math.max(110, Math.round(H));
+        datos.forEach(function (d) {
+          // Con el alto final de la tarjeta: que la camilla también entre a
+          // lo alto, sin dejar de cubrir la tarjeta.
+          var L = Math.max(H, Math.min(d.L, H * 0.92 / (d.k[3] - d.k[2]))), A = L * 16 / 9;
+          var lx = W / 2 - (d.k[0] + d.k[1]) / 2 * A;
+          var ly = H / 2 - (d.k[2] + d.k[3]) / 2 * L;
+          lx = Math.min(0, Math.max(W - A, lx));
+          ly = Math.min(0, Math.max(H - L, ly));
+          d.c.style.setProperty('--l', L.toFixed(1) + 'px');
+          d.c.style.setProperty('--lx', lx.toFixed(1) + 'px');
+          d.c.style.setProperty('--ly', ly.toFixed(1) + 'px');
+        });
+        banner.style.setProperty('--ch', H + 'px');
+        banner.style.setProperty('--cam-mt', Math.max(0, Math.round((libre - H) / 2)) + 'px');
       }
     }
     bMedir();
@@ -621,26 +647,22 @@
      solo el de la pestaña visible (un panel [hidden] no se cruza con la
      pantalla). Primero 12 cuadros (uno cada 30°) para poder girar enseguida;
      después el resto. Mientras falta un cuadro se muestra el más cercano
-     que ya bajó. Girar = arrastrar a los costados (dedo o mouse), flechas
-     del teclado o «Girar sola». La primera vez que se ve entera da una
-     vuelta de muestra (no con «reducir movimiento»). Sin JS queda la foto
-     fija. Medición: visor360_giro una vez por modelo y por visita. */
+     que ya bajó. Girar = arrastrar a los costados (dedo o mouse) o flechas
+     del teclado. No gira sola (07/12, pedido de Tomás: sin botón «Girar
+     sola» ni vuelta de muestra). Sin JS queda la foto fija. Medición: visor360_giro una vez por modelo y por visita. */
   var visores360 = [];
   document.querySelectorAll('[data-p-360]').forEach(function (caja) {
     var escena = caja.querySelector('[data-p-360-escena]');
     var img = caja.querySelector('[data-p-360-img]');
-    var boton = caja.querySelector('[data-p-360-girar]');
-    var botonTexto = caja.querySelector('[data-p-360-girar-texto]');
     if (!escena || !img) return;
     var N = Number(caja.dataset.cuadros) || 36;
     var paso = 360 / N;
-    var VUELTA_MS = 9000; // «Girar sola» y vuelta de muestra: 9 s por vuelta
     var dir = caja.dataset.dir;
     var ver = caja.dataset.v ? '?v=' + caja.dataset.v : '';
     var modelo = caja.dataset.modelo || '';
     var i = Math.round((Number(caja.dataset.inicio) || 0) / paso) % N;
     var fotos = null, cargadas = 0, lista = false;
-    var reloj = null, agarre = null, yaMostro = false, pendiente = false;
+    var agarre = null;
 
     // Tamaño: el que ya eligió el navegador para la primera foto (960 en
     // celular, por el <picture>). Si todavía no la eligió, por el ancho.
@@ -684,7 +706,6 @@
         if (cargadas === N) {
           lista = true;
           caja.classList.remove('is-cargando');
-          if (pendiente) { pendiente = false; muestra(); }
         }
       }
       for (var k = 0; k < N; k++) fotos.push(new Image());
@@ -702,34 +723,10 @@
       });
     }
 
-    function parar() {
-      if (reloj) { clearInterval(reloj); reloj = null; }
-      if (boton) boton.setAttribute('aria-pressed', 'false');
-      if (botonTexto) botonTexto.textContent = 'Girar sola';
-    }
-    function girar(vueltas) {
-      parar();
-      var quedan = vueltas ? vueltas * N : Infinity;
-      // Una vuelta completa en VUELTA_MS (07/12: antes era 3 s, 12 cuadros
-      // por segundo, y se veía demasiado rápido).
-      reloj = setInterval(function () {
-        pintar(i + 1);
-        if (--quedan <= 0) parar();
-      }, VUELTA_MS / N);
-      if (!vueltas && boton) { boton.setAttribute('aria-pressed', 'true'); if (botonTexto) botonTexto.textContent = 'Pausar'; }
-    }
-    // Vuelta de muestra: una sola vez, con las 36 fotos ya bajadas.
-    function muestra() {
-      if (yaMostro || sinMovimiento || caja.closest('[hidden]')) return;
-      if (!lista) { pendiente = true; return; }
-      yaMostro = true;
-      girar(1);
-    }
-    // La persona lo usó (arrastre, teclado o botón): una vez por modelo y
+    // La persona lo usó (arrastre o teclado): una vez por modelo y
     // por visita, aunque el mismo modelo esté en dos visores de la página.
     function usado() {
       caja.classList.add('is-usado');
-      yaMostro = true; pendiente = false;
       if (caja.dataset.pMedido) return;
       caja.dataset.pMedido = '1';
       var clave = 'luma_v360_' + modelo;
@@ -739,7 +736,7 @@
 
     escena.addEventListener('pointerdown', function (e) {
       if (e.button > 0) return;
-      cargar(); parar(); usado();
+      cargar(); usado();
       agarre = { id: e.pointerId, x: e.clientX, i: i };
       escena.classList.add('is-agarrada');
       try { escena.setPointerCapture(e.pointerId); } catch (err) {}
@@ -758,27 +755,20 @@
     escena.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      cargar(); parar(); usado();
-      pintar(i + (e.key === 'ArrowRight' ? 1 : -1));
-    });
-    if (boton) boton.addEventListener('click', function () {
       cargar(); usado();
-      if (reloj) parar(); else girar(0);
+      pintar(i + (e.key === 'ArrowRight' ? 1 : -1));
     });
 
     if ('IntersectionObserver' in window) {
       // A 150 px de entrar en pantalla: bajar las fotos (no antes: en /showroom/
-      // el visor queda justo debajo del banner). Entera a la vista: vuelta de muestra.
+      // el visor queda justo debajo del banner).
       new IntersectionObserver(function (e, obs) {
         if (e[0].isIntersecting) { cargar(); obs.disconnect(); }
       }, { rootMargin: '0px 0px 150px 0px' }).observe(caja);
-      new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting) muestra(); else if (reloj && !(boton && boton.matches('[aria-pressed="true"]'))) parar();
-      }, { threshold: 0.6 }).observe(escena);
     } else {
       cargar();
     }
-    visores360.push({ caja: caja, parar: parar });
+    visores360.push({ caja: caja });
   });
 
   /* ── Showroom: pestañas de modelos del visor ─────────────────────
@@ -796,7 +786,6 @@
         t.tabIndex = on ? 0 : -1;
         if (on && foco) t.focus();
       });
-      visores360.forEach(function (v) { v.parar(); });
       paneles.forEach(function (p) { p.hidden = p.dataset.pSvPanel !== clave; });
       try { history.replaceState(null, '', '#' + clave); } catch (e) {}
     }

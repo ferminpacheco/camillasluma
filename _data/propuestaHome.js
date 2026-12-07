@@ -19,7 +19,9 @@ module.exports = {
   /* Banner de la categoría con el render de mármol de cada modelo (04/12):
      un cuadro fijo por modelo, el mismo ángulo en los 4 (`inicio` de
      _data/visor360.js, hoy 030). Con `false` vuelve a los recortes de
-     arriba (img / spots). Los puntos del render (`spotsRender`) van en % de
+     arriba (img / spots). `cajaRender`: dónde está la camilla en el cuadro 030
+     [x0, x1, y0, y1] en fracciones de la foto (medido a ojo con margen),
+     para encuadrarla entera. Los puntos del render (`spotsRender`) van en % de
      la foto entera 16:9 (1600 × 900), no de la caja: así sirven igual en
      escritorio (foto a pantalla completa) y en celular (tarjeta 4:3).
      Puntos ubicados sobre los renders de mármol definitivos (07/12). Si
@@ -31,7 +33,7 @@ module.exports = {
       tab: "PREMIUM", mark: "PREMIUM", name: "LUMA Premium", d: "Medicina estética y dermatología",
       url: "/camillas-electricas/premium/",
       img: "/images/home/recorte-premium-base-real.webp", alt: "Camilla eléctrica LUMA Premium blanca con luz cálida en la base", w: 325,
-      codigo: "premium", altRender: "Camilla eléctrica LUMA Premium blanca con luz cálida en la base, en un consultorio de mármol",
+      codigo: "premium", cajaRender: [0.26, 0.76, 0.17, 0.89], altRender: "Camilla eléctrica LUMA Premium blanca con luz cálida en la base, en un consultorio de mármol",
       spotsRender: [
         { x: 50, y: 77, t: "Botonera de pie", side: "right" },
         { x: 33, y: 26, t: "Respaldo 0°–90°", tEsc: "Respaldo y piernas 0°–90°", side: "right" },
@@ -47,9 +49,9 @@ module.exports = {
       tab: "GOLD", mark: "GOLD", name: "LUMA Gold", d: "Camilla dorada, con silla y carrito auxiliar Gold",
       url: "/camillas-electricas/luma-gold/",
       img: "/images/home/recorte-gold-base.webp", alt: "Camilla eléctrica LUMA Gold con base dorada", w: 310,
-      codigo: "gold", altRender: "Camilla eléctrica LUMA Gold con base dorada, en un consultorio de mármol",
+      codigo: "gold", cajaRender: [0.26, 0.76, 0.17, 0.91], altRender: "Camilla eléctrica LUMA Gold con base dorada, en un consultorio de mármol",
       spotsRender: [
-        { x: 39, y: 77, t: "Base dorada", side: "left" },
+        { x: 39, y: 77, t: "Base dorada", side: "right" },
         { x: 52, y: 64, t: "Control remoto", side: "right" },
         { x: 33, y: 26, t: "Respaldo y piernas 0°–90°", side: "right", soloEscritorio: true },
       ],
@@ -63,7 +65,7 @@ module.exports = {
       tab: "ONE", mark: "ONE", name: "LUMA One", d: "Medicina estética y centros de estética",
       url: "/camillas-electricas/one/",
       img: "/images/home/recorte-one-sillon.webp", alt: "Camilla eléctrica LUMA One blanca de 3 motores en posición sillón", w: 300,
-      codigo: "one", altRender: "Camilla eléctrica LUMA One blanca en posición sillón, en un consultorio de mármol",
+      codigo: "one", cajaRender: [0.30, 0.83, 0.06, 0.88], altRender: "Camilla eléctrica LUMA One blanca en posición sillón, en un consultorio de mármol",
       spotsRender: [
         { x: 35, y: 37, t: "Reposabrazos removibles", side: "right" },
         { x: 48, y: 77, t: "Botonera de pie", side: "right" },
@@ -80,7 +82,7 @@ module.exports = {
       tab: "GINECOLÓGICA", mark: "GINECO", name: "LUMA Ginecológica", d: "Con botonera de pie",
       url: "/camillas-electricas/ginecologica/",
       img: "/images/home/recorte-ginecologica-marmol.webp", alt: "Camilla ginecológica eléctrica LUMA con pierneras", w: 262,
-      codigo: "ginecologica", altRender: "Camilla ginecológica eléctrica LUMA con pierneras, en un consultorio de mármol",
+      codigo: "ginecologica", cajaRender: [0.30, 0.74, 0.03, 0.88], altRender: "Camilla ginecológica eléctrica LUMA con pierneras, en un consultorio de mármol",
       spotsRender: [
         { x: 70, y: 42, t: "Pierneras removibles", side: "left" },
         { x: 50, y: 75, t: "Botonera de pie", side: "right" },
