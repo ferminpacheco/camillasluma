@@ -28,5 +28,20 @@
     <span class="p-360-pista" data-p-360-pista>{% icono "giro-360" %} Arrastrá para girarla</span>
     <span class="p-360-carga" data-p-360-carga aria-hidden="true"></span>
   </div>
+  {# Selector «Posición» (08/12): arriba a la izquierda, sobre la foto pero
+     fuera de la escena (así tocarlo no arranca un arrastre). Un <select>
+     nativo: en el celular abre la lista del sistema. Solo si el modelo
+     tiene más de una posición (_data/visor360.js). #}
+  {% if _v.posiciones %}
+  <label class="p-360-posicion">
+    <span class="p-360-posicion-rotulo">Posición</span>
+    <select data-p-360-posicion aria-label="Posición de la {{ _v.nombre }}">
+      {% for p in _v.posiciones %}
+      <option value="{{ p.dir }}" data-v="{{ p.v }}" data-clave="{{ p.clave }}" data-alt="{{ p.alt }}">{{ p.nombre }}</option>
+      {% endfor %}
+    </select>
+    {% icono "chevron-down" %}
+  </label>
+  {% endif %}
 </div>
 {% endif %}

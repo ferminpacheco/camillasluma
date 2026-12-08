@@ -634,7 +634,9 @@
      después el resto. Mientras falta un cuadro se muestra el más cercano
      que ya bajó. Girar = arrastrar a los costados (dedo o mouse) o flechas
      del teclado. No gira sola (07/12, pedido de Tomás: sin botón «Girar
-     sola» ni vuelta de muestra). Sin JS queda la foto fija. Medición: visor360_giro una vez por modelo y por visita. */
+     sola» ni vuelta de muestra). Selector «Posición» (08/12) en las camillas
+     con más de un juego de fotos: cambia de carpeta y mantiene el ángulo
+     (medición: visor360_posicion). Sin JS queda la foto fija. Medición: visor360_giro una vez por modelo y por visita. */
   var visores360 = [];
   document.querySelectorAll('[data-p-360]').forEach(function (caja) {
     var escena = caja.querySelector('[data-p-360-escena]');
@@ -646,8 +648,9 @@
     var ver = caja.dataset.v ? '?v=' + caja.dataset.v : '';
     var modelo = caja.dataset.modelo || '';
     var i = Math.round((Number(caja.dataset.inicio) || 0) / paso) % N;
-    var fotos = null, cargadas = 0, lista = false;
+    var fotos = null, cargadas = 0, lista = false, tanda = 0;
     var agarre = null;
+    var selPos = caja.querySelector('[data-p-360-posicion]');
 
     // Tamaño: el que ya eligió el navegador para la primera foto (960 en
     // celular, por el <picture>). Si todavía no la eligió, por el ancho.
@@ -675,6 +678,7 @@
     function cargar() {
       if (fotos) return;
       var suf = sufijo();
+      var miTanda = ++tanda;          // al cambiar de posición, la tanda vieja deja de contar
       fotos = [];
       caja.classList.add('is-cargando');
       // Desde acá manda el src que pone pintar(). Antes de sacar el srcset se
@@ -685,6 +689,7 @@
       img.removeAttribute('srcset');
       img.decoding = 'sync';          // cambiar ya decodificada: sin parpadeo
       function una(f, ok) {
+        if (miTanda !== tanda) return;
         f.pLista = ok;
         cargadas++;
         caja.style.setProperty('--p-360-avance', (cargadas / N).toFixed(3));
@@ -743,6 +748,30 @@
       cargar(); usado();
       pintar(i + (e.key === 'ArrowRight' ? 1 : -1));
     });
+
+    // Posición (08/12): otra carpeta con la misma numeración; se queda en el
+    // ángulo en el que estaba. Al abrir el selector se precarga el cuadro de
+    // ese ángulo en las otras posiciones, así el cambio es instantáneo.
+    if (selPos) {
+      var precargar = function () {
+        var suf = sufijo(), c = ('00' + Math.round(i * paso)).slice(-3);
+        [].forEach.call(selPos.options, function (o) {
+          if (!o.selected) new Image().src = o.value + c + suf + '.webp?v=' + o.dataset.v;
+        });
+      };
+      selPos.addEventListener('pointerdown', precargar);
+      selPos.addEventListener('focus', precargar);
+      selPos.addEventListener('change', function () {
+        var o = selPos.options[selPos.selectedIndex];
+        dir = o.value;
+        ver = o.dataset.v ? '?v=' + o.dataset.v : '';
+        if (o.dataset.alt) img.alt = o.dataset.alt;
+        fotos = null; cargadas = 0; lista = false;
+        caja.style.setProperty('--p-360-avance', '0');
+        cargar();
+        medir('visor360_posicion', { modelo: modelo, posicion: o.dataset.clave });
+      });
+    }
 
     if ('IntersectionObserver' in window) {
       // A 150 px de entrar en pantalla: bajar las fotos (no antes: en /showroom/

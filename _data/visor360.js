@@ -61,8 +61,26 @@ const modelos = {
   },
 };
 
+// Posiciones (08/12): si hay otro juego de 36 en images/360/<clave>/<carpeta>/
+// (mismo consultorio, cámara y eje, misma numeración), el visor lleva el
+// selector «Posición» y al cambiar mantiene el ángulo. La primera es la de
+// los cuadros de la carpeta del modelo. La Ginecológica tiene una sola.
+const POSICIONES = [
+  { clave: "sillon", nombre: "Sillón", carpeta: "" },
+  { clave: "plana", nombre: "Plana", carpeta: "plana" },
+];
+
 const datos = { cuadros: 36, orden: ["premium", "gold", "one", "ginecologica"] };
 for (const [clave, m] of Object.entries(modelos)) {
+  const posiciones = POSICIONES
+    .filter((p) => fs.existsSync(path.join(RAIZ, clave, p.carpeta)))
+    .map((p) => ({
+      clave: p.clave,
+      nombre: p.nombre,
+      dir: `/images/360/${clave}/${p.carpeta ? p.carpeta + "/" : ""}`,
+      v: huella(p.carpeta ? `${clave}/${p.carpeta}` : clave),
+      alt: m.alt.replace("en posición sillón", `en posición ${p.nombre.toLowerCase()}`),
+    }));
   datos[clave] = {
     ...m,
     dir: `/images/360/${clave}/`,
@@ -70,6 +88,7 @@ for (const [clave, m] of Object.entries(modelos)) {
     x: (encuadre[clave] && encuadre[clave].visor && encuadre[clave].visor.x) || "50%",
     xBanner: (encuadre[clave] && encuadre[clave].banner && encuadre[clave].banner.x) || "50%",
     v: huella(clave),
+    posiciones: posiciones.length > 1 ? posiciones : null,
   };
 }
 module.exports = datos;

@@ -2560,7 +2560,48 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
    desde 900 px, la foto entera (16:9). El encuadre horizontal del recorte
    de celular de cada modelo (--v360-x) lo calcula `npm run visor360`. */
 
-.p-360 { min-width: 0; }
+.p-360 { min-width: 0; position: relative; }
+/* Selector «Posición» (08/12): pastilla blanca arriba a la izquierda, como
+   «Arrastrá para girarla». El <select> nativo ocupa toda la pastilla
+   (transparente encima), así se toca en cualquier parte y abre la lista
+   del sistema. */
+.p-360-posicion {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px 0 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--p-azul);
+  font-size: var(--fs-chico);
+  box-shadow: 0 4px 14px rgba(10, 41, 86, 0.14);
+  cursor: pointer;
+}
+.p-360-posicion-rotulo { color: var(--p-texto-2); }
+.p-360-posicion select {
+  -webkit-appearance: none;
+          appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0 18px 0 0;
+  margin-right: -18px;
+  background: transparent;
+  color: var(--p-azul);
+  font: inherit;
+  font-weight: var(--fw-accion);
+  cursor: pointer;
+}
+.p-360-posicion select:focus { outline: none; }
+.p-360-posicion:focus-within { outline: 2px solid var(--p-azul); outline-offset: 2px; }
+.p-360-posicion .icono { width: 11px; height: 11px; pointer-events: none; }
+@media (min-width: 900px) {
+  .p-360-posicion { top: 16px; left: 16px; }
+}
 .p-360-escena {
   position: relative;
   aspect-ratio: 4 / 3;
