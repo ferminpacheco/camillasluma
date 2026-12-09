@@ -203,6 +203,14 @@ const PAGINAS = [
     alt: "Lámpara para consultorio estético junto a una camilla eléctrica LUMA.",
   },
   {
+    /* Post del blog "medidas de una camilla". La Premium blanca entera en
+       un gabinete de estética, sin silla. Cuadrada (1.00), va en lienzo. */
+    salida: "medidas-de-una-camilla.jpg",
+    tratamiento: "lienzo",
+    src: "images/luma-premium/luma-premium-blanca-2.webp", // 1.00
+    alt: "Camilla eléctrica LUMA Premium blanca en un gabinete de estética.",
+  },
+  {
     /* Las fotos de stand son verticales (ar 0.55-0.75). Recortarlas se
        comería el 61% del alto, así que van en lienzo.
        La foto vive en /images/the-global-plastic-surgery/ desde el
