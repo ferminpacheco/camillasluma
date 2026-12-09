@@ -11,7 +11,7 @@
   --gris:       #787A79;
   --gris-claro: #D9DDE2;
   --blanco:     #FFFFFF;
-  --fondo:      #F4F6F8; /* bandas y tarjetas (antes crema #EDE8E4: fuera desde 2026-11, el fondo de página es siempre blanco) */
+  --fondo:      #EDE8E4;
 
   /* Aliases de compatibilidad con main.css heredado */
   --color-principal: var(--navy);
@@ -34,82 +34,12 @@
 
   /* Onda ~ como sello gráfico de marca */
   --onda: "~";
-
-  /* ── Escala tipográfica única (propuesta 2026-11) ──────────────
-     Todo el sitio usa estas variables: ninguna sección define su propio
-     font-size. Celular hasta 599 px, tablet de 600 a 1023 px y
-     escritorio desde 1024 px.                    Cel  Tablet  Esc   */
-  --fs-h1: 28px;      /* títulos de página                28   36   44 */
-  --fs-h2: 24px;      /* títulos de sección               24   28   32 */
-  --fs-h3: 18px;      /* títulos de tarjeta               18   19   20 */
-  --fs-bajada: 18px;  /* texto destacado bajo un título   18   19   20 */
-  --fs-cuerpo: 15px;  /*                                  15   16   16 */
-  --fs-chico: 13px;   /*                                  13   13   14 */
-  --fs-rotulo: 11px;  /* mayúsculas                       11   11   12 */
-
-  /* Pesos: títulos 500 (cerca del trazo fino del logo), botones, links y
-     montos 600, cuerpo 400, rótulos 500. */
-  --fw-titulo: 500;
-  --fw-accion: 600;
-  --fw-cuerpo: 400;
-  --fw-rotulo: 500;
-  --ls-rotulo: 0.16em;
-  --lh-titulo: 1.2;
-  --lh-h3: 1.25;
-  --lh-cuerpo: 1.6;
-
-  /* Espacio entre secciones: 48 / 64 / 80, siempre el mismo. */
-  --sec: 48px;
-}
-
-@media (min-width: 600px) {
-  :root {
-    --fs-h1: 36px;
-    --fs-h2: 28px;
-    --fs-h3: 19px;
-    --fs-bajada: 19px;
-    --fs-cuerpo: 16px;
-    --sec: 64px;
-  }
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --fs-h1: 44px;
-    --fs-h2: 32px;
-    --fs-h3: 20px;
-    --fs-bajada: 20px;
-    --fs-chico: 14px;
-    --fs-rotulo: 12px;
-    --sec: 80px;
-  }
-}
-
-/* Base de todo el sitio (también las páginas que siguen con main.css). */
-body {
-  font-size: var(--fs-cuerpo);
-  font-weight: var(--fw-cuerpo);
-  line-height: var(--lh-cuerpo);
-}
-
-h1 { font-size: var(--fs-h1); }
-h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
-
-h1, h2, h3 {
-  font-weight: var(--fw-titulo);
-  letter-spacing: 0;
-}
-
-h1, h2 {
-  line-height: var(--lh-titulo);
-  text-wrap: balance;
 }
 
 /* Poppins — autoalojada (antes venía de Google Fonts).
-   Solo el subset latin (cubre tildes, ñ, ¿¡, comillas y guiones). Pesos
-   400, 500 (títulos), 600 (botones, links y montos) y 700 (solo páginas
-   viejas). base.njk precarga 400, 500 y 600, los de la primera pantalla.
+   Solo el subset latin (cubre tildes, ñ, ¿¡, comillas y guiones) y solo
+   los pesos 400, 600 y 700: el 500 que usaban 3 estilos ahora se ve en
+   400. base.njk precarga 400 y 600, que son los de la primera pantalla.
    Licencia: SIL Open Font License 1.1. */
 @font-face {
   font-family: 'Poppins';
@@ -117,14 +47,6 @@ h1, h2 {
   font-weight: 400;
   font-display: swap;
   src: url('/assets/fonts/poppins-400-latin.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/assets/fonts/poppins-500-latin.woff2') format('woff2');
 }
 
 @font-face {

@@ -16,6 +16,3 @@ gracias.html
 # Planes de trabajo internos: documentacion del equipo, no paginas publicas.
 # Sin esta linea Eleventy los publica en /plans/.
 plans
-
-# Mockups de la propuesta 2026-11: referencia visual, no se publica ni se commitea.
-docs/mockups-2026-11

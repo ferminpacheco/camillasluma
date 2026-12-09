@@ -10,8 +10,7 @@
     "serve": "eleventy --serve --port=8080",
     "og": "node _lib/og-cards.js",
     "galeria": "node _lib/galeria-optimizar.js",
-    "responsive": "node _lib/imagenes-responsive.js",
-    "visor360": "node _lib/visor360.js"
+    "responsive": "node _lib/imagenes-responsive.js"
   },
   "keywords": [],
   "author": "",

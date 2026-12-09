@@ -1,6 +1,6 @@
 {
   "nombre": "LUMA",
-  "tagline": "Equipamiento médico que eleva tu espacio y tu práctica.",
+  "tagline": "Una camilla que eleva tu espacio y tu servicio.",
   "url": "https://camillasluma.com",
   "whatsapp_numero": "+54 9 11 6205-8859",
   "whatsapp_e164": "5491162058859",
@@ -18,7 +18,5 @@
   "mostrar_testimonios_mock": false,
   "garantia_meses": 12,
   "mostrar_gine_urologia_obstetricia": false,
-  "mostrar_podologia": false,
-  "mostrar_precios": false,
-  "consultorios_con_nombre": true
+  "mostrar_podologia": false
 }

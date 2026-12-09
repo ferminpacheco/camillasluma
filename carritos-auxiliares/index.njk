@@ -1,8 +1,5 @@
 ---
 layout: hub.njk
-# Propuesta 2026-11: la foto del banner es un <img> con fetchpriority (el
-# preload lo arma .eleventy.js).
-bodyClass: "p-nueva p-hub-carritos"
 title: "Carritos Auxiliares para Estética | LUMA"
 description: "Carritos auxiliares de diseño para cabinas profesionales: LUMA Cart y LUMA Tech. Mobiliario que acompaña la línea LUMA."
 canonical: "https://camillasluma.com/carritos-auxiliares/"
@@ -28,92 +25,147 @@ faqs:
   - q: "¿Hacen envíos a todo el país?"
     a: |
       <p>Sí. LUMA envía tanto camillas como carritos y accesorios a todo el territorio argentino. Para cotizar el envío a tu ciudad, escribinos por WhatsApp y te pasamos el costo.</p>
+preloadFondo:
+  mobile: "/images/banner-carritos-1-800.webp"
+  desktop: "/images/banner-carritos-1.webp"
 ---
 
-{% from "components/p-macros.njk" import pimg with context %}
-
-{# ── 1. BANNER ── solo LUMA Cart y LUMA Tech: el Cart Gold no se ofrece
-   suelto, solo dentro del set Gold (pedido de LUMA, 30/11). Fotos sin el
-   carrito dorado (se recortó la franja del medio, sin retocar los carritos). Migas ocultas: la
-   ruta queda para lectores de pantalla y el BreadcrumbList sigue. #}
-<section class="p-hub-hero p-hub-hero--cel" style="--hub-x: 50%; --cel-ar: 900 / 1915;" data-p-wa-tapa>
-  {# Celular: foto vertical propia (los dos carritos enteros). #}
-  <picture>
-    <source media="(max-width: 899px)" srcset="{{ '/images/banner-carritos-cel.webp' | asset }}" width="900" height="1915" data-preload="(min-width: 900px)">
-    {{ pimg("/images/banner-carritos-cart-tech-1.webp", "Carritos auxiliares LUMA en una cabina profesional", "100vw", "p-hub-hero-img", "alta") }}
-  </picture>
-  <div class="p-hub-hero-inner p-contenedor">
-    {% set migasOcultas = true %}
-    {% include "components/breadcrumbs.njk" %}
-    {% set migasOcultas = false %}
-    <div class="p-hub-hero-texto">
-      <h1>Carritos auxiliares para cabinas profesionales</h1>
-      <p>Dos modelos para completar tu cabina: el orden del día a día o la aparatología.</p>
-      <div class="p-hub-hero-botones">
-        <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
-        <a href="#showrooms" class="p-btn p-btn--borde-claro" data-track="showroom_click">{% icono "calendar-check" %} Ver en showroom</a>
-      </div>
+<!-- HERO DE CATEGORÍA -->
+<section class="hub-hero hub-hero--imagen"
+         style="--hero-bg-imagen: url('/images/banner-carritos-1.webp'); --hero-bg-imagen-mobile: url('/images/banner-carritos-1-800.webp'); --hero-overlay-op: 0.62;">
+  <div class="hub-hero-inner">
+    <h1>Carritos auxiliares para cabinas profesionales</h1>
+    <p class="hub-bajada">Mobiliario de diseño para completar tu espacio. Dos modelos pensados para distintas necesidades: el orden del día a día o el trabajo con aparatología.</p>
+    <div class="cta-doble">
+      <a href="{{ whatsappLink }}" class="cta-button" target="_blank" rel="noopener">Pedí tu cotización</a>
+      <a href="/nosotros/#showrooms" class="cta-button-light">Ver en showroom</a>
     </div>
   </div>
 </section>
 
-{# ── 2. ELEGÍ TU CARRITO ── #}
-<section class="p-seccion">
-  <div class="p-contenedor">
-    <h2 class="p-h2">Elegí tu carrito</h2>
-    <ul class="p-carritos">
-      <li>
-        <a href="/carritos-auxiliares/luma-cart/" class="p-carrito">
-          <span class="p-carrito-foto">{{ pimg("/images/luma-cart/image-10.webp", "LUMA Cart, carrito auxiliar blanco de diseño curvo", "(max-width: 899px) 100vw, 300px") }}</span>
-          <span class="p-carrito-cuerpo">
-            <span class="p-carrito-tag">Productos e insumos</span>
-            <strong class="p-carrito-nombre">LUMA Cart</strong>
-            <span class="p-carrito-d">3 niveles y diseño curvo minimalista. Para el orden del día a día.</span>
-            <span class="p-carrito-ver">Ver detalle →</span>
-          </span>
-        </a>
-      </li>
-      <li>
-        <a href="/carritos-auxiliares/luma-tech/" class="p-carrito">
-          <span class="p-carrito-foto">{{ pimg("/images/luma-tech/luma-tech-8.webp", "LUMA Tech, carrito reforzado para aparatología", "(max-width: 899px) 100vw, 300px") }}</span>
-          <span class="p-carrito-cuerpo">
-            <span class="p-carrito-tag">Aparatología</span>
-            <strong class="p-carrito-nombre">LUMA Tech</strong>
-            <span class="p-carrito-d">Estructura reforzada, mesa amplia y salida trasera para cables.</span>
-            <span class="p-carrito-ver">Ver detalle →</span>
-          </span>
-        </a>
-      </li>
-    </ul>
+{# La ruta va después del banner, sobre el fondo de la página. #}
+{% set migasHub = true %}
+{% include "components/breadcrumbs.njk" %}
+
+<!-- INTRO -->
+<section class="hub-seccion">
+  <div class="hub-seccion-inner">
+    <h2>Diseño que acompaña tu equipamiento</h2>
+    <p>Los carritos LUMA están diseñados para integrarse naturalmente junto a las camillas y equipos de la línea. Mismo lenguaje visual minimalista, misma atención al detalle. Porque la imagen de tu consultorio no termina en la camilla.</p>
   </div>
 </section>
 
-{# ── 3. ¿CUÁL SE ADAPTA A TU CABINA? ── 2 columnas: en celular entra sin
-   deslizar (cada fila: la característica arriba y los dos valores abajo). #}
-<section class="p-seccion">
-  <div class="p-contenedor">
-    <h2 class="p-h2">¿Cuál se adapta a tu cabina?</h2>
-    <table class="p-comp2">
-      <thead>
-        <tr><td></td><th scope="col">LUMA Cart</th><th scope="col">LUMA Tech</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Niveles</th><td>3</td><td>Mesa y 2 aperturas frontales</td></tr>
-        <tr><th scope="row">Ruedas con traba</th><td>—</td><td>Sí</td></tr>
-        <tr><th scope="row">Gestión de cables</th><td>—</td><td>Apertura trasera y zapatilla</td></tr>
-        <tr><th scope="row">Acabado</th><td>Blanco laqueado</td><td>Blanco y gris plata</td></tr>
-        <tr><th scope="row">Ideal para</th><td>Cabinas generales</td><td>Cabinas con aparatología</td></tr>
-      </tbody>
-    </table>
+<!-- GRILLA DE PRODUCTOS -->
+<section class="hub-seccion bg-fondo">
+  <div class="hub-seccion-inner">
+    <h2>Modelos de la línea</h2>
+    <div class="hub-productos-grid">
+
+      <article class="hub-producto-card">
+        <a href="/carritos-auxiliares/luma-cart/">
+          <div class="hub-producto-imagen">
+            <img
+              src="/images/luma-cart/image-10.webp"
+              alt="LUMA Cart — carrito auxiliar minimalista"
+              width="400"
+              height="300"
+              loading="lazy"
+            >
+          </div>
+          <div class="hub-producto-info">
+            <h3>LUMA Cart</h3>
+            <p>3 niveles · diseño curvo minimalista · ruedas integradas. Para productos y accesorios de uso diario.</p>
+            <span class="hub-ver-detalle">Ver detalle →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="hub-producto-card">
+        <a href="/carritos-auxiliares/luma-tech/">
+          <div class="hub-producto-imagen">
+            <img
+              src="/images/luma-tech/luma-tech-8.webp"
+              alt="LUMA Tech — carrito reforzado para aparatología estética"
+              width="400"
+              height="300"
+              loading="lazy"
+            >
+          </div>
+          <div class="hub-producto-info">
+            <h3>LUMA Tech</h3>
+            <p>Estructura reforzada · mesa amplia · apertura trasera para cables. Para aparatología estética y médica.</p>
+            <span class="hub-ver-detalle">Ver detalle →</span>
+          </div>
+        </a>
+      </article>
+
+    </div>
   </div>
 </section>
 
-{# ── 4. SHOWROOMS ── el bloque único, con la foto de carritos. Reemplaza al
-   cierre viejo «Completá tu cabina…». #}
-{% set showroomFondo = "/images/banner-carritos-cart-tech-1.webp" %}
-{% set showroomTitulo = "Vení a probarlos" %}
-{% include "components/bloque-showroom.njk" %}
+<!-- COMPARADOR -->
+<section class="hub-seccion">
+  <div class="hub-seccion-inner">
+    <h2>¿Cuál se adapta a tu cabina?</h2>
+    <div class="comparador-scroll">
+      <table class="comparador-tabla">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th>LUMA Cart</th>
+            <th>LUMA Tech</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Niveles</td>
+            <td>3</td>
+            <td>Mesa + 2 aperturas frontales</td>
+          </tr>
+          <tr>
+            <td>Cajón</td>
+            <td>—</td>
+            <td>Aperturas frontales</td>
+          </tr>
+          <tr>
+            <td>Ruedas con traba</td>
+            <td>—</td>
+            <td>{% icono "check", "", "Sí" %}</td>
+          </tr>
+          <tr>
+            <td>Gestión de cables</td>
+            <td>—</td>
+            <td>Apertura trasera y zapatilla de enchufes</td>
+          </tr>
+          <tr>
+            <td>Acabado</td>
+            <td>Blanco laqueado brillante</td>
+            <td>Blanco con marcos gris plata</td>
+          </tr>
+          <tr>
+            <td>Ideal para</td>
+            <td>Cabinas generales</td>
+            <td>Cabinas con aparatología</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-{# ── 5. PREGUNTAS ── las 3 de siempre, del front matter (schema FAQPage). #}
-{% set pfTitulo = "Preguntas frecuentes sobre carritos auxiliares" %}
-{% include "components/p-faq.njk" %}
+<!-- CTA CIERRE -->
+<section class="cta-producto-cierre cta-producto-cierre--imagen"
+         style="--cta-bg-imagen: url('/images/banner-carritos-2.webp'); --cta-overlay-op: 0.62; --cta-pad-y: 8.5rem;">
+  <div class="cta-producto-cierre-inner">
+    <h2>Completá tu cabina con accesorios LUMA</h2>
+    <p>Pedí tu cotización o vení a verlos en nuestros showrooms en CABA.</p>
+    {% include "components/cta-doble.njk" %}
+  </div>
+</section>
+
+<!-- FAQ HUB -->
+<!-- FAQ — una sola fuente: `faqs` del front matter (acordeón + schema FAQPage). -->
+{% set faqTitulo = "Preguntas frecuentes sobre carritos auxiliares" %}
+{% set faqFondo = false %}
+{% include "components/faq.njk" %}
+

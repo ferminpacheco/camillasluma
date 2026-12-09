@@ -1,9 +1,5 @@
 ---
 layout: product.njk
-# Propuesta 2026-11: la ficha entera sale de _data/fichas.js con el template
-# components/p-ficha.njk (uno solo para las 4).
-bodyClass: "p-nueva p-ficha-pagina"
-ficha: "premium"
 title: "Camilla Eléctrica LUMA Premium: 3 motores y botonera de pie"
 description: "Camilla eléctrica de 3 motores para centros de estética y cosmetología: botonera de pie, 200 kg de carga y 12 meses de garantía. Pedí tu cotización."
 canonical: "https://camillasluma.com/camillas-electricas/premium/"
@@ -16,6 +12,38 @@ schemaProduct:
   description: "Camilla eléctrica premium de 3 motores con control remoto manual y botonera de pie, y cobertor de cristal. Diseño minimalista para clínicas y centros estéticos."
   image: "/images/camilla-electrica-luma-premium.webp"
   outOfStock: false
+# Preguntas frecuentes: acordeón visible Y schema FAQPage salen de acá
+# (components/faq.njk). "a" es HTML. Ver .eleventy.js → faqsVisibles.
+faqs:
+  - q: "¿Cuántos motores tiene la Camilla LUMA Premium?"
+    a: |
+      <p>La LUMA Premium tiene <strong>3 motores independientes</strong>: uno controla la altura de la camilla, otro el respaldo y otro el apoya-piernas. Esto permite ajustar cada segmento de forma autónoma, sin mover al paciente ni interrumpir el procedimiento.</p>
+  - q: "¿Qué incluye la LUMA Premium?"
+    a: |
+      <p>Incluye la <strong>camilla eléctrica de 3 motores</strong> con control remoto manual y botonera de pie, y el <strong>cobertor de cristal</strong>. Si buscás el equipo con <strong>silla profesional</strong>, la línea que la incluye es la <a href="/camillas-electricas/luma-gold/">LUMA Gold</a>, que además suma el carrito LUMA Cart Gold.</p>
+  - q: "¿En qué colores está disponible?"
+    a: |
+      <p>La LUMA Premium está disponible en <strong>blanco, beige y negro</strong>. La versión dorada dejó de ser un color de este modelo: hoy es una línea propia, la <a href="/camillas-electricas/luma-gold/">LUMA Gold</a>, que suma la silla dorada y el LUMA Cart Gold. Consultá disponibilidad de colores al momento de tu cotización.</p>
+  - q: "¿Sirve para cosmetología y cosmiatría?"
+    a: |
+      <p>Sí. Es la camilla que recomendamos para cabinas de <strong>cosmetología y cosmiatría</strong>: con 3 motores pasás de posición sillón a camilla plana sin que la paciente se levante, y el colchón de 15 cm con espuma 4D la mantiene cómoda en tratamientos largos.</p>
+  - q: "¿Sirve para depilación?"
+    a: |
+      <p>Sí. La altura eléctrica y el respaldo y apoyapiernas reclinables de <strong>0° a 90°</strong> te dejan acceder a cada zona, facial o corporal, sin mover a la paciente. El tapizado de cuero PVC se limpia rápido entre sesiones.</p>
+  - q: "¿Sirve para podología?"
+    si: "mostrar_podologia"
+    confirmar: "FAQ de podología para la LUMA Premium."
+    a: |
+      <p>Sí. El <strong>apoyapiernas motorizado</strong> se regula de 0° a 90° y lleva los pies a la altura de trabajo, y la altura general de la camilla se ajusta a la postura del profesional.</p>
+  - q: "¿Tiene garantía oficial?"
+    a: |
+      <p>Sí. Todos los productos LUMA incluyen <strong>[GARANTIA_MESES] meses de garantía oficial</strong>. Las condiciones completas están en la <a href="[GARANTIA_URL]">página de garantía</a>.</p>
+  - q: "¿Puedo verla antes de comprarla?"
+    a: |
+      <p>Sí. LUMA tiene dos showrooms en CABA — en Palermo y Belgrano — donde podés probar la camilla con turno previo. Es la forma que recomendamos para tomar la decisión: verla, tocarla y experimentarla en persona. <a href="/nosotros/#showrooms">Ver cómo agendarla →</a></p>
+  - q: "¿Qué modos de uso tiene la LUMA Premium?"
+    a: |
+      <p>Tiene <strong>3 modos de uso</strong>: sillón (respaldo elevado, apoyapiernas bajo), semirreclinado (posición intermedia) y camilla plana (superficie totalmente horizontal). Los motores están <strong>certificados CE</strong>, con 6000 N de empuje.</p>
 # ── REELS DE INSTAGRAM ──────────────────────────────────────────
 # Pegá acá las URLs de los reels que muestran la Camilla LUMA Premium.
 # Formato aceptado: https://www.instagram.com/reel/CODIGO/
@@ -29,33 +57,485 @@ instagram_reels:
   - "https://www.instagram.com/p/DaDcws_DH8i/"
   - "https://www.instagram.com/p/DZs1rDUn71n/"
   - "https://www.instagram.com/reel/DZYFj_0gHIq/"
-# Preguntas frecuentes (apéndice A del pedido 27/11): acordeón visible Y
-# schema FAQPage salen de acá. "a" es HTML. Ver .eleventy.js → faqsVisibles.
-faqs:
-  - q: "¿Cuántos motores tiene la LUMA Premium?"
-    a: |
-      <p>Tiene 3 motores independientes: altura, respaldo y apoyapiernas. Ajustás cada parte sin mover al paciente.</p>
-  - q: "¿Qué incluye?"
-    a: |
-      <p>La camilla con control remoto manual y botonera de pie, y el cobertor de cristal. Si buscás el equipo con silla profesional, mirá la <a href="/camillas-electricas/luma-gold/">LUMA Gold</a>.</p>
-  - q: "¿En qué colores está disponible?"
-    a: |
-      <p>En blanco, beige y negro. La versión dorada es una línea propia: la <a href="/camillas-electricas/luma-gold/">LUMA Gold</a>.</p>
-  - q: "¿Sirve para cosmetología y cosmiatría?"
-    a: |
-      <p>Sí. Pasás de sillón a camilla plana sin que la paciente se levante, y el colchón de 15 cm con espuma 4D la mantiene cómoda.</p>
-  - q: "¿Sirve para medicina estética y dermatología?"
-    a: |
-      <p>Sí. La altura eléctrica y el respaldo y apoyapiernas de 0° a 90° te dan la posición justa para procedimientos, inyectables y controles de piel, sin mover al paciente.</p>
-  - q: "¿Tiene garantía oficial?"
-    a: |
-      <p>Sí. Todos los productos LUMA incluyen [GARANTIA_MESES] meses de garantía oficial. Las condiciones completas están en la <a href="[GARANTIA_URL]">página de garantía</a>.</p>
-  - q: "¿Puedo verla antes de comprarla?"
-    a: |
-      <p>Sí. Tenemos dos showrooms en CABA, en Palermo y Belgrano, donde podés probarla con turno previo.</p>
-  - q: "¿Qué modos de uso tiene?"
-    a: |
-      <p>Tres: sillón, semirreclinado y camilla plana.</p>
 ---
 
-{% include "components/p-ficha.njk" %}
+<!-- HERO DE PRODUCTO -->
+<section class="producto-hero">
+  {# La ruta va adentro del hero para tomar su fondo blanco. #}
+  {% include "components/breadcrumbs.njk" %}
+
+  <div class="producto-hero-inner">
+    <div class="producto-hero-imagen">
+      <div class="carousel" data-carousel>
+        <div class="carousel-track">
+          <img
+            src="/images/luma-premium/portada-luma-premium-blanca.webp"
+            srcset="/images/luma-premium/portada-luma-premium-blanca-480.webp 480w, /images/luma-premium/portada-luma-premium-blanca-640.webp 640w, /images/luma-premium/portada-luma-premium-blanca.webp 1024w"
+            sizes="(max-width: 768px) 90vw, (max-width: 1440px) 47vw, 680px"
+            fetchpriority="high"
+            alt="Camilla para cosmetología y estética LUMA Premium, eléctrica, color blanco"
+            class="carousel-slide is-active"
+            width="1024"
+            height="1024"
+            loading="eager"
+          >
+          <img
+            src="/images/luma-premium/portada-luma-premium-beige.webp"
+            srcset="/images/luma-premium/portada-luma-premium-beige-480.webp 480w, /images/luma-premium/portada-luma-premium-beige-640.webp 640w, /images/luma-premium/portada-luma-premium-beige.webp 1024w"
+            sizes="(max-width: 768px) 90vw, (max-width: 1440px) 47vw, 680px"
+            alt="Camilla eléctrica LUMA Premium — color beige"
+            class="carousel-slide"
+            width="1024"
+            height="1024"
+            loading="lazy"
+          >
+          <img
+            src="/images/luma-premium/portada-luma-premium-black.webp"
+            srcset="/images/luma-premium/portada-luma-premium-black-480.webp 480w, /images/luma-premium/portada-luma-premium-black-640.webp 640w, /images/luma-premium/portada-luma-premium-black.webp 1024w"
+            sizes="(max-width: 768px) 90vw, (max-width: 1440px) 47vw, 680px"
+            alt="Camilla eléctrica LUMA Premium — color negro"
+            class="carousel-slide"
+            width="1024"
+            height="1024"
+            loading="lazy"
+          >
+          {# El dorado salió de acá: desde la reunión del 24-08-2026 es un
+             producto propio, /camillas-electricas/luma-gold/, porque suma
+             la silla dorada y el LUMA Cart Gold. No reponerlo como color. #}
+        </div>
+        <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Imagen anterior">
+          {% icono "chevron-left" %}
+        </button>
+        <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Imagen siguiente">
+          {% icono "chevron-right" %}
+        </button>
+        <div class="carousel-dots" data-carousel-dots>
+          <button type="button" class="carousel-dot is-active" data-carousel-goto="0" aria-label="Ver color blanco"></button>
+          <button type="button" class="carousel-dot" data-carousel-goto="1" aria-label="Ver color beige"></button>
+          <button type="button" class="carousel-dot" data-carousel-goto="2" aria-label="Ver color negro"></button>
+        </div>
+      </div>
+    </div>
+    <div class="producto-hero-info">
+      {# Sin mención a la silla: desde el 24-08-2026 no hay stock y la única
+         línea que la incluye es la LUMA Gold. No reponer acá. #}
+      <p class="modelo-tipo">Control Remoto y Botonera de Pie · 3 Motores</p>
+      <h1>LUMA Premium <span class="h1-categoria">Camilla eléctrica de 3 motores para estética</span></h1>
+      <p class="producto-bajada">La camilla eléctrica para tu centro de estética y tu cabina de cosmetología: tecnología funcional y una experiencia superior para el profesional y el paciente.</p>
+      <div class="color-picker" data-color-picker aria-label="Elegí el color de la LUMA Premium">
+        <button type="button" class="color-swatch is-active" data-color-goto="0" style="--swatch-color:#FFFFFF;" aria-label="Color blanco"></button>
+        <button type="button" class="color-swatch" data-color-goto="1" style="--swatch-color:#D8C7AE;" aria-label="Color beige"></button>
+        <button type="button" class="color-swatch" data-color-goto="2" style="--swatch-color:#1A1A1A;" aria-label="Color negro"></button>
+      </div>
+      <p class="producto-nota-color">¿Buscás la versión dorada? Ahora es una línea propia: <a href="/camillas-electricas/luma-gold/">conocé la LUMA Gold</a>, con silla dorada y LUMA Cart Gold incluidos.</p>
+      <div class="producto-badges">
+        <span class="badge">{% icono "shield-alt" %} Garantía oficial</span>
+        <span class="badge">{% icono "truck" %} Envíos a todo el país</span>
+        <span class="badge">{% icono "lightbulb" %} Iluminación LED en la base</span>
+      </div>
+      <div class="cta-doble">
+        <a href="{{ whatsappLink }}" class="cta-button" target="_blank" rel="noopener">Pedí tu cotización</a>
+        <a href="/nosotros/#showrooms" class="cta-button-light">Agendá una visita al showroom</a>
+      </div>
+      <div class="precio-box">
+        <p class="precio-actual">Precio: a consultar</p>
+        <p class="precio-iva-nota">Venta por cotización. Escribinos para recibir el valor actualizado.</p>
+      </div>
+      {% include "components/bloque-pago-envio.njk" %}
+    </div>
+  </div>
+</section>
+
+<!-- DESCRIPCIÓN / PARA QUIÉN ES -->
+<section class="producto-seccion">
+  <div class="producto-seccion-inner">
+    <h2>¿Para quién es la LUMA Premium?</h2>
+    <p>La LUMA Premium es la camilla eléctrica pensada para <strong>centros de estética, cosmetólogas y cosmiatras</strong>, y para profesionales de la dermatología, la cirugía plástica y la medicina estética que exigen el máximo en diseño y funcionalidad. Su estructura elegante y su sistema de 3 motores independientes la convierten en el equipamiento central de cualquier cabina o consultorio de alta gama.</p>
+    {% if site.mostrar_podologia %}
+    <!-- CONFIRMAR CON CLIENTE: sumar podólogas como público de la LUMA Premium. -->
+    <p>También la eligen <strong>podólogas</strong>: el apoyapiernas motorizado lleva los pies a la altura de trabajo sin que la paciente tenga que moverse.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- PARA QUÉ TRATAMIENTOS SIRVE -->
+<section class="producto-seccion bg-fondo">
+  <div class="producto-seccion-inner">
+    <h2>Para qué tratamientos sirve</h2>
+    <div class="cuidado-grid cuidado-grid--4">
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "spa" %}</div>
+        <h3>Estética facial</h3>
+        <p>Posición sillón o semirreclinada y altura eléctrica para trabajar el rostro con la espalda recta: limpiezas faciales, peelings y aparatología facial.</p>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "person" %}</div>
+        <h3>Estética corporal</h3>
+        <p>Camilla plana de 190 cm para masajes, drenaje linfático y aparatología corporal. Los 3 motores ajustan la altura a cada tratamiento.</p>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "wand-magic-sparkles" %}</div>
+        <h3>Depilación</h3>
+        <p>Respaldo y apoyapiernas reclinables de 0° a 90° para llegar a cada zona sin mover a la paciente, con un tapizado que se limpia rápido entre sesiones.</p>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "flask" %}</div>
+        <h3>Cosmiatría</h3>
+        <p>Tratamientos de piel largos con la paciente cómoda: colchón de 15 cm con espuma 4D y posición semirreclinada para cada etapa.</p>
+      </div>
+      {% if site.mostrar_podologia %}
+      <!-- CONFIRMAR CON CLIENTE: sumar podología como tratamiento de la LUMA Premium. -->
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "shoe-prints" %}</div>
+        <h3>Podología</h3>
+        <p>El apoyapiernas motorizado lleva los pies a la altura de trabajo sin esfuerzo, y la altura general se ajusta a la postura del profesional.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% include "components/separador.njk" %}
+
+<!-- BANNER -->
+<section class="producto-seccion" style="padding-top: 0;">
+  <div class="producto-seccion-inner">
+    <figure class="producto-banner">
+      <div class="producto-banner-media">
+        <img
+          src="/images/luma-premium/luma-premium-blanca-1.webp"
+          alt="Camilla eléctrica LUMA Premium blanca — rango de reclinación de respaldo y apoyapiernas"
+          width="1024"
+          height="1024"
+          loading="lazy"
+        >
+        <div class="producto-banner-badge">
+          <span class="producto-banner-badge-num">0°–90°</span>
+          <span class="producto-banner-badge-label">Reclinación</span>
+        </div>
+      </div>
+      <figcaption class="producto-banner-caption">
+        <p>Respaldo y apoyapiernas reclinables de 0° a 90°, con 3 modos de uso: sillón, semirreclinado y camilla plana.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CARACTERÍSTICAS PRINCIPALES -->
+<section class="producto-seccion bg-fondo">
+  <div class="producto-seccion-inner">
+    <div class="producto-ficha reverse">
+      <div class="ficha-imagen">
+        <img
+          src="/images/luma-premium/luma-premium-blanca-3.webp"
+          alt="Detalle de la camilla eléctrica LUMA Premium blanca — base con iluminación LED y botonera"
+          class="camilla-img"
+          width="1024"
+          height="1024"
+          loading="lazy"
+        >
+      </div>
+      <div class="ficha-info">
+        <h2>Características principales</h2>
+        <ul class="features-list">
+          <li>{% icono "check-circle" %} 3 motores independientes: altura general, respaldo y apoyapiernas</li>
+          <li>{% icono "check-circle" %} Motores certificados CE, con 6000 N de empuje</li>
+          <li>{% icono "check-circle" %} Control remoto manual y botonera de pie</li>
+          <li>{% icono "check-circle" %} Respaldo y apoyapiernas reclinables de 0° a 90°</li>
+          <li>{% icono "check-circle" %} Carga máxima de 200 kg (sección central)</li>
+          <li>{% icono "check-circle" %} 3 modos de uso: sillón, semirreclinado y camilla plana</li>
+          <li>{% icono "check-circle" %} Tapizado en cuero PVC resistente, relleno de espuma 4D (colchón de 15 cm)</li>
+          <li>{% icono "check-circle" %} Iluminación LED ambiental en la base</li>
+          <li>{% icono "check-circle" %} Cobertor de cristal incluido</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA TÉCNICA -->
+<section class="producto-seccion">
+  <div class="producto-seccion-inner">
+    <h2>Ficha técnica</h2>
+
+    <div class="producto-ficha">
+      <div class="ficha-imagen">
+        <img
+          src="/images/luma-premium/luma-premium-blanca-2.webp"
+          alt="Camilla eléctrica LUMA Premium blanca — vista de estudio"
+          class="camilla-img"
+          width="1024"
+          height="1024"
+          loading="lazy"
+        >
+      </div>
+      <div class="ficha-info tabla-specs-grupo">
+        <h3>Sistema eléctrico y capacidad</h3>
+        <table class="tabla-specs">
+          <tbody>
+            <tr><td>Cantidad de motores</td><td>3 (altura general, respaldo, apoyapiernas)</td></tr>
+            <tr><td>Empuje del motor</td><td>6000 N</td></tr>
+            <tr><td>Certificación de motores</td><td>Motores certificados CE</td></tr>
+            <tr><td>Alimentación</td><td>AC 100–245 V · 50/65 Hz</td></tr>
+            <tr><td>Potencia máxima</td><td>300 W</td></tr>
+            <tr><td>Control</td><td>Control remoto manual y botonera de pie</td></tr>
+            <tr><td>Carga máxima</td><td>200 kg (sección central)</td></tr>
+            <tr><td>Ángulo de reclinación del respaldo</td><td>0° a 90°</td></tr>
+            <tr><td>Ángulo de regulación del apoyapiernas</td><td>0° a 90°</td></tr>
+            <tr><td>Recorrido de elevación</td><td>12 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>Dimensiones</h3>
+
+    <div class="producto-ficha reverse">
+      <div class="ficha-imagen">
+        <img
+          src="/images/luma-premium/luma-premium-blanca-4.webp"
+          alt="Camilla eléctrica LUMA Premium blanca — posición sillón"
+          class="camilla-img"
+          width="1024"
+          height="1024"
+          loading="lazy"
+        >
+      </div>
+      <div class="ficha-info tabla-specs-grupo">
+        <p style="font-weight: 600; margin-bottom: 0.5rem;">Posición sillón</p>
+        <table class="tabla-specs">
+          <tbody>
+            <tr><td>Largo total</td><td>190 cm</td></tr>
+            <tr><td>Almohada (ancho × alto)</td><td>44 × 31 cm</td></tr>
+            <tr><td>Sección de cabecera</td><td>44 cm</td></tr>
+            <tr><td>Sección de respaldo</td><td>70 cm</td></tr>
+            <tr><td>Rango de altura</td><td>60 – 76 cm</td></tr>
+            <tr><td>Largo de la base</td><td>120 cm</td></tr>
+            <tr><td>Ancho de la base</td><td>50 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="producto-ficha">
+      <div class="ficha-imagen">
+        <img
+          src="/images/luma-premium/luma-premium-blanca-5.webp"
+          alt="Camilla eléctrica LUMA Premium — posición camilla plana"
+          class="camilla-img"
+          width="1024"
+          height="1024"
+          loading="lazy"
+        >
+      </div>
+      <div class="ficha-info tabla-specs-grupo">
+        <p style="font-weight: 600; margin-bottom: 0.5rem;">Posición camilla plana</p>
+        <table class="tabla-specs">
+          <tbody>
+            <tr><td>Largo total</td><td>190 cm</td></tr>
+            <tr><td>Ancho</td><td>71 cm</td></tr>
+            <tr><td>Rango de altura</td><td>60 – 76 cm</td></tr>
+            <tr><td>Largo de la base</td><td>120 cm</td></tr>
+            <tr><td>Ancho de la base</td><td>50 cm</td></tr>
+            <tr><td>Alto de la base</td><td>8 cm</td></tr>
+          </tbody>
+        </table>
+        <p class="placeholder-note" style="margin-top: 0.75rem;">Puede haber una diferencia de 1 a 5 mm en las medidas de cada unidad terminada. Prevalece el producto real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA DE CLIENTES — fotos reales de clientes, filtradas por modelo -->
+{% set galeriaModelo = "premium" %}
+{% include "components/galeria-clientes.njk" %}
+
+<!-- GARANTÍA (bloque corto) -->
+<section class="producto-seccion bg-fondo" style="padding-top: 1rem; padding-bottom: 1rem;">
+  <div class="producto-seccion-inner">
+    {% include "components/bloque-garantia.njk" %}
+  </div>
+</section>
+
+<!-- CTA CIERRE -->
+<section class="cta-producto-cierre cta-producto-cierre--imagen" style="--cta-bg-imagen: url('/images/camilla-electrica-luma-premium.webp');">
+  <div class="cta-producto-cierre-inner">
+    <h2>¿Querés ver la LUMA Premium en persona?</h2>
+    <p>Vení a nuestros showrooms en CABA o pedí tu cotización personalizada.</p>
+    {% include "components/cta-doble.njk" %}
+  </div>
+</section>
+
+<!-- MATERIALES Y CONSTRUCCIÓN -->
+<section class="producto-seccion">
+  <div class="producto-seccion-inner">
+    <h2>Materiales y construcción</h2>
+    <div class="material-cards-grid">
+      <div class="material-card">
+        <div class="material-card-icono">{% icono "layer-group" %}</div>
+        <h3>Estructura interna</h3>
+        <p>Placa multilaminada + espuma de alta densidad + herrajes metálicos</p>
+      </div>
+      <div class="material-card">
+        <div class="material-card-icono">{% icono "up-down" %}</div>
+        <h3>Estructura de elevación</h3>
+        <p>Marco metálico</p>
+      </div>
+      <div class="material-card">
+        <div class="material-card-icono">{% icono "couch" %}</div>
+        <h3>Tapizado</h3>
+        <p>Cuero PVC, resistente a la abrasión y a las manchas</p>
+      </div>
+      <div class="material-card">
+        <div class="material-card-icono">{% icono "cloud" %}</div>
+        <h3>Relleno</h3>
+        <p>Espuma de alta densidad "4D" de alta resiliencia</p>
+      </div>
+      <div class="material-card">
+        <div class="material-card-icono">{% icono "ruler-vertical" %}</div>
+        <h3>Espesor del colchón</h3>
+        <p>15 cm</p>
+      </div>
+      <div class="material-card">
+        <div class="material-card-icono">{% icono "lightbulb" %}</div>
+        <h3>Iluminación</h3>
+        <p>Luz LED ambiental en la base</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "components/separador.njk" %}
+
+<!-- DIFERENCIALES / POSICIONAMIENTO -->
+<section class="producto-seccion">
+  <div class="producto-seccion-inner">
+    <h2>¿Por qué LUMA Premium?</h2>
+    <p>En el mercado argentino conviven dos extremos: las camillas italianas importadas (precio muy alto, tiempos de entrega largos) y las fábricas nacionales masivas (precio bajo, calidad y diseño que no acompañan la imagen de un consultorio premium). LUMA ocupa el lugar del medio con intención: diseño minimalista y acabados premium de nivel importado, con precio local, stock en Argentina y respaldo directo.</p>
+    <ul class="features-list" style="margin-top: 1.5rem;">
+      <li>{% icono "check-circle" %} Diseño minimalista y elegante que eleva la imagen de tu espacio</li>
+      <li>{% icono "check-circle" %} Acabados premium: tapizado de alta densidad, estructura robusta</li>
+      <li>{% icono "check-circle" %} Stock en Argentina, entrega sin demoras de importación</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRODUCTOS RELACIONADOS -->
+<section class="producto-seccion">
+  <div class="producto-seccion-inner">
+    <h2>Otros equipos LUMA</h2>
+    <div class="relacionados-grid">
+      <a href="/camillas-electricas/one/" class="relacionado-card">
+        <img src="/images/luma-one/luma-one-9.webp" alt="Camilla eléctrica LUMA One" width="300" height="300" loading="lazy">
+        <span>LUMA One<span class="relacionado-desc">Camilla eléctrica de 3 motores con remoto manual y botonera de pie</span></span>
+      </a>
+      <a href="/camillas-electricas/luma-gold/" class="relacionado-card">
+        <img src="/images/luma-gold/portada-luma-gold.webp" alt="Set LUMA Gold: camilla de base dorada, silla profesional y carrito auxiliar" width="300" height="300" loading="lazy">
+        <span>LUMA Gold<span class="relacionado-desc">La versión dorada, con silla y Cart Gold incluidos</span></span>
+      </a>
+      <a href="/luminarias/" class="relacionado-card">
+        <img src="/images/luma_luminaria.webp" alt="Luminaria LED LUMA para consultorio" width="300" height="300" loading="lazy">
+        <span>Luminaria LED LUMA<span class="relacionado-desc">Lámpara LED para consultorio estético</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ — una sola fuente: `faqs` del front matter (acordeón + schema FAQPage). -->
+{% set faqTitulo = "Preguntas frecuentes sobre la LUMA Premium" %}
+{% include "components/faq.njk" %}
+
+<!-- REELS DE INSTAGRAM -->
+{% set reelsFullBleed = true %}
+{% set reelsTitulo = "La LUMA Premium en acción" %}
+{% set reelsBajada = "Mirá la camilla funcionando en consultorios reales, en nuestro Instagram." %}
+{% include "components/bloque-reels.njk" %}
+
+{#- TESTIMONIOS MOCK OCULTOS (24/09/2026): son inventados y la web ya tiene
+    prueba social real (galería de clientes). NO se borran: para volver a
+    mostrarlos, poner "mostrar_testimonios_mock": true en _data/site.json. #}
+{% if site.mostrar_testimonios_mock %}
+<!-- TESTIMONIOS -->
+<!-- Testimonios mock (no verificados). Fuente: luma-testimonios.md.
+     IMPORTANTE: NO agregar schema Review/AggregateRating hasta contar con reseñas reales. -->
+<section class="testimonio-producto">
+  <div class="testimonio-producto-inner">
+    <h2>Lo que dicen los profesionales</h2>
+    <div class="testimonio-carousel" data-testimonio-carousel>
+      <button type="button" class="testimonio-carousel-nav testimonio-carousel-prev" data-testimonio-prev aria-label="Testimonio anterior">
+        {% icono "chevron-left" %}
+      </button>
+
+      <div class="testimonio-carousel-viewport">
+        <div class="testimonio-carousel-track">
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p>"La atención al detalle se nota apenas la tocás, un salto de calidad total."</p>
+              <footer>
+                <strong>Dra. Valentina Suárez — Dermatóloga</strong><br>
+                <span>Palermo, CABA</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p>"Mis pacientes preguntan por la camilla antes de preguntar por el tratamiento."</p>
+              <footer>
+                <strong>Dr. Martín Ibarra — Cirujano Plástico</strong><br>
+                <span>Recoleta, CABA</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p>"Silenciosa, estable y con un terminado que eleva todo el consultorio."</p>
+              <footer>
+                <strong>Dra. Carla Domínguez — Médica Estética</strong><br>
+                <span>Nueva Córdoba, Córdoba, Córdoba</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="4 de 5 estrellas">★★★★☆</div>
+              {# Este testimonio hablaba de la versión dorada. Se reescribió al
+                 separar la línea Gold (24-08-2026): en esta página el dorado
+                 ya no es una opción. Sigue siendo mock, como todos. #}
+              <p>"El terminado en negro le cambió la cara a mi sala de espera."</p>
+              <footer>
+                <strong>Dr. Ezequiel Paredes — Cirujano Plástico</strong><br>
+                <span>Guaymallén, Mendoza, Mendoza</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p>"Tres motores independientes, cero vibraciones, exactamente lo que necesitaba."</p>
+              <footer>
+                <strong>Dra. Lucía Ferreyra — Dermatóloga</strong><br>
+                <span>Belgrano, CABA</span>
+              </footer>
+            </blockquote>
+          </div>
+
+        </div>
+      </div>
+
+      <button type="button" class="testimonio-carousel-nav testimonio-carousel-next" data-testimonio-next aria-label="Testimonio siguiente">
+        {% icono "chevron-right" %}
+      </button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+

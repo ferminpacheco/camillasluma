@@ -7,37 +7,33 @@ ogImage: "/images/og/garantia.jpg"
 ogImageAlt: "LUMA — Camillas eléctricas y equipamiento médico estético."
 # Mensaje precargado del link de WhatsApp en esta página (ver _data/eleventyComputed.js).
 waMensaje: "Hola! Tengo una consulta sobre la garantía de mi equipo LUMA."
-# Diseño nuevo (02/12): mismo contenido, con el sistema de la propuesta
-# 2026-11 (bandas, tarjetas, botones y acordeón). Header sobre la foto.
-bodyClass: "p-nueva p-sobre-foto p-garantia-pagina"
 ---
 
-{% from "components/p-macros.njk" import pimg with context %}
-
 <!-- HERO -->
-<section class="p-gar-hero">
-  {{ pimg("/images/fondo-4.webp", "", "100vw", "p-gar-hero-img", "alta") }}
-  <div class="p-contenedor p-gar-hero-inner">
+<section class="nosotros-hero">
+  <div class="nosotros-hero-inner">
     <h1>Garantía oficial LUMA</h1>
-    <p class="p-gar-hero-bajada">Cada equipo LUMA tiene <strong>12 meses de garantía oficial</strong> desde la fecha de compra, sobre fallas de origen relacionadas con fabricación, materiales y ensamblado.</p>
+    <p class="nosotros-bajada">Cada equipo LUMA tiene <strong>12 meses de garantía oficial</strong> desde la fecha de compra, sobre fallas de origen relacionadas con fabricación, materiales y ensamblado.</p>
   </div>
 </section>
 
 <!-- COBERTURA -->
-<section class="p-seccion p-gar-cubre">
-  <div class="p-contenedor">
-    <h2 class="p-h2">¿Qué cubre la garantía?</h2>
-    <p class="p-bajada">La garantía LUMA cubre <strong>12 meses desde la fecha de compra</strong>, sobre fallas de origen relacionadas con fabricación, materiales y ensamblado.</p>
-    <ul class="p-garantia-cards">
-      <li>
-        <div class="p-garantia-card-titulo"><span class="p-circulo">{% icono "industry" %}</span><h3>Fabricación, materiales y ensamblado</h3></div>
+<section class="producto-seccion">
+  <div class="producto-seccion-inner">
+    <h2>¿Qué cubre la garantía?</h2>
+    <p>La garantía LUMA cubre <strong>12 meses desde la fecha de compra</strong>, sobre fallas de origen relacionadas con fabricación, materiales y ensamblado.</p>
+    <div class="cuidado-grid cuidado-grid--2">
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "industry" %}</div>
+        <h3>Fabricación, materiales y ensamblado</h3>
         <p>Cubrimos cualquier falla de origen relacionada con cómo se fabricó tu equipo, con qué materiales y cómo se ensambló.</p>
-      </li>
-      <li>
-        <div class="p-garantia-card-titulo"><span class="p-circulo">{% icono "bolt" %}</span><h3>Motores, comandos y sistema eléctrico</h3></div>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "bolt" %}</div>
+        <h3>Motores, comandos y sistema eléctrico</h3>
         <p>En los modelos eléctricos, la garantía cubre el correcto funcionamiento de motores, comandos y sistema eléctrico, siempre que el equipo se haya usado conforme a su uso previsto.</p>
-      </li>
-    </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -47,62 +43,62 @@ bodyClass: "p-nueva p-sobre-foto p-garantia-pagina"
    El proceso sigue vigente en el PDF oficial. No reponer sin confirmacion. #}
 
 <!-- EXCLUSIONES -->
-<section class="p-seccion p-gar-pierde">
-  <div class="p-contenedor">
-    <h2 class="p-h2">¿Cuándo se pierde la garantía?</h2>
-    <p class="p-bajada">La garantía pierde validez ante:</p>
-    <ul class="p-gar-lista">
-      <li><span class="p-circulo">{% icono "ban" %}</span>Uso indebido, negligente o distinto al recomendado.</li>
-      <li><span class="p-circulo">{% icono "ban" %}</span>Incumplimiento de las pautas de uso, cuidado y mantenimiento indicadas por LUMA.</li>
-      <li><span class="p-circulo">{% icono "ban" %}</span>Sobrecarga, golpes, caídas o exposición a humedad, líquidos, químicos o agentes corrosivos.</li>
-      <li><span class="p-circulo">{% icono "ban" %}</span>Intervenciones, modificaciones o reparaciones realizadas por terceros no autorizados.</li>
-      <li><span class="p-circulo">{% icono "ban" %}</span>Desgaste natural por uso normal.</li>
+<section class="producto-seccion">
+  <div class="producto-seccion-inner">
+    <h2>¿Cuándo se pierde la garantía?</h2>
+    <p>La garantía pierde validez ante:</p>
+    <ul class="features-list" style="max-width: 700px;">
+      <li>{% icono "ban" %} Uso indebido, negligente o distinto al recomendado.</li>
+      <li>{% icono "ban" %} Incumplimiento de las pautas de uso, cuidado y mantenimiento indicadas por LUMA.</li>
+      <li>{% icono "ban" %} Sobrecarga, golpes, caídas o exposición a humedad, líquidos, químicos o agentes corrosivos.</li>
+      <li>{% icono "ban" %} Intervenciones, modificaciones o reparaciones realizadas por terceros no autorizados.</li>
+      <li>{% icono "ban" %} Desgaste natural por uso normal.</li>
     </ul>
   </div>
 </section>
 
-<!-- CONTACTO: banda azul como las del sitio nuevo. -->
-<section class="p-seccion p-seccion--azul p-gar-contacto">
-  <div class="p-contenedor">
-    <h2 class="p-h2">¿Necesitás hacer válida tu garantía?</h2>
-    <p class="p-bajada">Escribinos y coordinamos la evaluación de tu equipo.</p>
-    <div class="p-gar-botones">
-      <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Escribinos por WhatsApp</a>
-      <a href="mailto:{{ site.email }}" class="p-btn p-btn--borde-claro">{% icono "envelope" %} {{ site.email }}</a>
+<!-- CONTACTO -->
+<section class="producto-seccion bg-fondo">
+  <div class="producto-seccion-inner">
+    <h2>¿Necesitás hacer válida tu garantía?</h2>
+    <p>Escribinos y coordinamos la evaluación de tu equipo.</p>
+    <div class="cta-doble">
+      <a href="{{ whatsappLink }}" class="cta-button" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      <a href="mailto:{{ site.email }}" class="cta-button-light">{{ site.email }}</a>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="p-seccion p-faq">
-  <div class="p-contenedor p-faq-inner">
-    <h2 class="p-h2">Preguntas frecuentes sobre la garantía</h2>
-    <div>
+<section class="faq-seccion">
+  <div class="faq-inner">
+    <h2>Preguntas frecuentes sobre la garantía</h2>
+    <div class="faq-lista">
 
-      <details class="p-faq-item">
+      <details class="faq-item">
         <summary>¿Cuánto dura la garantía de LUMA?</summary>
-        <div class="p-faq-respuesta">
+        <div class="faq-respuesta">
           <p><strong>12 meses desde la fecha de compra</strong>, sobre fallas de origen relacionadas con fabricación, materiales y ensamblado.</p>
         </div>
       </details>
 
-      <details class="p-faq-item">
+      <details class="faq-item">
         <summary>¿La garantía cubre los motores?</summary>
-        <div class="p-faq-respuesta">
+        <div class="faq-respuesta">
           <p>Sí. En los modelos eléctricos, la garantía cubre motores, comandos y sistema eléctrico, siempre que el equipo se haya usado conforme a su uso previsto.</p>
         </div>
       </details>
 
-      <details class="p-faq-item">
+      <details class="faq-item">
         <summary>¿Qué situaciones no cubre la garantía?</summary>
-        <div class="p-faq-respuesta">
+        <div class="faq-respuesta">
           <p>No cubre uso indebido o distinto al recomendado, incumplimiento de las pautas de cuidado, sobrecarga, golpes, caídas, exposición a humedad o químicos, intervenciones de terceros no autorizados, ni el desgaste natural por uso.</p>
         </div>
       </details>
 
-      <details class="p-faq-item">
+      <details class="faq-item">
         <summary>¿Cómo hago válida mi garantía?</summary>
-        <div class="p-faq-respuesta">
+        <div class="faq-respuesta">
           <p>Escribinos por WhatsApp al <a href="{{ whatsappLink }}" target="_blank" rel="noopener">{{ site.whatsapp_numero }}</a> o a <a href="mailto:{{ site.email }}">{{ site.email }}</a> y coordinamos la evaluación de tu equipo.</p>
         </div>
       </details>
@@ -112,9 +108,9 @@ bodyClass: "p-nueva p-sobre-foto p-garantia-pagina"
 </section>
 
 <!-- DESCARGA PDF (secundaria) -->
-<section class="p-seccion p-gar-pdf">
-  <div class="p-contenedor">
-    <a href="{{ site.garantia_pdf }}" target="_blank" rel="noopener" class="p-link p-gar-pdf-link">
+<section class="producto-seccion" style="padding-top: 0; padding-bottom: var(--space-lg); text-align: center;">
+  <div class="producto-seccion-inner">
+    <a href="{{ site.garantia_pdf }}" target="_blank" rel="noopener" class="pdf-descarga-link">
       {% icono "file-pdf" %} Descargar garantía en PDF
     </a>
   </div>

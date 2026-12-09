@@ -5,8 +5,7 @@
 
     {% include "components/bloque-pago-envio.njk" %}
 
-  En uso en LUMA Cart y LUMA Tech (las camillas y la luminaria usan
-  components/p-ficha.njk).
+  En uso en las 7 páginas de producto (3 camillas, 3 carritos, luminarias).
   UNA sola fuente de verdad: si cambian los medios de pago o la política de
   envíos, se cambia acá y se propaga a las 7.
 
@@ -30,11 +29,5 @@
       <strong>Envíos a todo el país.</strong>
       Envío <strong>gratuito</strong> a CABA y GBA.
     </span>
-  </p>
-  {# Entrega inmediata: confirmada por LUMA el 30/11 para los carritos
-     (hoy este bloque solo lo usan LUMA Cart y LUMA Tech). #}
-  <p class="pago-envio-item">
-    {% icono "box-open" %}
-    <span><strong>Entrega inmediata.</strong></span>
   </p>
 </div>

@@ -1,9 +1,5 @@
 ---
 layout: product.njk
-# Propuesta 2026-11: la ficha entera sale de _data/fichas.js con el template
-# components/p-ficha.njk (uno solo para las 4).
-bodyClass: "p-nueva p-ficha-pagina"
-ficha: "one"
 title: "Camilla Eléctrica One 3 Motores | LUMA"
 description: "Camilla médica para consultorio: eléctrica de 3 motores con remoto manual y botonera de pie, 200 kg de carga y reclinación de 0° a 90°. Pedí tu cotización."
 canonical: "https://camillasluma.com/camillas-electricas/one/"
@@ -13,9 +9,39 @@ ogImageAlt: "Camilla eléctrica LUMA One de 3 motores en un consultorio médico.
 waMensaje: "Hola! Quiero más información sobre la Camilla LUMA One."
 schemaProduct:
   name: "Camilla Eléctrica One LUMA"
-  description: "Camilla eléctrica de 3 motores con control remoto manual y botonera de pie, carga máxima 200 kg y ángulos de reclinación de 0° a 90° en respaldo y apoyapiernas. Elegida por cirujanos plásticos, dermatólogos y médicos estéticos."
-  image: "/images/luma-one/luma-one-marmol-sillon.webp"
+  description: "Camilla eléctrica de 3 motores con control remoto manual y botonera de pie, carga máxima 200 kg y ángulos de reclinación de 0° a 90° en respaldo y apoyapiernas. Opción accesible de la línea LUMA."
+  image: "/images/luma-one/luma-one-1.webp"
   outOfStock: false
+# Preguntas frecuentes: acordeón visible Y schema FAQPage salen de acá
+# (components/faq.njk). "a" es HTML. Ver .eleventy.js → faqsVisibles.
+faqs:
+  - q: "¿En qué se diferencia la LUMA One de la Premium?"
+    a: |
+      <p>La <strong>LUMA One</strong> es la opción de entrada a la línea: comparte los 3 motores y el doble control —remoto manual y botonera de pie—, con un precio más accesible. <a href="/camillas-electricas/premium/">Ver LUMA Premium →</a></p>
+  - q: "¿Cuántos motores tiene y cómo se controla?"
+    a: |
+      <p>Tiene <strong>3 motores independientes</strong> — altura general, respaldo y apoyapiernas — con <strong>control remoto manual y botonera de pie</strong>.</p>
+  - q: "¿Cuál es la carga máxima y los ángulos de regulación?"
+    a: |
+      <p>Soporta hasta <strong>200 kg</strong> en la sección central. El respaldo y el apoyapiernas se reclinan de <strong>0° a 90°</strong> cada uno, de forma independiente.</p>
+  - q: "¿Qué alimentación eléctrica necesita?"
+    a: |
+      <p>Funciona con <strong>AC 100–130 V o 220–240 V</strong>, con una potencia máxima de <strong>300 W</strong>.</p>
+  - q: "¿Qué camilla médica conviene para un consultorio?"
+    a: |
+      <p>Para un consultorio con muchas consultas por día conviene una <strong>camilla eléctrica</strong>: regulás altura, respaldo y apoyapiernas sin esfuerzo y el paciente sube y baja con facilidad. La LUMA One tiene 3 motores, control remoto manual y botonera de pie, y soporta hasta 200 kg. Si tu consultorio es de estética, la indicada es la <a href="/camillas-electricas/premium/">LUMA Premium</a>.</p>
+  - q: "¿Cuánto mide y cuánto espacio necesita?"
+    a: |
+      <p>Extendida mide <strong>185 cm de largo</strong> (222 cm con cabezal y apoyapiernas) y <strong>79 cm de ancho</strong> (83 cm con reposabrazos). La altura de la base va de 60 a 80 cm. Además de esas medidas, dejá espacio libre alrededor para moverte y trabajar cómodo de los dos lados.</p>
+  - q: "¿Cuánto cuesta una camilla médica eléctrica?"
+    a: |
+      <p>El precio depende de la configuración y del equipamiento que elijas, por eso trabajamos con <strong>cotización personalizada</strong>. Escribinos por WhatsApp y te enviamos el valor actualizado, o vení a verla a nuestros <a href="/nosotros/#showrooms">showrooms en CABA</a>.</p>
+  - q: "¿En qué se diferencia de una camilla fija o hidráulica?"
+    a: |
+      <p>Una camilla fija no se regula, y una hidráulica se ajusta con un pedal de bombeo. La LUMA One mueve <strong>altura, respaldo y apoyapiernas con 3 motores eléctricos</strong>, desde el control remoto o la botonera de pie: cada ajuste es preciso, no requiere esfuerzo y te deja las manos libres.</p>
+  - q: "¿Tiene garantía oficial?"
+    a: |
+      <p>Sí. Todos los productos LUMA incluyen <strong>[GARANTIA_MESES] meses de garantía oficial</strong>. Las condiciones completas están en la <a href="[GARANTIA_URL]">página de garantía</a>.</p>
 # ── REELS DE INSTAGRAM ────────────────────────────────────
 # URLs tomadas de docs/luma-one-ficha-tecnica.md.
 # Formato aceptado: https://www.instagram.com/reel/CODIGO/ (o /p/CODIGO/).
@@ -25,30 +51,453 @@ instagram_reels:
   - "https://www.instagram.com/reel/Db8Vx44AjeG/"
   - "https://www.instagram.com/reel/DbdUuGsD5Ea/"
   - "https://www.instagram.com/reel/DbJd31LMidG/"
-# Preguntas frecuentes (apéndice A del pedido 27/11): acordeón visible Y
-# schema FAQPage salen de acá. "a" es HTML. Ver .eleventy.js → faqsVisibles.
-faqs:
-  - q: "¿Para quién es la LUMA One?"
-    a: |
-      <p>Para centros de estética y profesionales que pasan de una camilla fija a una eléctrica.</p>
-  - q: "¿Cuántos motores tiene y cómo se controla?"
-    a: |
-      <p>3 motores independientes, con control remoto manual y botonera de pie.</p>
-  - q: "¿Qué tratamientos puedo hacer?"
-    a: |
-      <p>Cosmetología facial, pestañas y cejas, depilación y tratamientos corporales.</p>
-  - q: "¿Cuánto mide y cuánto espacio necesita?"
-    a: |
-      <p>Extendida mide 185 cm (222 cm con cabezal y apoyapiernas) y 55 cm de ancho (82 cm con reposabrazos).</p>
-  - q: "¿En qué se diferencia de una hidráulica?"
-    a: |
-      <p>La hidráulica se ajusta con un pedal de bombeo; la One mueve todo con 3 motores, desde el remoto o la botonera de pie.</p>
-  - q: "¿Tiene garantía oficial?"
-    a: |
-      <p>Sí. Todos los productos LUMA incluyen [GARANTIA_MESES] meses de garantía oficial. Las condiciones completas están en la <a href="[GARANTIA_URL]">página de garantía</a>.</p>
-  - q: "¿Puedo verla antes de comprarla?"
-    a: |
-      <p>Sí. Tenemos dos showrooms en CABA, en Palermo y Belgrano, donde podés probarla con turno previo.</p>
 ---
 
-{% include "components/p-ficha.njk" %}
+<!-- HERO DE PRODUCTO -->
+<section class="producto-hero">
+  {# La ruta va adentro del hero para tomar su fondo blanco. #}
+  {% include "components/breadcrumbs.njk" %}
+
+  <div class="producto-hero-inner">
+    <div class="producto-hero-imagen">
+      <div class="carousel" data-carousel>
+        <div class="carousel-track">
+          <img
+            src="/images/luma-one/luma-one-3.webp"
+            srcset="/images/luma-one/luma-one-3-480.webp 480w, /images/luma-one/luma-one-3-640.webp 640w, /images/luma-one/luma-one-3.webp 1086w"
+            sizes="(max-width: 768px) 90vw, (max-width: 1440px) 47vw, 680px"
+            fetchpriority="high"
+            alt="Camilla eléctrica LUMA One en un consultorio médico — vista general"
+            class="carousel-slide is-active"
+            width="1086"
+            height="1448"
+            loading="eager"
+          >
+          <img
+            src="/images/luma-one/luma-one-2.webp"
+            srcset="/images/luma-one/luma-one-2-480.webp 480w, /images/luma-one/luma-one-2-640.webp 640w, /images/luma-one/luma-one-2.webp 1024w"
+            sizes="(max-width: 768px) 90vw, (max-width: 1440px) 47vw, 680px"
+            alt="Camilla eléctrica LUMA One — vista frontal de estudio"
+            class="carousel-slide"
+            width="1024"
+            height="1024"
+            loading="lazy"
+          >
+          <img
+            src="/images/luma-one/luma-one-6.webp"
+            srcset="/images/luma-one/luma-one-6-480.webp 480w, /images/luma-one/luma-one-6-640.webp 640w, /images/luma-one/luma-one-6.webp 1024w"
+            sizes="(max-width: 768px) 90vw, (max-width: 1440px) 47vw, 680px"
+            alt="Camilla eléctrica LUMA One en un consultorio médico — vista lateral"
+            class="carousel-slide"
+            width="1024"
+            height="1024"
+            loading="lazy"
+          >
+          <img
+            src="/images/luma-one/luma-one-7.webp"
+            srcset="/images/luma-one/luma-one-7-480.webp 480w, /images/luma-one/luma-one-7-640.webp 640w, /images/luma-one/luma-one-7.webp 1024w"
+            sizes="(max-width: 768px) 90vw, (max-width: 1440px) 47vw, 680px"
+            alt="Camilla eléctrica LUMA One — detalle de diseño"
+            class="carousel-slide"
+            width="1024"
+            height="1024"
+            loading="lazy"
+          >
+          <img
+            src="/images/luma-one/luma-one-9.webp"
+            srcset="/images/luma-one/luma-one-9-480.webp 480w, /images/luma-one/luma-one-9-640.webp 640w, /images/luma-one/luma-one-9.webp 1024w"
+            sizes="(max-width: 768px) 90vw, (max-width: 1440px) 47vw, 680px"
+            alt="Camilla eléctrica LUMA One — vista adicional"
+            class="carousel-slide"
+            width="1024"
+            height="1024"
+            loading="lazy"
+          >
+        </div>
+        <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Imagen anterior">
+          {% icono "chevron-left" %}
+        </button>
+        <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Imagen siguiente">
+          {% icono "chevron-right" %}
+        </button>
+        <div class="carousel-dots" data-carousel-dots>
+          <button type="button" class="carousel-dot is-active" data-carousel-goto="0" aria-label="Ver imagen 1"></button>
+          <button type="button" class="carousel-dot" data-carousel-goto="1" aria-label="Ver imagen 2"></button>
+          <button type="button" class="carousel-dot" data-carousel-goto="2" aria-label="Ver imagen 3"></button>
+          <button type="button" class="carousel-dot" data-carousel-goto="3" aria-label="Ver imagen 4"></button>
+          <button type="button" class="carousel-dot" data-carousel-goto="4" aria-label="Ver imagen 5"></button>
+        </div>
+      </div>
+    </div>
+    <div class="producto-hero-info">
+      <p class="modelo-tipo">Consultorio Médico · 200 kg de Carga</p>
+      <h1>LUMA One <span class="h1-categoria">Camilla eléctrica de 3 motores con remoto manual y botonera de pie</span></h1>
+      <p class="producto-bajada">Tres motores con control remoto manual y botonera de pie, carga máxima de 200 kg y diseño minimalista, para profesionales que buscan dar el salto a una camilla eléctrica de calidad.</p>
+      <div class="producto-badges">
+        <span class="badge">{% icono "shield-alt" %} Garantía oficial</span>
+        <span class="badge">{% icono "truck" %} Envíos a todo el país</span>
+        <span class="badge">{% icono "weight-hanging" %} Carga máx. 200 kg</span>
+      </div>
+      <div class="cta-doble">
+        <a href="{{ whatsappLink }}" class="cta-button" target="_blank" rel="noopener">Pedí tu cotización</a>
+        <a href="/nosotros/#showrooms" class="cta-button-light">Agendá una visita al showroom</a>
+      </div>
+      <div class="precio-box">
+        <p class="precio-actual">Precio: a consultar</p>
+        <p class="precio-iva-nota">Venta por cotización. Escribinos para recibir el valor actualizado.</p>
+      </div>
+      {% include "components/bloque-pago-envio.njk" %}
+    </div>
+  </div>
+</section>
+
+{% include "components/separador.njk" %}
+
+<!-- DESCRIPCIÓN -->
+<section class="producto-seccion">
+  <div class="producto-seccion-inner">
+    <h2>¿Para quién es la LUMA One?</h2>
+    <p>La LUMA One es la camilla eléctrica pensada para el <strong>consultorio médico</strong>: el médico de clínica, el dermatólogo o el especialista que atiende muchas consultas por día y necesita posicionar al paciente rápido, sin esfuerzo y sin que tenga que moverse. Regula altura, respaldo y apoyapiernas con 3 motores y doble control —remoto manual y botonera de pie—, así tenés las manos libres para examinar.</p>
+    <p>Tiene la misma tecnología de movimiento y el mismo diseño de la línea LUMA, en una propuesta más accesible: es la forma de pasar de una camilla fija a una eléctrica sin resignar calidad.</p>
+  </div>
+</section>
+
+<!-- PARA QUÉ CONSULTORIOS SIRVE -->
+<section class="producto-seccion bg-fondo">
+  <div class="producto-seccion-inner">
+    <h2>Para qué consultorios sirve</h2>
+    <div class="cuidado-grid">
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "stethoscope" %}</div>
+        <h3>Clínica médica</h3>
+        <p>Exámenes físicos con el paciente acostado, sentado o semirreclinado. Pasás de una posición a otra con el control, sin que el paciente se levante.</p>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "user-doctor" %}</div>
+        <h3>Dermatología</h3>
+        <p>Controles de piel y procedimientos de consultorio con la altura justa para trabajar con la espalda recta y buena visión de cada zona.</p>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "clipboard-check" %}</div>
+        <h3>Consultas y controles</h3>
+        <p>Consultorios con muchos turnos por día: la altura eléctrica facilita que el paciente suba y baje, y el tapizado se limpia rápido entre consultas.</p>
+      </div>
+    </div>
+    <p style="margin-top: 1.5rem;">¿Tenés un centro de estética o una cabina de cosmetología? Para esos tratamientos te recomendamos la <a href="/camillas-electricas/premium/">LUMA Premium</a>, pensada para estética facial, corporal y depilación.</p>
+  </div>
+</section>
+
+{% include "components/separador.njk" %}
+
+<!-- BANNER -->
+<section class="producto-seccion" style="padding-top: 0;">
+  <div class="producto-seccion-inner">
+    <figure class="producto-banner">
+      <div class="producto-banner-media">
+        <img
+          src="/images/luma-one/luma-one-4.webp"
+          alt="Camilla eléctrica LUMA One totalmente reclinada, mostrando el rango de ajuste de respaldo y apoyapiernas"
+          width="1344"
+          height="752"
+          loading="lazy"
+        >
+        <div class="producto-banner-badge">
+          <span class="producto-banner-badge-num">0°–90°</span>
+          <span class="producto-banner-badge-label">Reclinación</span>
+        </div>
+      </div>
+      <figcaption class="producto-banner-caption">
+        <p>Respaldo y apoyapiernas reclinables de 0° a 90°, con control remoto manual y botonera de pie.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CARACTERÍSTICAS -->
+<section class="producto-seccion bg-fondo">
+  <div class="producto-seccion-inner">
+    <div class="producto-ficha reverse">
+      <div class="ficha-imagen">
+        <img
+          src="/images/luma-one/luma-one-8.webp"
+          alt="Camilla eléctrica LUMA One — detalle de características"
+          class="camilla-img"
+          width="1024"
+          height="1024"
+          loading="lazy"
+        >
+      </div>
+      <div class="ficha-info">
+        <h2>Características principales</h2>
+        <ul class="features-list">
+          <li>{% icono "check-circle" %} 3 motores: altura general, respaldo y apoyapiernas</li>
+          <li>{% icono "check-circle" %} Control remoto manual y botonera de pie</li>
+          <li>{% icono "check-circle" %} Respaldo y apoyapiernas reclinables de 0° a 90°</li>
+          <li>{% icono "check-circle" %} Carga máxima de 200 kg</li>
+          <li>{% icono "check-circle" %} Cabezal y reposabrazos removibles</li>
+          <li>{% icono "check-circle" %} Apoyapiernas extensible</li>
+          <li>{% icono "check-circle" %} Cobertor de cristal incluido</li>
+          <li>{% icono "check-circle" %} Soporte de acero inoxidable, base de ABS</li>
+          <li>{% icono "check-circle" %} Diseño minimalista línea LUMA</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA TÉCNICA -->
+<section class="producto-seccion">
+  <div class="producto-seccion-inner">
+    <h2>Ficha técnica</h2>
+
+    <div class="producto-ficha">
+      <div class="ficha-imagen">
+        <img
+          src="/images/luma-one/luma-one-2.webp"
+          alt="Camilla eléctrica LUMA One — vista frontal de estudio"
+          class="camilla-img"
+          width="1024"
+          height="1024"
+          loading="lazy"
+        >
+      </div>
+      <div class="ficha-info tabla-specs-grupo">
+        <h3>Sistema eléctrico y regulación</h3>
+        <table class="tabla-specs">
+          <tbody>
+            <tr><td>Cantidad de motores</td><td>3 (altura general, respaldo, apoyapiernas)</td></tr>
+            <tr><td>Alimentación</td><td>AC 100–130 V / 220–240 V</td></tr>
+            <tr><td>Potencia máxima</td><td>300 W</td></tr>
+            <tr><td>Control</td><td>Control remoto manual y botonera de pie</td></tr>
+            <tr><td>Ángulo de reclinación del respaldo</td><td>0° a 90°</td></tr>
+            <tr><td>Ángulo de regulación del apoyapiernas</td><td>0° a 90°</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <h3>Materiales y construcción</h3>
+    <div class="material-cards-grid">
+      <div class="material-card">
+        <div class="material-card-icono">{% icono "layer-group" %}</div>
+        <h4>Estructura interna</h4>
+        <p>Placa multilaminada + espuma de alta densidad + herrajes metálicos</p>
+      </div>
+      <div class="material-card">
+        <div class="material-card-icono">{% icono "grip-lines" %}</div>
+        <h4>Soporte / brazo</h4>
+        <p>Acero inoxidable</p>
+      </div>
+      <div class="material-card">
+        <div class="material-card-icono">{% icono "cube" %}</div>
+        <h4>Base</h4>
+        <p>Carcasa de ABS</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIDAS Y CAPACIDAD (datos de la ficha técnica; la web es la fuente de verdad) -->
+<section class="producto-seccion bg-fondo">
+  <div class="producto-seccion-inner">
+    <h2>Medidas y capacidad</h2>
+    <div class="producto-ficha reverse" style="margin-bottom: 0;">
+      <div class="ficha-imagen">
+        <img
+          src="/images/luma-one/luma-one-3.webp"
+          alt="Camilla eléctrica LUMA One en un consultorio médico — vista lateral"
+          class="camilla-img"
+          width="1024"
+          height="1024"
+          loading="lazy"
+        >
+      </div>
+      <div class="ficha-info tabla-specs-grupo">
+        <table class="tabla-specs">
+          <tbody>
+            <tr><td>Carga máxima</td><td>200 kg (sección central)</td></tr>
+            <tr><td>Rango de altura de la base</td><td>60 – 80 cm</td></tr>
+            <tr><td>Largo con la camilla extendida</td><td>185 cm</td></tr>
+            <tr><td>Largo total (cabezal + apoyapiernas)</td><td>222 cm</td></tr>
+            <tr><td>Ancho de la camilla</td><td>79 cm</td></tr>
+            <tr><td>Ancho con reposabrazos</td><td>83 cm</td></tr>
+            <tr><td>Altura total en posición sillón, con cabezal</td><td>166 cm</td></tr>
+            <tr><td>Altura en posición sillón</td><td>154 cm</td></tr>
+            <tr><td>Cabezal</td><td>49 cm</td></tr>
+            <tr><td>Apoyapiernas</td><td>34 cm</td></tr>
+          </tbody>
+        </table>
+        <p class="placeholder-note" style="margin-top: 0.75rem;">Puede haber una diferencia de 1 a 5 mm en las medidas de cada unidad terminada. Prevalece el producto real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA DE CLIENTES — fotos reales de clientes, filtradas por modelo -->
+{% set galeriaModelo = "one" %}
+{% include "components/galeria-clientes.njk" %}
+
+<!-- GARANTÍA (bloque corto) -->
+<section class="producto-seccion bg-fondo" style="padding-top: 1rem; padding-bottom: 1rem;">
+  <div class="producto-seccion-inner">
+    {% include "components/bloque-garantia.njk" %}
+  </div>
+</section>
+
+<!-- CTA CIERRE -->
+<section class="cta-producto-cierre cta-producto-cierre--imagen" style="--cta-bg-imagen: url('/images/luma-one/luma-one-5.webp');">
+  <div class="cta-producto-cierre-inner">
+    <h2>¿Querés dar el salto a una camilla eléctrica?</h2>
+    <p>La LUMA One es la forma de acceder a la tecnología LUMA. Pedí tu cotización.</p>
+    {% include "components/cta-doble.njk" %}
+  </div>
+</section>
+
+<!-- CUIDADO Y MANTENIMIENTO -->
+<section class="producto-seccion bg-fondo">
+  <div class="producto-seccion-inner">
+    <h2>Cuidado y mantenimiento</h2>
+    <div class="cuidado-grid">
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "sun" %}</div>
+        <h3>Lejos de la luz solar</h3>
+        <p>No exponer a luz solar directa: la exposición prolongada puede oxidar y deteriorar el material.</p>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "droplet" %}</div>
+        <h3>Ambiente seco</h3>
+        <p>Mantener en ambiente seco, evitando humedad excesiva y limpiadores alcalinos.</p>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "spray-can-sparkles" %}</div>
+        <h3>Limpieza habitual</h3>
+        <p>Limpiar con un paño húmedo después de cada uso.</p>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "layer-group" %}</div>
+        <h3>Superficie estable</h3>
+        <p>Colocar sobre una superficie plana y estable.</p>
+      </div>
+      <div class="cuidado-card">
+        <div class="cuidado-icono">{% icono "hand-holding-droplet" %}</div>
+        <h3>Ante derrames</h3>
+        <p>Absorber el líquido de inmediato con papel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELACIONADOS -->
+<section class="producto-seccion bg-fondo">
+  <div class="producto-seccion-inner">
+    <h2>Otros equipos LUMA</h2>
+    <div class="relacionados-grid">
+      <a href="/camillas-electricas/premium/" class="relacionado-card">
+        <img src="/images/luma-premium/portada-luma-premium-blanca.webp" alt="Camilla eléctrica LUMA Premium" width="300" height="300" loading="lazy">
+        <span>LUMA Premium<span class="relacionado-desc">Camilla eléctrica de 3 motores para estética</span></span>
+      </a>
+      <a href="/camillas-electricas/ginecologica/" class="relacionado-card">
+        <img src="/images/luma-ginecologica/luma-ginecologica-pie-01.webp" alt="Camilla ginecológica eléctrica LUMA" width="300" height="300" loading="lazy">
+        <span>LUMA Ginecológica<span class="relacionado-desc">Camilla ginecológica eléctrica con botonera de pie</span></span>
+      </a>
+      <a href="/carritos-auxiliares/luma-cart/" class="relacionado-card">
+        <img src="/images/luma-cart/image-1.webp" alt="LUMA Cart, carrito auxiliar blanco" width="300" height="300" loading="lazy">
+        <span>LUMA Cart<span class="relacionado-desc">Carrito auxiliar para cabinas de estética</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ — una sola fuente: `faqs` del front matter (acordeón + schema FAQPage). -->
+{% set faqTitulo = "Preguntas frecuentes sobre la LUMA One" %}
+{% include "components/faq.njk" %}
+
+<!-- REELS DE INSTAGRAM -->
+{% set reelsTitulo = "La LUMA One en acción" %}
+{% set reelsBajada = "Mirá la camilla funcionando en consultorios reales, en nuestro Instagram." %}
+{% include "components/bloque-reels.njk" %}
+
+{#- TESTIMONIOS MOCK OCULTOS (24/09/2026): son inventados y la web ya tiene
+    prueba social real (galería de clientes). NO se borran: para volver a
+    mostrarlos, poner "mostrar_testimonios_mock": true en _data/site.json. #}
+{% if site.mostrar_testimonios_mock %}
+<!-- TESTIMONIOS -->
+<!-- Testimonios mock (no verificados). Fuente: luma-testimonios.md.
+     IMPORTANTE: NO agregar schema Review/AggregateRating hasta contar con reseñas reales. -->
+<section class="testimonio-producto">
+  <div class="testimonio-producto-inner">
+    <h2>Lo que dicen los profesionales</h2>
+    <div class="testimonio-carousel" data-testimonio-carousel>
+      <button type="button" class="testimonio-carousel-nav testimonio-carousel-prev" data-testimonio-prev aria-label="Testimonio anterior">
+        {% icono "chevron-left" %}
+      </button>
+
+      <div class="testimonio-carousel-viewport">
+        <div class="testimonio-carousel-track">
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p>"Calidad premium a un precio que sí pude pagar sin resignar nada."</p>
+              <footer>
+                <strong>Dr. Nicolás Aguirre — Médico Estético</strong><br>
+                <span>Villa Urquiza, CABA</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="4 de 5 estrellas">★★★★☆</div>
+              <p>"Ideal para arrancar un consultorio con equipamiento serio y prolijo."</p>
+              <footer>
+                <strong>Dra. Sabrina Molina — Directora de Centro de Estética</strong><br>
+                <span>Rosario, Santa Fe</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p>"Funciona igual de bien que camillas mucho más caras."</p>
+              <footer>
+                <strong>Dr. Federico Castro — Dermatólogo</strong><br>
+                <span>San Miguel de Tucumán, Tucumán</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="4 de 5 estrellas">★★★★☆</div>
+              <p>"La mejor relación precio-calidad que encontré en el mercado local."</p>
+              <footer>
+                <strong>Dra. Antonella Rossi — Esteticista</strong><br>
+                <span>La Plata, Buenos Aires</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="testimonio-slide">
+            <blockquote class="testimonio-card">
+              <div class="testimonio-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p>"Simple, robusta y suficiente para todo lo que hago día a día."</p>
+              <footer>
+                <strong>Dr. Gonzalo Sosa — Médico Estético</strong><br>
+                <span>Caballito, CABA</span>
+              </footer>
+            </blockquote>
+          </div>
+
+        </div>
+      </div>
+
+      <button type="button" class="testimonio-carousel-nav testimonio-carousel-next" data-testimonio-next aria-label="Testimonio siguiente">
+        {% icono "chevron-right" %}
+      </button>
+    </div>
+  </div>
+</section>
+{% endif %}
