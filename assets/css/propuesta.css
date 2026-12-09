@@ -1890,18 +1890,20 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
      anchas que 2,4 : 1 recorta arriba y abajo por igual. Arriba se funde
      con el azul del header. */
   .p-banner--render .p-banner-lienzo {
-    --lh: max(100cqh - var(--p-hh), 100cqw / 2.4);
+    --lh: max(100cqh, 100cqw / 2.4);
     height: var(--lh);
     width: calc(var(--lh) * 2.4);
     /* Corrida 3 % a la izquierda: la camilla queda en el aire que dejan
        el nombre (abajo a la izquierda) y «Nuestros modelos» (derecha);
        sin dejar nunca un hueco a la derecha en pantallas muy anchas. */
     left: max(100cqw - var(--lh) * 2.4, (100cqw - var(--lh) * 2.4) / 2 - 3cqw);
-    top: calc(var(--p-hh) + (100cqh - var(--p-hh) - var(--lh)) / 2);
+    top: calc((100cqh - var(--lh)) / 2);
   }
+  /* 09/12: la foto va también detrás del header (transparente), como antes;
+     sin fundido a azul arriba, que se leía como una barra sólida. */
   .p-banner--render .p-banner-foto {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
-            mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
+    -webkit-mask-image: none;
+            mask-image: none;
   }
   /* Degradé abajo (nombre y botones). La camilla queda limpia. */
   .p-banner--render .p-banner-recorte::after {
@@ -1911,6 +1913,7 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
     z-index: 2;
     pointer-events: none;
     background:
+      linear-gradient(to bottom, rgba(6, 27, 58, 0.45) 0, rgba(6, 27, 58, 0) 150px),
       linear-gradient(to top, rgba(6, 27, 58, 0.78) 0, rgba(6, 27, 58, 0.35) 22%, rgba(6, 27, 58, 0) 42%);
   }
   /* «Nuestros modelos» (07/12): tarjeta de vidrio, como las etiquetas de
