@@ -210,6 +210,16 @@ const PAGINAS = [
     alt: "Camilla eléctrica LUMA Premium blanca en un gabinete de estética.",
   },
   {
+    /* Post del blog "partes de una camilla ginecológica". La Ginecológica
+       con botonera de pie en tres cuartos, con pierneras, reposabrazos y LED
+       en la base. Cuadrada (1.00), va en lienzo. No la usa ninguna ficha
+       ni otro post. */
+    salida: "partes-camilla-ginecologica.jpg",
+    tratamiento: "lienzo",
+    src: "images/luma-ginecologica/luma-ginecologica-pie-02.webp", // 1.00
+    alt: "Camilla ginecológica LUMA con pierneras regulables, reposabrazos e iluminación LED en la base.",
+  },
+  {
     /* Las fotos de stand son verticales (ar 0.55-0.75). Recortarlas se
        comería el 61% del alto, así que van en lienzo.
        La foto vive en /images/the-global-plastic-surgery/ desde el
