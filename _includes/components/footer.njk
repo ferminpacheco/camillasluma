@@ -1,23 +1,42 @@
-<footer class="main-footer">
-  <div class="footer-inner">
+{#
+  FOOTER — compartido por todo el sitio (propuesta 2026-11).
 
-    <!-- Marca -->
-    <div class="footer-brand">
+  Columnas Camillas / Carritos / Luminarias / LUMA (Luminarias con columna
+  propia desde el 02/12, comentarios de Micaela) y Contacto + Showrooms.
+  Celular (02/12): Camillas, Carritos y Luminarias son desplegables con «+»;
+  abajo LUMA y Showrooms en la misma fila, y Contacto debajo. Sin el link
+  «Garantía oficial 12 meses» (Garantía queda en LUMA).
+  Abajo NO lleva espacio extra: el lugar para la barra fija de las fichas lo
+  reserva la ficha (ver .pf-ficha en propuesta.css), no el footer.
+  Los dos botones de WhatsApp usan `whatsappLink`: main.js les agrega el
+  «Consulta #CODE» igual que a cualquier otro link a wa.me.
+#}
+<footer class="main-footer pf-footer">
+  <div class="pf-footer-inner">
+
+    <div class="pf-footer-marca">
       <img
-        src="/images/logo_luma_2.webp"
+        src="/images/logo_luma_3.webp"
         alt="LUMA Camillas Eléctricas"
-        class="footer-logo"
-        width="100"
+        class="pf-footer-logo"
+        width="120"
+        height="80"
         loading="lazy"
       >
-      <p class="footer-tagline">{{ site.tagline }}</p>
+      <p class="pf-footer-tagline">{{ site.tagline }}</p>
+      <div class="pf-footer-redes">
+        <a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de LUMA">{% icono "instagram" %}</a>
+        <a href="{{ whatsappLink }}" target="_blank" rel="noopener" aria-label="WhatsApp de LUMA" data-track="whatsapp_click">{% icono "whatsapp" %}</a>
+      </div>
     </div>
 
-    <!-- Navegación -->
-    <nav class="footer-nav" aria-label="Navegación del footer">
-      <div class="footer-nav-col">
-        <h4>Camillas</h4>
-        <ul>
+    <nav class="pf-footer-nav" aria-label="Navegación del footer">
+      {# Camillas, Carritos y Luminarias: en celular son desplegables (botón
+         con «+»); en escritorio, columnas siempre abiertas. Sin JS quedan
+         abiertas. propuesta.js los maneja (data-pf-desp). #}
+      <div class="pf-footer-col pf-desp" data-pf-desp>
+        <p class="pf-footer-titulo pf-desp-titulo"><button type="button" class="pf-desp-boton" aria-expanded="true" aria-controls="pf-desp-camillas">Camillas<span class="pf-desp-icono" aria-hidden="true"></span></button></p>
+        <ul id="pf-desp-camillas">
           <li><a href="/camillas-electricas/">Ver todas</a></li>
           <li><a href="/camillas-electricas/premium/">Premium</a></li>
           <li><a href="/camillas-electricas/luma-gold/">Gold</a></li>
@@ -25,65 +44,52 @@
           <li><a href="/camillas-electricas/ginecologica/">Ginecológica</a></li>
         </ul>
       </div>
-      <div class="footer-nav-col">
-        <h4>Carritos</h4>
-        <ul>
+      <div class="pf-footer-col pf-desp" data-pf-desp>
+        <p class="pf-footer-titulo pf-desp-titulo"><button type="button" class="pf-desp-boton" aria-expanded="true" aria-controls="pf-desp-carritos">Carritos<span class="pf-desp-icono" aria-hidden="true"></span></button></p>
+        <ul id="pf-desp-carritos">
           <li><a href="/carritos-auxiliares/">Ver todos</a></li>
           <li><a href="/carritos-auxiliares/luma-cart/">Luma Cart</a></li>
           <li><a href="/carritos-auxiliares/luma-tech/">Luma Tech</a></li>
         </ul>
       </div>
-      <div class="footer-nav-col">
-        <h4>LUMA</h4>
+      <div class="pf-footer-col pf-desp" data-pf-desp>
+        <p class="pf-footer-titulo pf-desp-titulo"><button type="button" class="pf-desp-boton" aria-expanded="true" aria-controls="pf-desp-luminarias">Luminarias<span class="pf-desp-icono" aria-hidden="true"></span></button></p>
+        <ul id="pf-desp-luminarias">
+          <li><a href="/luminarias/">Ver todas</a></li>
+        </ul>
+      </div>
+      <div class="pf-footer-col">
+        <p class="pf-footer-titulo">LUMA</p>
         <ul>
-          <li><a href="/luminarias/">Luminarias</a></li>
           <li><a href="/nosotros/">Nosotros</a></li>
           <li><a href="{{ site.garantia_url }}">Garantía</a></li>
-          <li><a href="/nosotros/#showrooms">Showrooms</a></li>
+          <li><a href="/showroom/#showrooms">Showrooms</a></li>
           <li><a href="/blog/">Blog</a></li>
-          <li><a href="{{ whatsappLink }}" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
+      </div>
+      {# Showrooms: en celular va al lado de LUMA; en escritorio va abajo de
+         Contacto (.pf-footer-showrooms-esc). #}
+      <div class="pf-footer-col pf-footer-col--showrooms">
+        <p class="pf-footer-titulo"><a href="/showroom/#showrooms">Showrooms</a></p>
+        <p class="pf-footer-showrooms-cel"><a href="/showroom/#showrooms">{{ site.showroom_palermo }}</a><br><a href="/showroom/#showrooms">{{ site.showroom_belgrano }}</a></p>
       </div>
     </nav>
 
-    <!-- Contacto / NAP -->
-    <div class="footer-contact">
-      <h4>Contacto</h4>
-      <p>
-        <a href="{{ whatsappLink }}" target="_blank" rel="noopener">
-          {{ site.whatsapp_numero }}
-        </a>
-      </p>
-      <p>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </p>
-      <p>Lun a Vie · 8 a 17 hs</p>
-
-      <div class="footer-contact-group">
-        <h4>Showrooms</h4>
-        <p>{{ site.showroom_palermo }}</p>
-        <p>{{ site.showroom_belgrano }}</p>
+    <div class="pf-footer-contacto">
+      <div class="pf-footer-bloque">
+        <p class="pf-footer-titulo">Contacto</p>
+        <p><a href="{{ whatsappLink }}" target="_blank" rel="noopener">{{ site.whatsapp_numero }}</a></p>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <p>Lun a Vie · 8 a 17 hs</p>
       </div>
-
-      <div class="footer-contact-group">
-        <h4>Garantía</h4>
-        <p>{{ site.garantia }}</p>
-        <p><a href="{{ site.garantia_url }}">Ver condiciones completas →</a></p>
-      </div>
-
-      <div class="footer-contact-group">
-        <h4>Seguinos</h4>
-        <p>
-          <a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener noreferrer">
-            {% icono "instagram" %} @{{ site.instagram }}
-          </a>
-        </p>
+      <div class="pf-footer-bloque pf-footer-showrooms-esc">
+        <p>Showrooms en Palermo y Belgrano, CABA</p>
       </div>
     </div>
 
   </div>
 
-  <div class="footer-legal">
-    <p class="copyright">&copy; 2026 {{ site.nombre }}. Todos los derechos reservados.</p>
+  <div class="pf-footer-legal">
+    <p>&copy; 2026 {{ site.nombre }}. Todos los derechos reservados.</p>
   </div>
 </footer>

@@ -1,0 +1,51 @@
+{#
+  ¿POR QUÉ LUMA? — banda azul (propuesta 2026-11). La usan la home y
+  /nosotros/. Textos de hoy (bloque-por-que-luma.njk). Los dos párrafos
+  completos están en el HTML desde el principio (SEO): «Leer más» solo los
+  muestra (propuesta.js, aria-expanded).
+  Desde el 02/12 (comentarios de Micaela) LUMA SÍ comunica postventa y
+  atención 24/7: cuarta columna. Formato editorial: 4 columnas iguales en
+  escritorio (2 × 2 en tablet, una debajo de la otra en celular), sin
+  tarjetas, separadas por una línea fina. Cada columna: ícono, título y una
+  línea de texto.
+#}
+<section class="p-seccion p-seccion--azul p-porque">
+  <div class="p-contenedor">
+    <div class="p-porque-cabecera">
+      <div>
+        <h2 class="p-h2">¿Por qué LUMA?</h2>
+        <p class="p-porque-bajada">Diseño que transforma espacios. Calidad que hace la diferencia.</p>
+      </div>
+      <div class="p-porque-leer" data-p-leer>
+        <p class="p-porque-corto">Creamos camillas pensadas para profesionales que buscan mucho más que funcionalidad.</p>
+        <div class="p-porque-largo" id="p-porque-largo">
+          <p>Creamos camillas pensadas para profesionales que buscan mucho más que funcionalidad: diseño, calidad y una estética que esté a la altura de su consultorio.</p>
+          <p>Cada producto LUMA combina diseño minimalista, materiales de alta calidad y detalles pensados para transformar el espacio y la experiencia de quienes lo visitan.</p>
+        </div>
+        <button type="button" class="p-porque-boton" aria-expanded="false" aria-controls="p-porque-largo" data-p-leer-boton><span data-p-leer-texto>Leer más</span>{% icono "chevron-down" %}</button>
+      </div>
+    </div>
+    <ul class="p-porque-pilares">
+      <li class="p-porque-pilar">
+        <span class="p-porque-icono">{% icono "sliders" %}</span>
+        <h3>Precisión tecnológica</h3>
+        <p>Motores independientes, control remoto, botonera de pie y luz LED en la base.</p>
+      </li>
+      <li class="p-porque-pilar">
+        <span class="p-porque-icono">{% icono "gem" %}</span>
+        <h3>Diseño minimalista</h3>
+        <p>Estética que eleva el espacio y se integra al consultorio moderno.</p>
+      </li>
+      <li class="p-porque-pilar">
+        <span class="p-porque-icono">{% icono "shield-alt" %}</span>
+        <h3>Garantía oficial</h3>
+        <p>{{ site.garantia_meses }} meses de garantía oficial, con motores y sistema eléctrico incluidos.</p>
+      </li>
+      <li class="p-porque-pilar">
+        <span class="p-porque-icono">{% icono "headset" %}</span>
+        <h3>Postventa y atención 24/7</h3>
+        <p>Te acompañamos después de la compra, con atención las 24 horas, los 7 días.</p>
+      </li>
+    </ul>
+  </div>
+</section>

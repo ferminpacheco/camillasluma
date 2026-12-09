@@ -17,7 +17,7 @@ html {
 
 body {
   font-family: var(--font-cuerpo);
-  background-color: var(--color-fondo);
+  background-color: #FFFFFF;
   color: var(--color-texto);
   line-height: 1.6;
   overflow-x: hidden;
@@ -234,8 +234,8 @@ body > section:first-of-type {
 
 .hero-content h1,
 .hero-content h2 {
-  font-size: clamp(1.8em, 3.6vw, 4em);
-  font-weight: 900;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-titulo);
   margin-bottom: 20px;
   line-height: 1.05;
   color: var(--color-blanco);
@@ -336,7 +336,7 @@ body > section:first-of-type {
 }
 
 .nosotros-text h3 {
-  font-weight: bold;
+  font-weight: var(--fw-titulo);
   margin-bottom: 20px;
   color: var(--color-texto);
 }
@@ -362,7 +362,7 @@ body > section:first-of-type {
 
 .valores-azul h2 {
   color: var(--color-blanco);
-  font-size: 2.5em;
+  font-size: var(--fs-h2);
   margin-bottom: 40px;
 }
 
@@ -544,7 +544,7 @@ body > section:first-of-type {
 
 .cta-text h2 {
   text-align: left;
-  font-size: 2em;
+  font-size: var(--fs-h2);
   margin-bottom: 5px;
   color: var(--color-texto);
 }
@@ -621,7 +621,7 @@ body > section:first-of-type {
 
 .method-box h3 {
   color: var(--color-texto);
-  font-size: 1.1em;
+  font-size: var(--fs-h3);
   margin-bottom: 5px;
 }
 
@@ -910,8 +910,8 @@ body > section:first-of-type {
   color: var(--color-blanco);
   /* Los h3 del sitio no tienen regla global: heredan el 1.17em del browser,
      que sobre una foto de 4:3 se lee como una nota al pie. */
-  font-size: 1.55rem;
-  font-weight: 600;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-titulo);
   letter-spacing: 0.5px;
   line-height: 1.2;
 }
@@ -1005,7 +1005,9 @@ body > section:first-of-type {
    la card con un post único lo resuelve el `max-width` de `.blog-card`. */
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  /* Mínimo 440 px por tarjeta: el título (H2) entra en 2 renglones en
+     escritorio (escala tipográfica 2026-11). */
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
   gap: var(--space-md);
   margin-top: var(--space-md);
 }
@@ -1050,7 +1052,7 @@ body > section:first-of-type {
 /* Título: máximo 3 renglones (después, puntos suspensivos) y siempre el
    alto de 3 renglones, así el botón queda a la misma altura en todas. */
 .blog-card h2 {
-  font-size: 1.2em;
+  font-size: var(--fs-h3);
   margin: 0.5rem 0;
   line-height: 1.35;
   display: -webkit-box;
@@ -1150,7 +1152,7 @@ body > section:first-of-type {
 }
 
 .post-body h2 { margin: var(--space-md) 0 var(--space-sm); }
-.post-body h3 { margin: var(--space-sm) 0 0.5rem; font-size: 1.1em; }
+.post-body h3 { margin: var(--space-sm) 0 0.5rem; font-size: var(--fs-h3); }
 .post-body p  { margin-bottom: var(--space-sm); }
 
 .post-body ul,
@@ -1735,7 +1737,7 @@ body > section:first-of-type {
 .h1-categoria {
   display: block;
   margin-top: 0.4rem;
-  font-size: 0.45em;
+  font-size: var(--fs-bajada);
   font-weight: 600;
   line-height: 1.3;
   color: var(--color-texto);
@@ -1789,8 +1791,7 @@ body > section:first-of-type {
 
 .pago-envio {
   margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--gris-claro);
+  padding-top: 0.5rem;
   display: grid;
   gap: 0.6rem;
 }
@@ -2105,7 +2106,7 @@ body > section:first-of-type {
 
 .hub-hero-inner h1 {
   color: var(--color-blanco);
-  font-size: clamp(1.8em, 3.5vw, 3em);
+  font-size: var(--fs-h1);
   margin-bottom: 1rem;
 }
 
@@ -2221,7 +2222,7 @@ body > section:first-of-type {
 }
 
 .hub-producto-info h3 {
-  font-size: 1.1em;
+  font-size: var(--fs-h3);
   margin-bottom: 0.5rem;
   color: var(--color-texto);
 }
@@ -2287,7 +2288,7 @@ body > section:first-of-type {
 
 .tabla-specs-grupo h3 {
   color: var(--color-texto);
-  font-size: 1.05em;
+  font-size: var(--fs-h3);
   margin-bottom: 0.75rem;
 }
 
@@ -2325,7 +2326,6 @@ body > section:first-of-type {
 
 .cuidado-grid--2 {
   grid-template-columns: repeat(2, 1fr);
-  max-width: 800px;
 }
 
 /* Cuatro tarjetas (ej. "Para qué tratamientos sirve" de la Premium): en
@@ -2368,7 +2368,7 @@ body > section:first-of-type {
 }
 
 .cuidado-card h3 {
-  font-size: 1em;
+  font-size: var(--fs-h3);
   margin-bottom: 0.4rem;
   color: var(--color-texto);
 }
@@ -2404,8 +2404,8 @@ body > section:first-of-type {
 
 .beneficio-card {
   background: var(--color-blanco);
-  border: 1px solid var(--gris-claro);
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: 18px;
   padding: var(--space-md) 1.75rem;
 }
 
@@ -2424,8 +2424,8 @@ body > section:first-of-type {
 
 .beneficio-card h3 {
   color: var(--color-principal);
-  font-size: 1em;
-  letter-spacing: 0.5px;
+  font-size: var(--fs-h3);
+  letter-spacing: 0;
   margin-bottom: 0.6rem;
 }
 
@@ -2457,7 +2457,7 @@ body > section:first-of-type {
 
 .material-card h3,
 .material-card h4 {
-  font-size: 1em;
+  font-size: var(--fs-h3);
   margin-bottom: 0.4rem;
   color: var(--color-texto);
 }
@@ -2502,7 +2502,7 @@ body > section:first-of-type {
 
 .nosotros-hero-inner h1 {
   color: var(--color-blanco);
-  font-size: clamp(1.8em, 3.5vw, 3em);
+  font-size: var(--fs-h1);
   margin-bottom: 1rem;
 }
 
@@ -2585,7 +2585,7 @@ body > section:first-of-type {
 }
 
 .linea-card-body h3 {
-  font-size: 1.1em;
+  font-size: var(--fs-h3);
   margin-bottom: 0.5rem;
 }
 
@@ -2703,8 +2703,7 @@ body > section:first-of-type {
 
 .faq-item {
   background: var(--color-blanco);
-  border: 1px solid var(--gris-claro);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -2744,7 +2743,6 @@ body > section:first-of-type {
 }
 
 .faq-item[open] summary {
-  border-bottom: 1px solid var(--gris-claro);
   color: var(--color-principal);
 }
 
@@ -3017,8 +3015,7 @@ body > section:first-of-type {
 .post-autor {
   margin-top: var(--space-md);
   padding-top: var(--space-sm);
-  border-top: 1px solid var(--gris-claro);
-  font-size: 0.85em;
+  font-size: var(--fs-chico);
   opacity: 0.6;
 }
 
@@ -3032,7 +3029,7 @@ body > section:first-of-type {
 
 .post-cta h2 {
   margin-bottom: 0.5rem;
-  font-size: 1.4em;
+  font-size: var(--fs-h2);
 }
 
 .post-cta p {
@@ -3120,7 +3117,7 @@ body > section:first-of-type {
     left: var(--space-sm);
     right: var(--space-sm);
     bottom: 0.9rem;
-    font-size: 1.35rem;
+    font-size: var(--fs-h3);
   }
   .showroom-card-body {
     padding: 1.5rem;
@@ -3157,7 +3154,7 @@ body > section:first-of-type {
   }
   .hero-content h1,
   .hero-content h2 {
-    font-size: 2em !important;
+    font-size: var(--fs-h1);
     line-height: 1.2;
   }
   .valores-grid {
@@ -3237,10 +3234,10 @@ body > section:first-of-type {
     grid-template-columns: 1fr !important;
   }
   .hub-hero-inner h1 {
-    font-size: 1.8em !important;
+    font-size: var(--fs-h1);
   }
   .nosotros-hero-inner h1 {
-    font-size: 1.8em !important;
+    font-size: var(--fs-h1);
   }
   .testimonio-slide {
     flex-basis: 100% !important;
@@ -3341,7 +3338,7 @@ body > section:first-of-type {
 @media (max-width: 400px) {
   .hero-content h1,
   .hero-content h2 {
-    font-size: 1.6em;
+    font-size: var(--fs-h1);
   }
   .cta-header {
     padding: 5px 10px;
@@ -3376,7 +3373,7 @@ body > section:first-of-type {
   margin: 0 0 0.5rem;
 }
 .error-404__titulo {
-  font-size: 2rem;
+  font-size: var(--fs-h1);
   color: var(--color-navy);
   margin-bottom: 1rem;
 }
@@ -3798,7 +3795,7 @@ body > section:first-of-type {
 
 .reels-seccion {
   padding: var(--space-lg) 5%;
-  background: var(--color-fondo);
+  background: var(--color-blanco);
 }
 
 .reels-inner {
@@ -3845,7 +3842,7 @@ body > section:first-of-type {
   border-radius: 50%;
   object-fit: cover;
   background: var(--color-blanco);
-  border: 2px solid var(--color-fondo);
+  border: 2px solid var(--color-blanco);
   box-sizing: border-box;
   display: block;
 }
@@ -4011,6 +4008,15 @@ a.reels-seguir:hover {
   width: 140.32%;
 }
 
+/* Tapa transparente sobre el iframe (ver bloque-reels.njk): abre el reel en
+   Instagram hasta que el reproductor avisa que está listo. */
+.reel-tapa {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.reel-marco.is-listo .reel-tapa { display: none; }
+
 /* Queda tapado por el iframe cuando Instagram carga bien. */
 .reel-fallback {
   position: absolute;
@@ -4165,8 +4171,8 @@ a.reels-seguir:hover {
    queda como tres parches; pasan a vidrio para que el azul siga leyendose
    como una sola franja. */
 .por-que-luma--azul .beneficio-card {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .por-que-luma--azul .beneficio-icono {
@@ -4216,8 +4222,8 @@ a.reels-seguir:hover {
 /* .cuidado-grid ya trae margin-top: 1.5rem, asi que el aire entre la bajada
    y las cards lo pone la grilla y no hace falta duplicarlo aca. */
 
-/* .cuidado-grid--2 trae max-width: 800px pero sin centrado, porque en
-   /garantia/ la fila va alineada a la izquierda con el resto del texto.
+/* .cuidado-grid--2 ya no tiene tope de 800 px (los títulos de las tarjetas
+   se partían en dos renglones con la escala nueva).
    Aca el bloque es centrado, asi que el centrado se agrega solo en este
    contexto y no se toca el variant compartido. */
 .garantia-destacada .cuidado-grid--2 {
@@ -4322,7 +4328,7 @@ a.reels-seguir:hover {
 }
 
 .congreso-nombre {
-  font-size: 1.15rem;
+  font-size: var(--fs-h3);
   color: var(--navy);
   margin-bottom: 0.25rem;
 }
@@ -4372,16 +4378,14 @@ a.reels-seguir:hover {
   border-radius: 2px;
 }
 
-/* Dos columnas antes de que la card quede demasiado angosta para el
-   nombre completo de los congresos largos. */
-@media (max-width: 1024px) {
-  .congreso-card {
-    flex-basis: calc((100% - var(--congresos-gap)) / 2);
-  }
+/* Dos columnas (2 × 2) hasta en escritorio grande: en cuatro, el nombre
+   de los congresos largos se partía en dos renglones. */
+.congresos-grid .congreso-card {
+  flex-basis: calc((100% - var(--congresos-gap)) / 2);
 }
 
-@media (max-width: 700px) {
-  .congreso-card {
+@media (max-width: 900px) {
+  .congresos-grid .congreso-card {
     flex-basis: 100%;
   }
   .congreso-portada-img {

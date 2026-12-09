@@ -29,9 +29,18 @@ const FICHAS = [
   "luminarias/index.njk",
 ];
 const ANCHOS_HERO = [480, 640];
+const DATOS_PROPUESTA = [
+  "_data/fichas.js",
+  "_data/propuestaHome.js",
+  "_data/propuestaCamillas.js",
+  "_data/consultorios.js",
+];
 const FONDOS_HUB = [
   ["images/banner-camillas-electricas.webp", 800],
+  ["images/banner-home-one-premium.webp", 800],
   ["images/banner-carritos-1.webp", 800],
+  ["images/banner-carritos-cart-tech-1.webp", 800],
+  ["images/banner-carritos-cart-tech-2.webp", 800],
 ];
 
 async function generar(origen, ancho) {
@@ -39,6 +48,8 @@ async function generar(origen, ancho) {
   const absO = path.join(RAIZ, origen);
   const absD = path.join(RAIZ, destino);
   if (fs.existsSync(absD) && fs.statSync(absD).mtimeMs > fs.statSync(absO).mtimeMs) return;
+  // Una foto que ya es igual o más chica que la variante no necesita copia.
+  if ((await sharp(absO).metadata()).width <= ancho) return;
   const info = await sharp(absO)
     .resize({ width: ancho, withoutEnlargement: true })
     .webp({ quality: 80 })
@@ -53,6 +64,17 @@ async function main() {
     const hero = html.match(/<section class="producto-hero">[\s\S]*?<\/section>/);
     if (!hero) continue;
     for (const m of hero[0].matchAll(/src="\/(images\/[^"]+\.webp)"/g)) fotos.add(m[1]);
+  }
+  /* Propuesta 2026-11: las páginas nuevas toman las fotos de los archivos
+     de datos (fichas, home, listado), no del HTML. Toda ruta /images/*.webp
+     que aparezca ahí también recibe sus versiones de 480 y 640. */
+  for (const datos of DATOS_PROPUESTA) {
+    const archivo = path.join(RAIZ, datos);
+    if (!fs.existsSync(archivo)) continue;
+    const texto = fs.readFileSync(archivo, "utf8");
+    for (const m of texto.matchAll(/["'\/](images\/[^"'\s]+\.webp)/g)) {
+      if (fs.existsSync(path.join(RAIZ, m[1]))) fotos.add(m[1]);
+    }
   }
   for (const foto of fotos) for (const ancho of ANCHOS_HERO) await generar(foto, ancho);
   for (const [fondo, ancho] of FONDOS_HUB) await generar(fondo, ancho);
