@@ -1496,13 +1496,15 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
 }
 
 /* Carritos (y Nosotros, más abajo) en escritorio (10/12, pedido de Tomás): texto y
-   botones abajo a la izquierda, como el banner de camillas. Degradé solo en
+   botones centrados abajo, como la home. Degradé solo en
    la franja de abajo, así la foto (Marcelo y Micaela, el carrito) queda limpia. */
 @media (min-width: 900px) {
   .p-hub-hero--abajo::before {
     background: linear-gradient(to bottom, rgba(10, 41, 86, 0) 0%, rgba(10, 41, 86, 0) 55%, rgba(10, 41, 86, 0.45) 78%, rgba(10, 41, 86, 0.8) 100%);
   }
-  .p-hub-hero--abajo .p-hub-hero-inner { justify-content: flex-end; padding-bottom: 56px; }
+  .p-hub-hero--abajo .p-hub-hero-inner { justify-content: flex-end; align-items: center; padding-bottom: 48px; }
+  .p-hub-hero--abajo .p-hub-hero-texto { max-width: 820px; text-align: center; }
+  .p-hub-hero--abajo .p-hub-hero-botones { justify-content: center; }
   .p-hub-hero--abajo h1, .p-hub-hero--abajo .p-hub-hero-texto p { text-shadow: 0 2px 16px rgba(10, 41, 86, 0.35); }
 }
 
@@ -2234,10 +2236,13 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 
 @media (min-width: 801px) {
   .p-nos-hero-img { object-position: 50% 50%; }
-  /* 10/12: texto abajo a la izquierda y degradé solo abajo (y una sombra
+  /* 10/12: texto centrado abajo (como la home) y degradé solo abajo (y una sombra
      leve arriba para el menú), así Marcelo y Micaela quedan a la vista. */
   .p-nos-hero::before { background: linear-gradient(to bottom, rgba(10, 41, 86, 0.3) 0, rgba(10, 41, 86, 0) 130px, rgba(10, 41, 86, 0) 55%, rgba(10, 41, 86, 0.5) 78%, rgba(10, 41, 86, 0.85) 100%); }
-  .p-nos-hero-inner { justify-content: flex-end; padding-top: 0; padding-bottom: 56px; }
+  .p-nos-hero-inner { justify-content: flex-end; align-items: center; text-align: center; padding-top: 0; padding-bottom: 48px; }
+  .p-nos-hero h1 { max-width: none; }
+  .p-nos-hero-bajada { margin-left: auto; margin-right: auto; }
+  .p-nos-hero-botones { justify-content: center; }
   .p-nos-hero-bajada { margin-bottom: 20px; }
   .p-nos-hero h1, .p-nos-hero-bajada { text-shadow: 0 2px 16px rgba(10, 41, 86, 0.35); }
   .p-nos-hero h1 { max-width: 680px; }
