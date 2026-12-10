@@ -1,0 +1,19 @@
+{#
+  PREGUNTAS FRECUENTES (propuesta 2026-11). Todas cerradas por defecto.
+  Salen de `faqs` del front matter (lo mismo que lee el schema FAQPage).
+    pfTitulo  título (H2). Por defecto «Preguntas frecuentes».
+#}
+{% set pfaqs = faqs | faqsVisibles %}
+{% if pfaqs.length %}
+<section class="p-seccion p-faq">
+  <div class="p-contenedor p-faq-inner">
+    <h2 class="p-h2">{{ pfTitulo or "Preguntas frecuentes" }}</h2>
+    {% for q in pfaqs %}
+    <details class="p-faq-item">
+      <summary>{{ q.q }}</summary>
+      <div class="p-faq-respuesta">{{ q.a | safe }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

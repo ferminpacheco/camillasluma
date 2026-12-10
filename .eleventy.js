@@ -34,17 +34,40 @@ module.exports = function (eleventyConfig) {
     }
   });
 
+  /* Servidor de `npm run serve`: escucha en todas las interfaces de la
+     compu (no fija host), así que desde un celular en la misma wifi se
+     entra con http://<IP-de-la-compu>:8080. `showAllHosts` solo hace que
+     al arrancar imprima también esa dirección con la IP, para copiarla. */
+  eleventyConfig.setServerOptions({ showAllHosts: true });
+
   // Passthrough: assets, imágenes y archivos estáticos de raíz
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("images");
-  eleventyConfig.addPassthroughCopy("robots.txt");
+  /* Sitio de prueba (SITE_ENV=staging, ver _data/entorno.js): robots.txt
+     con «Disallow: /», sin sitemap ni clave de IndexNow, y el .htaccess
+     con X-Robots-Tag noindex también para imágenes y PDF. */
+  const STAGING = process.env.SITE_ENV === "staging";
+  if (STAGING) {
+    eleventyConfig.addPassthroughCopy({ "_staging/robots.txt": "robots.txt" });
+    eleventyConfig.ignores.add("sitemap.njk");
+    eleventyConfig.on("eleventy.after", () => {
+      const fs = require("fs");
+      const ruta = require("path").join(__dirname, "_site", ".htaccess");
+      if (!fs.existsSync(ruta)) return;
+      const actual = fs.readFileSync(ruta, "utf8");
+      if (actual.includes("X-Robots-Tag")) return;
+      fs.writeFileSync(ruta, actual + '\n# Sitio de prueba: nada se indexa.\n<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n');
+    });
+  } else {
+    eleventyConfig.addPassthroughCopy("robots.txt");
+  }
 
   /* Clave de verificacion de IndexNow. Bing/Yandex piden este archivo en la
      raiz del dominio y comparan su contenido con el nombre; si no devuelve
      200 con el hash exacto, rechazan los pings de la API.
      Va como passthrough porque Eleventy solo procesa njk/html/md: sin esta
      linea el .txt queda en el repo pero nunca se publica en _site. */
-  eleventyConfig.addPassthroughCopy("66680b841a2b4510b405236b73559125.txt");
+  if (!STAGING) eleventyConfig.addPassthroughCopy("66680b841a2b4510b405236b73559125.txt");
   eleventyConfig.addPassthroughCopy({ "Garantia.pdf": "assets/pdf/garantia-luma.pdf" });
 
   /* Favicon en la raíz (ver la nota en base.njk). Va ahí y no en /images/
@@ -280,6 +303,16 @@ module.exports = function (eleventyConfig) {
     const attr = (n) => (img[0].match(new RegExp(`\\s${n}="([^"]*)"`)) || [])[1];
     const partes = ['<link rel="preload" as="image"', `href="${attr("src")}"`];
     if (attr("srcset")) partes.push(`imagesrcset="${attr("srcset")}"`, `imagesizes="${attr("sizes")}"`);
+    /* Con <picture>: un <source data-preload="<media del img>"> lleva la foto
+       de celular. Cada una se precarga solo en su pantalla. */
+    const fuente = html.match(/<source\b[^>]*\sdata-preload="[^"]*"[^>]*>/);
+    if (fuente) {
+      const fAttr = (n) => (fuente[0].match(new RegExp(`\\s${n}="([^"]*)"`)) || [])[1];
+      partes.push(`media="${fAttr("data-preload")}"`);
+      const cel = ['<link rel="preload" as="image"', `href="${fAttr("srcset")}"`, `media="${fAttr("media")}"`, 'fetchpriority="high">'];
+      partes.push('fetchpriority="high">');
+      return html.replace("</head>", `  ${partes.join(" ")}\n  ${cel.join(" ")}\n</head>`);
+    }
     partes.push('fetchpriority="high">');
     return html.replace("</head>", `  ${partes.join(" ")}\n</head>`);
   });

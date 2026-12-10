@@ -62,13 +62,13 @@ const PAGINAS = [
        la URL que sí tiene que apropiarse de esa imagen. */
     salida: "home.jpg",
     tratamiento: "foto",
-    src: "images/banner-camillas-electricas.webp", // 2.36
+    src: "images/banner-home-one-premium.webp", // 1.58 · sin la Ginecológica vieja
     alt: "Línea de camillas eléctricas LUMA en un consultorio de estética.",
   },
   {
     salida: "camillas-electricas.jpg",
     tratamiento: "foto",
-    src: "images/banner-camillas-electricas.webp", // 2.36
+    src: "images/banner-home-one-premium.webp", // 1.58 · sin la Ginecológica vieja
     alt: "Línea de camillas eléctricas LUMA.",
   },
   {
@@ -85,8 +85,9 @@ const PAGINAS = [
   },
   {
     salida: "one.jpg",
-    tratamiento: "foto",
-    src: "images/luma-one/luma-one-9.webp", // 2.33
+    /* Tapizado blanco (LUMA, 30/11): la One en el showroom, en lienzo. */
+    tratamiento: "lienzo",
+    src: "images/luma-one/luma-one-marmol-sillon.webp", // 1.00
     alt: "Camilla eléctrica LUMA One de 3 motores en un consultorio de estética.",
   },
   {
@@ -100,7 +101,7 @@ const PAGINAS = [
   {
     salida: "carritos-auxiliares.jpg",
     tratamiento: "foto",
-    src: "images/banner-carritos-1.webp", // 2.33
+    src: "images/banner-carritos-cart-tech-1.webp", // 1.67 · sin el Cart Gold
     alt: "Carritos auxiliares LUMA para cabinas de estética.",
   },
   {

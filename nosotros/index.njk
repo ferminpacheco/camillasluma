@@ -5,41 +5,52 @@ description: "Conocé LUMA: camillas eléctricas premium con garantía oficial y
 canonical: "https://camillasluma.com/nosotros/"
 ogImage: "/images/og/nosotros.jpg"
 ogImageAlt: "Stand de LUMA en el congreso RADLA con una camilla eléctrica Premium."
+# Propuesta 2026-11: header transparente sobre la foto (p-sobre-foto).
+bodyClass: "p-nueva p-sobre-foto p-nosotros-pagina"
+# Foto del banner: se precarga la que corresponde a cada pantalla.
+preloadFondo:
+  mobile: "/images/masterhub/02-equipo-luma-stand-800.webp"
+  desktop: "/images/fondo-4.webp"
 ---
 
-<!-- HERO NOSOTROS -->
-<section class="nosotros-hero">
-  <div class="nosotros-hero-inner">
+{# ── 1. BANNER ── pantalla completa. Escritorio: fondo-4; celular: el equipo
+   en el stand de Masterhub. #}
+<section class="p-nos-hero" data-p-wa-tapa>
+  <picture>
+    <source media="(min-width: 801px)" srcset="/images/fondo-4.webp">
+    <img class="p-nos-hero-img" src="/images/masterhub/02-equipo-luma-stand-800.webp" alt="Equipo de LUMA en su stand del congreso Masterhub" width="800" height="1067" fetchpriority="high" loading="eager" decoding="async">
+  </picture>
+  <div class="p-contenedor p-nos-hero-inner">
+    <p class="p-rotulo p-rotulo--claro">Nosotros</p>
     <h1>Equipamiento de alta gama para espacios profesionales</h1>
-    <p class="nosotros-bajada">LUMA diseña y comercializa camillas eléctricas, mobiliario auxiliar y luminarias para clínicas, consultorios y centros de estética en Argentina. Tecnología médica, elegancia y minimalismo en cada detalle.</p>
+    <p class="p-nos-hero-bajada">LUMA diseña y comercializa camillas eléctricas, mobiliario auxiliar y luminarias para clínicas, consultorios y centros de estética en Argentina.</p>
+    <div class="p-nos-hero-botones">
+      <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click">{% icono "whatsapp" %} Pedí tu cotización</a>
+      <a href="#showrooms" class="p-btn p-btn--borde-claro" data-track="showroom_click">{% icono "calendar-check" %} Visitá el showroom</a>
+    </div>
   </div>
+  <span class="p-banner-scroll" aria-hidden="true"></span>
 </section>
 
-<!-- PROPUESTA DE VALOR — mismo componente que la home, versión clara.
-     En la home se incluye con porQueLumaAzul = true. -->
-{% include "components/bloque-por-que-luma.njk" %}
+{# ── 2. ¿POR QUÉ LUMA? ── el mismo componente de la home. #}
+{% include "components/p-porque.njk" %}
 
-<!-- GARANTÍA — mismo bloque destacado que la home. El ancla #garantia se
-     pasa por parámetro porque en / la sección no la necesita. -->
-{% set garantiaAnchor = "garantia" %}
-{% include "components/bloque-garantia-destacado.njk" %}
+{# ── 3. GARANTÍA ── banda gris. #}
+{% set pgGris = true %}
+{% set pgLink = "Ver los términos de la garantía" %}
+{% set pgTitulo2 = "Motores y sistema eléctrico" %}
+{% include "components/p-garantia.njk" %}
 
-<!-- SHOWROOMS — ancla requerida por el resto del sitio -->
+{# ── 4. CONGRESOS ── 4 columnas en escritorio. #}
+{% set pcgRotulo = "Trayectoria" %}
+{% set pcgTitulo = "Nos ves en los principales congresos" %}
+{% set pcgBajada = "Dermatología, medicina estética y cirugía plástica: estamos donde están nuestros clientes." %}
+{% set pcg4 = true %}
+{% include "components/p-congresos.njk" %}
+
+{# ── 5. SHOWROOMS ── el bloque único (id="showrooms"). Reemplaza a las dos
+   tarjetas viejas y al cierre «Agendá tu visita al showroom». #}
 {% include "components/bloque-showroom.njk" %}
-
-<!-- CONGRESOS — trayectoria. Va ANTES de los testimonios a propósito:
-     son fotos reales de nuestra participación, los testimonios de abajo
-     todavía son mock. La prueba verificable primero. -->
-{% include "components/bloque-congresos.njk" %}
-
-<!-- CTA CIERRE -->
-<section class="cta-producto-cierre cta-producto-cierre--imagen" style="--cta-bg-imagen: url('/images/fondo-3.webp');">
-  <div class="cta-producto-cierre-inner">
-    <h2>Agendá tu visita al showroom</h2>
-    <p>La mejor forma de conocer LUMA es experimentarla en persona. Te esperamos en Palermo o Belgrano.</p>
-    {% include "components/cta-doble.njk" %}
-  </div>
-</section>
 
 {#- TESTIMONIOS MOCK OCULTOS (24/09/2026): son inventados y la web ya tiene
     prueba social real (galería de clientes). NO se borran: para volver a
@@ -108,36 +119,37 @@ ogImageAlt: "Stand de LUMA en el congreso RADLA con una camilla eléctrica Premi
 </section>
 {% endif %}
 
-<!-- CONTACTO — cards migradas desde la vieja pagina /contacto/ -->
-<section class="contacto-section" id="contacto">
-  <div class="contacto-section-inner">
-    <p class="section-tag">CONTACTO</p>
-    <h2>Hablá con LUMA</h2>
-    <p class="subtitle">Asesoría profesional y atención personalizada.</p>
-
-    <div class="contact-methods">
-      <div class="method-box">
-        {% icono "envelope", "icon" %}
-        <h3>Correo</h3>
-        <p>Resolvemos tus consultas rápidamente.</p>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </div>
-      <div class="method-box">
-        {% icono "whatsapp", "icon" %}
-        <h3>WhatsApp</h3>
-        <p>Lun a Vie · 8 a 17 hs</p>
-        <a href="{{ whatsappLink }}" target="_blank" rel="noopener">
-          {{ site.whatsapp_numero }}
-        </a>
-      </div>
-      <div class="method-box">
-        {% icono "map-marker-alt", "icon" %}
-        <h3>Showrooms</h3>
-        <p>{{ site.showroom_palermo }}</p>
-        <p>{{ site.showroom_belgrano }}</p>
-        <a href="#showrooms">Conocé los showrooms</a>
-      </div>
+{# ── 6. CONTACTO ── 3 tarjetas compactas. #}
+<section class="p-seccion p-contacto" id="contacto" aria-labelledby="p-contacto-titulo">
+  <div class="p-contenedor">
+    <div class="p-contacto-cabecera">
+      <p class="p-rotulo">Contacto</p>
+      <h2 class="p-h2" id="p-contacto-titulo">Hablá con LUMA</h2>
+      <p class="p-bajada">Asesoría profesional y atención personalizada.</p>
     </div>
+    <ul class="p-contacto-lista">
+      <li>
+        <a href="{{ whatsappLink }}" class="p-contacto-card p-contacto-card--azul" target="_blank" rel="noopener" data-track="whatsapp_click">
+          <span class="p-contacto-icono p-contacto-icono--verde">{% icono "whatsapp" %}</span>
+          <span class="p-contacto-texto"><strong>WhatsApp</strong><span>{{ site.whatsapp_numero }}</span><span>Lun a Vie · 8 a 17 hs</span></span>
+          <span class="p-contacto-flecha" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:{{ site.email }}" class="p-contacto-card">
+          <span class="p-contacto-icono">{% icono "envelope" %}</span>
+          <span class="p-contacto-texto"><strong>Correo</strong><span>{{ site.email }}</span><span>Respondemos en el día</span></span>
+          <span class="p-contacto-flecha" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="#showrooms" class="p-contacto-card" data-track="showroom_click">
+          <span class="p-contacto-icono">{% icono "map-marker-alt" %}</span>
+          <span class="p-contacto-texto"><strong>Showrooms</strong><span>Palermo y Belgrano, CABA</span><span>Con turno previo</span></span>
+          <span class="p-contacto-flecha" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 

@@ -1,4 +1,4 @@
-<header class="main-header">
+<header class="main-header p-header">
   <div class="logo-container">
     <a href="/">
       <img
@@ -62,6 +62,7 @@
       </li>
 
       <li><a href="/luminarias/">Luminarias</a></li>
+      <li><a href="/showroom/">Showroom</a></li>
       <li><a href="/nosotros/">Nosotros</a></li>
       <li><a href="/blog/">Blog</a></li>
 
@@ -69,12 +70,12 @@
            está oculto: ahí el botón vive fuera del <nav>, a la derecha del
            header. Una sola fuente de verdad para el link, dos ubicaciones. -->
       <li class="nav-cta-mobile">
-        <a href="{{ whatsappLink }}" target="_blank" rel="noopener">Pedí tu cotización</a>
+        <a href="{{ whatsappLink }}" target="_blank" rel="noopener">{% icono "whatsapp" %} Pedí tu cotización</a>
       </li>
     </ul>
   </nav>
 
-  <a href="{{ whatsappLink }}" class="cta-header" target="_blank" rel="noopener">Pedí tu cotización</a>
+  <a href="{{ whatsappLink }}" class="cta-header" target="_blank" rel="noopener"><span class="p-solo-nueva">{% icono "whatsapp" %}</span>Pedí tu cotización</a>
 
   <div
     class="menu-toggle"
