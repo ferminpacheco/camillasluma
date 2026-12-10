@@ -1482,9 +1482,18 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
    las camillas arriba y al centro, el tercio de abajo libre para el texto.
    El celular no cambia. */
 @media (min-width: 900px) {
-  /* Foto 3155 × 2039: el respaldo de la One arranca al 11,35 % del ancho.
-     Se ancla abajo (lugar para el texto) sin cortar nunca el respaldo. */
-  .p-hub-hero--home .p-hub-hero-img { object-position: 50% max(calc(40px - 11.35vw), 100%); }
+  /* Foto de las 4 camillas (2000 × 867, 10/12): anclada arriba, así lo que
+     se recorta es piso (donde va el texto) y no las camillas. */
+  .p-hub-hero--home .p-hub-hero-img {
+    /* A todo el ancho, siempre entera a lo ancho (las 4 camillas se ven
+       completas); si sobra alto, abajo queda el azul y el piso se funde. */
+    inset: 0 0 auto 0;
+    height: auto;
+    min-height: 0;
+    object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
   .p-hub-hero--home::before {
     background: linear-gradient(to bottom, rgba(10, 41, 86, 0) 0%, rgba(10, 41, 86, 0) 58%, rgba(10, 41, 86, 0.45) 80%, rgba(10, 41, 86, 0.78) 100%);
   }
