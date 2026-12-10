@@ -142,13 +142,13 @@ const PAGINAS = [
     alt: "Camilla eléctrica LUMA en posición semirreclinada en un centro de medicina estética.",
   },
   {
-    /* Post del blog "cómo elegir una camilla ginecológica". Foto en
-       consultorio del modelo con botonera de pie (cuadrada → lienzo). La
-       ficha usa la -pie-01, así que esta no se repite. */
+    /* Post del blog "cómo elegir una camilla ginecológica". Escena IA
+       (Higgsfield, desde fotos reales) del consultorio completo, elegida por
+       Tomy el 10-12-2026. 4:3 (1.33): en foto perdería 30% del alto, va en lienzo. */
     salida: "como-elegir-camilla-ginecologica.jpg",
     tratamiento: "lienzo",
-    src: "images/luma-ginecologica/luma-ginecologica-pie-15.webp", // 1.00
-    alt: "Camilla ginecológica eléctrica LUMA con pierneras regulables e iluminación LED en la base.",
+    src: "images/luma-ginecologica/luma-ginecologica-consultorio-completo.webp", // 1.33
+    alt: "Camilla ginecológica eléctrica LUMA en un consultorio ginecológico con carrito auxiliar, lámpara de examen y escritorio.",
   },
   {
     /* Post del blog "cómo elegir una camilla dermatológica". Premium blanca
@@ -211,14 +211,13 @@ const PAGINAS = [
     alt: "Camilla eléctrica LUMA Premium blanca con arco de luz LED en el showroom de LUMA en Belgrano.",
   },
   {
-    /* Post del blog "partes de una camilla ginecológica". La Ginecológica
-       con botonera de pie en tres cuartos, con pierneras, reposabrazos y LED
-       en la base. Cuadrada (1.00), va en lienzo. No la usa ninguna ficha
-       ni otro post. */
+    /* Post del blog "partes de una camilla ginecológica". Escena IA
+       (Higgsfield, desde fotos reales) en consultorio con luz natural,
+       elegida por Tomy el 10-12-2026. 4:3 (1.33): en foto perdería 30% del alto, va en lienzo. */
     salida: "partes-camilla-ginecologica.jpg",
     tratamiento: "lienzo",
-    src: "images/luma-ginecologica/luma-ginecologica-pie-02.webp", // 1.00
-    alt: "Camilla ginecológica LUMA con pierneras regulables, reposabrazos e iluminación LED en la base.",
+    src: "images/luma-ginecologica/luma-ginecologica-consultorio-dia.webp", // 1.33
+    alt: "Camilla ginecológica LUMA con pierneras, reposabrazos y luz LED en la base, en un consultorio con luz natural.",
   },
   {
     /* Las fotos de stand son verticales (ar 0.55-0.75). Recortarlas se
