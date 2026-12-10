@@ -2945,3 +2945,14 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   .p-porque-boton { margin-left: auto; margin-right: auto; }
   .p-porque-icono { margin-left: auto; margin-right: auto; }
 }
+
+/* Nosotros en celular (10/12): foto más cerca de Marcelo y Micaela y texto
+   más corto (bajada de 2 líneas; la larga queda en escritorio). */
+.p-nos-corto { display: none; }
+@media (max-width: 800px) {
+  .p-nos-hero-img { transform: scale(1.35); transform-origin: 50% 72%; }
+  .p-nos-largo { display: none; }
+  .p-nos-corto { display: inline; }
+  .p-nueva .p-nos-hero h1 { font-size: clamp(26px, 7.4vw, 32px); }
+  .p-nos-hero-bajada { margin-bottom: 20px; }
+}
