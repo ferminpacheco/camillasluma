@@ -1476,6 +1476,38 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
   .p-hub-hero-botones .p-btn { padding: 0 22px; }
 }
 
+/* Home en escritorio (09/12, pedido de Tomás tras la revisión de Micaela):
+   texto y botones centrados en X y abajo en la pantalla, con un degradé leve
+   solo en la franja de abajo. La foto de escritorio está pensada para esto:
+   las camillas arriba y al centro, el tercio de abajo libre para el texto.
+   El celular no cambia. */
+@media (min-width: 900px) {
+  /* Foto de las 4 camillas a pantalla completa (cover), anclada arriba:
+     lo que sobra se recorta del piso. */
+  .p-hub-hero--home .p-hub-hero-img { object-position: 50% 0; }
+  .p-hub-hero--home::before {
+    background: linear-gradient(to bottom, rgba(10, 41, 86, 0) 0%, rgba(10, 41, 86, 0) 55%, rgba(10, 41, 86, 0.5) 78%, rgba(10, 41, 86, 0.8) 100%);
+  }
+  .p-hub-hero--home .p-hub-hero-inner { justify-content: flex-end; align-items: center; padding-bottom: 48px; }
+  .p-hub-hero--home .p-hub-hero-texto { max-width: 820px; text-align: center; }
+  .p-hub-hero--home .p-hub-hero-texto p { text-shadow: 0 1px 12px rgba(10, 41, 86, 0.35); }
+  .p-hub-hero--home h1 { text-shadow: 0 2px 18px rgba(10, 41, 86, 0.35); }
+  .p-hub-hero--home .p-hub-hero-botones { justify-content: center; }
+}
+
+/* Carritos (y Nosotros, más abajo) en escritorio (10/12, pedido de Tomás): texto y
+   botones centrados abajo, como la home. Degradé solo en
+   la franja de abajo, así la foto (Marcelo y Micaela, el carrito) queda limpia. */
+@media (min-width: 900px) {
+  .p-hub-hero--abajo::before {
+    background: linear-gradient(to bottom, rgba(10, 41, 86, 0) 0%, rgba(10, 41, 86, 0) 55%, rgba(10, 41, 86, 0.45) 78%, rgba(10, 41, 86, 0.8) 100%);
+  }
+  .p-hub-hero--abajo .p-hub-hero-inner { justify-content: flex-end; align-items: center; padding-bottom: 48px; }
+  .p-hub-hero--abajo .p-hub-hero-texto { max-width: 820px; text-align: center; }
+  .p-hub-hero--abajo .p-hub-hero-botones { justify-content: center; }
+  .p-hub-hero--abajo h1, .p-hub-hero--abajo .p-hub-hero-texto p { text-shadow: 0 2px 16px rgba(10, 41, 86, 0.35); }
+}
+
 /* Cierre */
 .p-cierre { position: relative; overflow: hidden; background: var(--p-azul); color: #fff; text-align: center; }
 .p-cierre-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1873,18 +1905,20 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
      anchas que 2,4 : 1 recorta arriba y abajo por igual. Arriba se funde
      con el azul del header. */
   .p-banner--render .p-banner-lienzo {
-    --lh: max(100cqh - var(--p-hh), 100cqw / 2.4);
+    --lh: max(100cqh, 100cqw / 2.4);
     height: var(--lh);
     width: calc(var(--lh) * 2.4);
     /* Corrida 3 % a la izquierda: la camilla queda en el aire que dejan
        el nombre (abajo a la izquierda) y «Nuestros modelos» (derecha);
        sin dejar nunca un hueco a la derecha en pantallas muy anchas. */
     left: max(100cqw - var(--lh) * 2.4, (100cqw - var(--lh) * 2.4) / 2 - 3cqw);
-    top: calc(var(--p-hh) + (100cqh - var(--p-hh) - var(--lh)) / 2);
+    top: calc((100cqh - var(--lh)) / 2);
   }
+  /* 09/12: la foto va también detrás del header (transparente), como antes;
+     sin fundido a azul arriba, que se leía como una barra sólida. */
   .p-banner--render .p-banner-foto {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
-            mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
+    -webkit-mask-image: none;
+            mask-image: none;
   }
   /* Degradé abajo (nombre y botones). La camilla queda limpia. */
   .p-banner--render .p-banner-recorte::after {
@@ -1894,6 +1928,7 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
     z-index: 2;
     pointer-events: none;
     background:
+      linear-gradient(to bottom, rgba(6, 27, 58, 0.45) 0, rgba(6, 27, 58, 0) 150px),
       linear-gradient(to top, rgba(6, 27, 58, 0.78) 0, rgba(6, 27, 58, 0.35) 22%, rgba(6, 27, 58, 0) 42%);
   }
   /* «Nuestros modelos» (07/12): tarjeta de vidrio, como las etiquetas de
@@ -2201,8 +2236,15 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 
 @media (min-width: 801px) {
   .p-nos-hero-img { object-position: 50% 50%; }
-  .p-nos-hero::before { background: linear-gradient(90deg, rgba(10, 41, 86, 0.85) 0%, rgba(10, 41, 86, 0.55) 40%, rgba(10, 41, 86, 0.05) 75%), linear-gradient(to top, rgba(10, 41, 86, 0.5) 0%, rgba(10, 41, 86, 0) 40%); }
-  .p-nos-hero-inner { justify-content: center; padding-top: var(--p-hh); padding-bottom: 0; }
+  /* 10/12: texto centrado abajo (como la home) y degradé solo abajo (y una sombra
+     leve arriba para el menú), así Marcelo y Micaela quedan a la vista. */
+  .p-nos-hero::before { background: linear-gradient(to bottom, rgba(10, 41, 86, 0.3) 0, rgba(10, 41, 86, 0) 130px, rgba(10, 41, 86, 0) 55%, rgba(10, 41, 86, 0.5) 78%, rgba(10, 41, 86, 0.85) 100%); }
+  .p-nos-hero-inner { justify-content: flex-end; align-items: center; text-align: center; padding-top: 0; padding-bottom: 48px; }
+  .p-nos-hero h1 { max-width: none; }
+  .p-nos-hero-bajada { margin-left: auto; margin-right: auto; }
+  .p-nos-hero-botones { justify-content: center; }
+  .p-nos-hero-bajada { margin-bottom: 20px; }
+  .p-nos-hero h1, .p-nos-hero-bajada { text-shadow: 0 2px 16px rgba(10, 41, 86, 0.35); }
   .p-nos-hero h1 { max-width: 680px; }
   .p-nos-hero-botones { display: flex; gap: 12px; }
 }
@@ -2883,4 +2925,32 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   }
   .p-sv-info { margin-top: 0; gap: 24px; }
   .p-sv-info .p-ficha-beneficios li { white-space: normal; }
+}
+
+/* Celular (10/12, pedido de Tomás): como en escritorio, texto centrado en X
+   en los banners de la home, Carritos y Nosotros, y en las secciones
+   «Nosotros» y «¿Por qué LUMA?» de la home. */
+@media (max-width: 899px) {
+  :is(.p-hub-hero--home, .p-hub-hero--abajo) .p-hub-hero-texto { text-align: center; }
+  :is(.p-hub-hero--home, .p-hub-hero--abajo) .p-hub-hero-inner { align-items: center; }
+}
+@media (max-width: 800px) {
+  .p-nos-hero-inner { align-items: center; text-align: center; }
+  .p-nos-hero-bajada { margin-left: auto; margin-right: auto; }
+  .p-nos-hero-botones { width: 100%; }
+}
+@media (max-width: 599px) {
+  .p-nosotros { text-align: center; }
+  .p-porque-cabecera, .p-porque-pilar { text-align: center; }
+  .p-porque-boton { margin-left: auto; margin-right: auto; }
+  .p-porque-icono { margin-left: auto; margin-right: auto; }
+}
+
+/* Nosotros en celular (10/12): foto más cerca de Marcelo y Micaela, título
+   un poco más chico y la bajada en 3 líneas (letra un poco más chica). */
+@media (max-width: 800px) {
+  .p-nos-hero-img { transform: scale(1.35); transform-origin: 50% 72%; }
+  .p-nueva .p-nos-hero h1 { font-size: clamp(26px, 7.4vw, 32px); }
+  .p-nos-hero-bajada { font-size: clamp(13px, 3.55vw, 15px); line-height: 1.55; margin-bottom: 20px; }
+  .p-nos-hero-inner { padding-left: 16px; padding-right: 16px; }
 }
