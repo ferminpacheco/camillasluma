@@ -1495,6 +1495,17 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
   .p-hub-hero--home .p-hub-hero-botones { justify-content: center; }
 }
 
+/* Carritos (y Nosotros, más abajo) en escritorio (10/12, pedido de Tomás): texto y
+   botones abajo a la izquierda, como el banner de camillas. Degradé solo en
+   la franja de abajo, así la foto (Marcelo y Micaela, el carrito) queda limpia. */
+@media (min-width: 900px) {
+  .p-hub-hero--abajo::before {
+    background: linear-gradient(to bottom, rgba(10, 41, 86, 0) 0%, rgba(10, 41, 86, 0) 55%, rgba(10, 41, 86, 0.45) 78%, rgba(10, 41, 86, 0.8) 100%);
+  }
+  .p-hub-hero--abajo .p-hub-hero-inner { justify-content: flex-end; padding-bottom: 56px; }
+  .p-hub-hero--abajo h1, .p-hub-hero--abajo .p-hub-hero-texto p { text-shadow: 0 2px 16px rgba(10, 41, 86, 0.35); }
+}
+
 /* Cierre */
 .p-cierre { position: relative; overflow: hidden; background: var(--p-azul); color: #fff; text-align: center; }
 .p-cierre-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -2223,8 +2234,12 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
 
 @media (min-width: 801px) {
   .p-nos-hero-img { object-position: 50% 50%; }
-  .p-nos-hero::before { background: linear-gradient(90deg, rgba(10, 41, 86, 0.85) 0%, rgba(10, 41, 86, 0.55) 40%, rgba(10, 41, 86, 0.05) 75%), linear-gradient(to top, rgba(10, 41, 86, 0.5) 0%, rgba(10, 41, 86, 0) 40%); }
-  .p-nos-hero-inner { justify-content: center; padding-top: var(--p-hh); padding-bottom: 0; }
+  /* 10/12: texto abajo a la izquierda y degradé solo abajo (y una sombra
+     leve arriba para el menú), así Marcelo y Micaela quedan a la vista. */
+  .p-nos-hero::before { background: linear-gradient(to bottom, rgba(10, 41, 86, 0.3) 0, rgba(10, 41, 86, 0) 130px, rgba(10, 41, 86, 0) 55%, rgba(10, 41, 86, 0.5) 78%, rgba(10, 41, 86, 0.85) 100%); }
+  .p-nos-hero-inner { justify-content: flex-end; padding-top: 0; padding-bottom: 56px; }
+  .p-nos-hero-bajada { margin-bottom: 20px; }
+  .p-nos-hero h1, .p-nos-hero-bajada { text-shadow: 0 2px 16px rgba(10, 41, 86, 0.35); }
   .p-nos-hero h1 { max-width: 680px; }
   .p-nos-hero-botones { display: flex; gap: 12px; }
 }
