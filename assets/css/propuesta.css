@@ -2943,3 +2943,22 @@ html:has(.p-banner-pista), body:has(.p-banner-pista) { overflow-x: clip; }
   .p-sv-info { margin-top: 0; gap: 24px; }
   .p-sv-info .p-ficha-beneficios li { white-space: normal; }
 }
+
+/* Celular (10/12, pedido de Tomás): como en escritorio, texto centrado en X
+   en los banners de la home, Carritos y Nosotros, y en las secciones
+   «Nosotros» y «¿Por qué LUMA?» de la home. */
+@media (max-width: 899px) {
+  :is(.p-hub-hero--home, .p-hub-hero--abajo) .p-hub-hero-texto { text-align: center; }
+  :is(.p-hub-hero--home, .p-hub-hero--abajo) .p-hub-hero-inner { align-items: center; }
+}
+@media (max-width: 800px) {
+  .p-nos-hero-inner { align-items: center; text-align: center; }
+  .p-nos-hero-bajada { margin-left: auto; margin-right: auto; }
+  .p-nos-hero-botones { width: 100%; }
+}
+@media (max-width: 599px) {
+  .p-nosotros { text-align: center; }
+  .p-porque-cabecera, .p-porque-pilar { text-align: center; }
+  .p-porque-boton { margin-left: auto; margin-right: auto; }
+  .p-porque-icono { margin-left: auto; margin-right: auto; }
+}
