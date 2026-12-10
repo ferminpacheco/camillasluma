@@ -40,7 +40,10 @@ instagram_reels:
 <!-- HERO DE PRODUCTO -->
 <section class="producto-hero">
   {# La ruta va adentro del hero para tomar su fondo blanco. #}
+  {# Las fichas no muestran la ruta: queda solo para lectores de pantalla. #}
+  {% set migasOcultas = true %}
   {% include "components/breadcrumbs.njk" %}
+  {% set migasOcultas = undefined %}
 
   <div class="producto-hero-inner">
     <div class="producto-hero-imagen">
@@ -301,8 +304,11 @@ instagram_reels:
 </section>
 
 <!-- GALERÍA DE CLIENTES — fotos reales de clientes, filtradas por modelo -->
-{% set galeriaModelo = "luma-tech" %}
-{% include "components/galeria-clientes.njk" %}
+{# Misma galería que la home (consultorios con nombre). #}
+{% set pcFotos = consultorios.home %}
+{% set pcBajada = "Fotos reales de profesionales que ya trabajan con LUMA." %}
+{% set pcRotulo = false %}
+{% include "components/p-consultorios.njk" %}
 
 <!-- GALERÍA AMBIENTADA -->
 <section class="producto-seccion bg-fondo">

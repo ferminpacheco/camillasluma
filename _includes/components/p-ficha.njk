@@ -262,7 +262,13 @@
   </section>
 
   {# ── 9. CONSULTORIOS REALES ── #}
+  {# Sin fotos propias del modelo, va la misma galería que la home. #}
   {% set pcFotos = consultorios[f.codigo] %}
+  {% if not (pcFotos and pcFotos.length) %}
+    {% set pcFotos = consultorios.home %}
+    {% set pcBajada = "Fotos reales de profesionales que ya trabajan con LUMA." %}
+    {% set pcRotulo = false %}
+  {% endif %}
   {% include "components/p-consultorios.njk" %}
 
   {# ── 10. SHOWROOM ── #}
