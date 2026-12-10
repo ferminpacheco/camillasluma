@@ -202,12 +202,13 @@ const PAGINAS = [
     alt: "Lámpara para consultorio estético junto a una camilla eléctrica LUMA.",
   },
   {
-    /* Post del blog "medidas de una camilla". La Premium blanca entera en
-       un gabinete de estética, sin silla. Cuadrada (1.00), va en lienzo. */
+    /* Post del blog "medidas de una camilla". Foto real del showroom de
+       Belgrano: Premium blanca, arco LED y logo LUMA. Apaisada (1.78), va en
+       foto. Antes era la premium-blanca-2, que repetía la del post del 13-11. */
     salida: "medidas-de-una-camilla.jpg",
-    tratamiento: "lienzo",
-    src: "images/luma-premium/luma-premium-blanca-2.webp", // 1.00
-    alt: "Camilla eléctrica LUMA Premium blanca en un gabinete de estética.",
+    tratamiento: "foto",
+    src: "images/showroom-belgrano.webp", // 1.78
+    alt: "Camilla eléctrica LUMA Premium blanca con arco de luz LED en el showroom de LUMA en Belgrano.",
   },
   {
     /* Post del blog "partes de una camilla ginecológica". La Ginecológica
