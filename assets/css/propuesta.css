@@ -1265,10 +1265,12 @@ html.p-visor-abierto .whatsapp-float, html.p-visor-abierto #backToTop { opacity:
   gap: 8px;
 }
 
-.p-pago li { display: flex; gap: 14px; padding: 16px; background: var(--p-gris); border-radius: var(--p-radio-chico); font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: var(--p-texto); }
-.p-pago .icono { width: 20px; height: 20px; color: var(--p-azul); flex: none; margin-top: 2px; }
-.p-pago strong { color: var(--p-azul); }
-.p-pago a { color: var(--p-azul); font-weight: var(--fw-accion); }
+/* Mismo degradé azul y texto blanco que las tarjetas de «Números» (10/12).
+   Título, descripción y «Ver condiciones» cada uno en su línea. */
+.p-pago li { display: flex; gap: 14px; padding: 16px; background: var(--p-azul); background: var(--p-banda); border-radius: var(--p-radio-chico); font-size: var(--fs-cuerpo); line-height: var(--lh-cuerpo); color: rgba(255, 255, 255, 0.85); }
+.p-pago .icono { width: 20px; height: 20px; color: #fff; flex: none; margin-top: 2px; }
+.p-pago strong { color: #fff; display: block; }
+.p-pago a { color: #fff; font-weight: var(--fw-accion); display: block; margin-top: 4px; }
 
 @media (min-width: 900px) {
   .p-pago { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
