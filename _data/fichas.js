@@ -409,6 +409,157 @@ module.exports = {
     relacionados: [R.premium, R.one, R.tech],
   },
 
+  // Carritos (12/12): mismo template que las camillas. Textos y medidas
+  // sacados de las fichas anteriores (/carritos-auxiliares/luma-cart/ y
+  // /luma-tech/), sin datos nuevos. Sin precio (venta a consultar), sin
+  // motores en la garantía (`sinMotores`) y con entrega inmediata (LUMA, 30/11).
+  // La descripción larga pasa a «Ver más», al final de «Para quién es».
+  cart: {
+    codigo: "cart",
+    entregaInmediata: true,
+    name: "LUMA Cart",
+    cat: "Carrito auxiliar para cabinas de estética",
+    precio: null,
+    sinMotores: true,
+    galeria: [
+      { label: "Vista general", img: "/images/luma-cart/image-1.webp", alt: "LUMA Cart, carrito auxiliar blanco de diseño curvo" },
+      { label: "Con productos", img: "/images/luma-cart/image-7.webp", alt: "LUMA Cart con productos de estética en sus tres niveles" },
+      { label: "De perfil", img: "/images/luma-cart/image-2.webp", alt: "Silueta curva del LUMA Cart, de perfil" },
+      { label: "Bandeja superior", img: "/images/luma-cart/image-3.webp", alt: "LUMA Cart, bandeja superior y aberturas" },
+      { label: "Detalle", img: "/images/luma-cart/image-4.webp", alt: "Detalle de la bandeja superior del LUMA Cart, con borde perimetral" },
+      { label: "Ruedas", img: "/images/luma-cart/image-6.webp", alt: "LUMA Cart, base con ruedas giratorias" },
+      { label: "Abertura", img: "/images/luma-cart/image-5.webp", alt: "Detalle de la abertura curva del LUMA Cart" },
+    ],
+    beneficios: [
+      { icon: "layer-group", t: "3 niveles de apoyo" },
+      { icon: "dolly", t: "Ruedas giratorias con horquilla cromada" },
+      { icon: "spray-can-sparkles", t: "Superficie lisa y de fácil limpieza" },
+    ],
+    cruce: null,
+    usosSub: "Para centros de estética, consultorios y espacios de salud y bienestar. Sigue la línea visual de las camillas LUMA.",
+    usos: [
+      { icon: "spa", t: "Cabinas de estética", d: "Productos, insumos y accesorios al alcance de la mano en cada tratamiento." },
+      { icon: "user-doctor", t: "Consultorios médicos", d: "Ordena lo que usás en cada procedimiento, junto a la camilla." },
+      { icon: "layer-group", t: "Uso inmediato y reserva", d: "Bandeja superior para lo que usás ya; estante intermedio y bandeja inferior para el resto." },
+      { icon: "shapes", t: "Diseño que acompaña", d: "Silueta curva y blanco laqueado, con el mismo lenguaje que las camillas LUMA." },
+    ],
+    verMas: [
+      { t: "Descripción del LUMA Cart", html: "<p>El LUMA Cart es un carrito auxiliar diseñado para mantener el consultorio organizado y optimizar el trabajo diario. Cuenta con tres niveles de apoyo y aberturas funcionales que permiten tener insumos, productos y accesorios siempre al alcance de la mano durante cada procedimiento.</p><p>Su silueta curva y terminaciones limpias aportan elegancia, funcionalidad y orden, integrándose de forma armónica junto a las camillas y equipos de la línea LUMA en espacios de estética, salud y bienestar.</p>" },
+    ],
+    incluye: null,
+    numerosImg: "/images/luma-cart/image-7.webp",
+    numerosAlt: "LUMA Cart con productos de estética en sus tres niveles",
+    numeros: [
+      { big: "3", small: "niveles de apoyo" },
+      { big: "68", small: "cm de alto" },
+      { big: "45", small: "cm de largo" },
+      { big: "36", small: "cm de ancho" },
+      { big: "45 × 36", small: "cm de bandeja superior" },
+      { big: "1", small: "pieza moldeada, sin tornillos a la vista" },
+    ],
+    specs: [
+      { title: "Especificaciones", rows: [
+        { k: "Niveles de apoyo", v: "3" },
+        { k: "Color", v: "Blanco" },
+        { k: "Terminación", v: "Laqueada brillante" },
+        { k: "Desplazamiento", v: "Ruedas giratorias integradas en la base" },
+        { k: "Superficie", v: "Lisa, resistente y de fácil limpieza" },
+      ] },
+      { title: "Dimensiones", rows: [
+        { k: "Largo", v: "45 cm" },
+        { k: "Ancho", v: "36 cm" },
+        { k: "Alto total", v: "68 cm" },
+        { k: "Bandeja superior (mesa)", v: "45 × 36 cm" },
+      ] },
+      { title: "Componentes y estructura", rows: [
+        { k: "Bandeja superior", v: "45 × 36 cm, con borde perimetral elevado y manija integrada en el lateral" },
+        { k: "Estante intermedio", v: "Segundo nivel, accesible por las aberturas laterales" },
+        { k: "Bandeja inferior", v: "A ras del piso, con borde perimetral; funciona como pie del carrito" },
+        { k: "Cuerpo", v: "Pieza moldeada continua de silueta curva, sin uniones ni tornillos a la vista" },
+        { k: "Aberturas", v: "Cortes curvos que dan acceso al estante intermedio" },
+        { k: "Ruedas", v: "Giratorias, con horquilla cromada, integradas en la base" },
+      ] },
+    ],
+    consultoriosFiltro: null,
+    relacionados: [R.premium, R.gold, R.tech],
+  },
+
+  tech: {
+    codigo: "tech",
+    entregaInmediata: true,
+    name: "LUMA Tech",
+    cat: "Carrito para aparatología estética",
+    precio: null,
+    sinMotores: true,
+    galeria: [
+      { label: "Vista general", img: "/images/luma-tech/luma-tech-1.webp", alt: "LUMA Tech, carrito blanco reforzado para aparatología" },
+      { label: "Con equipo", img: "/images/luma-tech/luma-tech-7.webp", alt: "LUMA Tech con un equipo de aparatología sobre la mesa superior" },
+      { label: "De frente", img: "/images/luma-tech/luma-tech-2.webp", alt: "LUMA Tech de frente, con sus dos aperturas curvas" },
+      { label: "En la cabina", img: "/images/luma-tech/luma-tech-3.webp", alt: "LUMA Tech junto a una camilla en una cabina de estética" },
+      { label: "Panel trasero", img: "/images/luma-tech/luma-tech-6.webp", alt: "Parte trasera del LUMA Tech, con el panel de acceso para cables" },
+      { label: "Aperturas", img: "/images/luma-tech/luma-tech-4.webp", alt: "Detalle de las aperturas frontales del LUMA Tech, con marco gris plata" },
+      { label: "Ruedas", img: "/images/luma-tech/luma-tech-5.webp", alt: "Base del LUMA Tech con ruedas de alta movilidad y trabas" },
+    ],
+    beneficios: [
+      { icon: "weight-hanging", t: "Estructura reforzada para aparatología" },
+      { icon: "ethernet", t: "Paso de cables y zapatilla incluida" },
+      { icon: "lock", t: "4 ruedas de alta movilidad con trabas" },
+    ],
+    cruce: null,
+    usosSub: "Para sostener, trasladar y usar equipos de aparatología estética o médica de forma segura.",
+    usos: [
+      { icon: "bolt", t: "Aparatología estética", d: "Mesa amplia y estructura reforzada para sostener el equipo durante el tratamiento." },
+      { icon: "user-doctor", t: "Medicina estética", d: "Lo movés con la manija y lo fijás con las trabas de las ruedas." },
+      { icon: "ethernet", t: "Cabinas sin cables a la vista", d: "Los cables pasan por la apertura trasera y se conectan a la zapatilla incluida." },
+      { icon: "box-open", t: "Accesorios al alcance", d: "Dos aperturas frontales para guardar productos y accesorios durante el procedimiento." },
+    ],
+    verMas: [
+      { t: "Descripción del LUMA Tech", html: "<p>El LUMA Tech es un carrito auxiliar de estructura reforzada, especialmente diseñado para sostener equipos de medicina estética y aparatología. Su diseño robusto brinda mayor estabilidad y comodidad durante el trabajo, permitiendo trasladar y utilizar los equipos de forma segura y eficiente.</p><p>Además resuelve los cables a la vista: tiene una <strong>apertura trasera específica para pasarlos</strong> y un <strong>panel de acceso</strong>, señalizado con la leyenda «OPEN», que se desliza hacia arriba para llegar a las conexiones de los equipos. Los cables quedan guardados dentro de la columna y el frente del carrito, limpio y despejado.</p>" },
+    ],
+    incluye: [
+      { icon: "dolly", t: "Carrito LUMA Tech", d: "Estructura reforzada, con 4 ruedas con traba." },
+      { icon: "bolt", t: "Zapatilla de enchufes", d: "Para conectar y ordenar los cables de los equipos." },
+    ],
+    numerosImg: "/images/luma-tech/luma-tech-7.webp",
+    numerosAlt: "LUMA Tech con un equipo de aparatología sobre la mesa superior",
+    numeros: [
+      { big: "82", small: "cm de alto" },
+      { big: "40 × 32,8", small: "cm de mesa superior" },
+      { big: "35,5 × 31,5", small: "cm de base" },
+      { big: "4", small: "ruedas con traba" },
+      { big: "2", small: "aperturas frontales" },
+      { big: "1", small: "zapatilla de enchufes incluida" },
+    ],
+    specs: [
+      { title: "Especificaciones", rows: [
+        { k: "Formato", v: "Carrito de columna sobre base rodante" },
+        { k: "Estructura", v: "Metálica reforzada" },
+        { k: "Color", v: "Blanco, con molduras y marcos en gris plata" },
+        { k: "Superficie de apoyo", v: "Mesa superior amplia y resistente" },
+        { k: "Manija", v: "Integrada" },
+        { k: "Paso de cables", v: "Apertura trasera" },
+        { k: "Zapatilla de enchufes", v: "Incluida" },
+        { k: "Ruedas", v: "4, de alta movilidad, con trabas" },
+      ] },
+      { title: "Dimensiones", rows: [
+        { k: "Mesa superior", v: "40 × 32,8 cm" },
+        { k: "Base inferior", v: "35,5 × 31,5 cm" },
+        { k: "Altura total", v: "82 cm" },
+        { k: "Punto más ancho", v: "La mesa superior, 40 cm" },
+      ] },
+      { title: "Componentes y estructura", rows: [
+        { k: "Mesa superior", v: "Superficie de apoyo para el equipo, amplia y resistente" },
+        { k: "Bandeja con manija", v: "Justo debajo de la mesa; integra la manija para mover el carrito" },
+        { k: "Columna", v: "Cuerpo vertical que sostiene la mesa y aloja las aperturas" },
+        { k: "Aperturas frontales", v: "Dos, curvas, con marco gris" },
+        { k: "Panel trasero", v: "Se abre deslizando hacia arriba; señalizado con la leyenda «OPEN»" },
+        { k: "Base", v: "Plataforma inferior que da estabilidad y monta las ruedas" },
+      ] },
+    ],
+    consultoriosFiltro: null,
+    relacionados: [R.cart, R.premium, R.lum],
+  },
+
   // Bloque «Pago, envío y garantía» (igual en las 5).
   mostrarStock: false,
 };
