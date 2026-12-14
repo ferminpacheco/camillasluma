@@ -343,6 +343,8 @@ module.exports = {
   // mención de motores en la garantía (`sinMotores`).
   luminaria: {
     codigo: "luminaria",
+    // Envío gratis a CABA y GBA es solo para camillas (Tomy, 14/12).
+    sinEnvioGratis: true,
     entregaInmediata: true,
     name: "Luminaria LED LUMA",
     reelsNombre: "Luminaria LED",

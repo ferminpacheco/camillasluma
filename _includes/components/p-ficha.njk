@@ -145,7 +145,7 @@
     <div class="p-contenedor">
       <ul class="p-pago{% if fichas.mostrarStock or f.entregaInmediata %} p-pago--4{% endif %}">
         <li>{% icono "wallet" %}<span><strong>Medios de pago.</strong> Efectivo, transferencia o depósito, en dólares o en pesos al tipo de cambio oficial del día del pago.</span></li>
-        <li>{% icono "truck" %}<span><strong>Envíos a todo el país.</strong>{% if not f.sinEnvioGratis %} Gratis a CABA y GBA.{% endif %}</span></li>
+        <li>{% icono "truck" %}<span><strong>Envíos a todo el país.</strong>{% if f.sinEnvioGratis %} Coordinamos la entrega con vos.{% else %} Gratis a CABA y GBA.{% endif %}</span></li>
         {% if f.entregaInmediata %}
         <li>{% icono "box-open" %}<span><strong>Entrega inmediata.</strong> Con stock en Argentina, sin esperar una importación.</span></li>
         {% endif %}
