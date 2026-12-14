@@ -93,12 +93,12 @@
         </div>
         <p class="p-ficha-garantia-cel">
           <span>{% icono "shield-alt" %} Garantía {{ site.garantia_meses }} meses</span>
-          <span>{% icono "truck" %} Envío gratis CABA y GBA</span>
+          <span>{% icono "truck" %} {% if f.sinEnvioGratis %}Envíos a todo el país{% else %}Envío gratis CABA y GBA{% endif %}</span>
           {% if f.entregaInmediata %}<span>{% icono "box-open" %} Entrega inmediata</span>{% endif %}
         </p>
         <ul class="p-ficha-garantia-esc">
           <li>{% icono "shield-alt" %} Garantía oficial de {{ site.garantia_meses }} meses{% if not f.sinMotores %}, con motores y sistema eléctrico{% endif %}</li>
-          <li>{% icono "truck" %} Envíos a todo el país · gratis a CABA y GBA</li>
+          <li>{% icono "truck" %} Envíos a todo el país{% if not f.sinEnvioGratis %} · gratis a CABA y GBA{% endif %}</li>
           {% if f.entregaInmediata %}<li>{% icono "box-open" %} Entrega inmediata</li>{% endif %}
           <li>{% icono "wallet" %} Efectivo, transferencia o depósito, en dólares o en pesos</li>
         </ul>
@@ -145,7 +145,7 @@
     <div class="p-contenedor">
       <ul class="p-pago{% if fichas.mostrarStock or f.entregaInmediata %} p-pago--4{% endif %}">
         <li>{% icono "wallet" %}<span><strong>Medios de pago.</strong> Efectivo, transferencia o depósito, en dólares o en pesos al tipo de cambio oficial del día del pago.</span></li>
-        <li>{% icono "truck" %}<span><strong>Envíos a todo el país.</strong> Gratis a CABA y GBA.</span></li>
+        <li>{% icono "truck" %}<span><strong>Envíos a todo el país.</strong>{% if not f.sinEnvioGratis %} Gratis a CABA y GBA.{% endif %}</span></li>
         {% if f.entregaInmediata %}
         <li>{% icono "box-open" %}<span><strong>Entrega inmediata.</strong> Con stock en Argentina, sin esperar una importación.</span></li>
         {% endif %}

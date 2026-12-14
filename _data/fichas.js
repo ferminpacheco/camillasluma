@@ -416,6 +416,8 @@ module.exports = {
   // La descripción larga pasa a «Ver más», al final de «Para quién es».
   cart: {
     codigo: "cart",
+    // Envío gratis a CABA y GBA es solo para camillas (Tomy, 14/12).
+    sinEnvioGratis: true,
     entregaInmediata: true,
     name: "LUMA Cart",
     cat: "Carrito auxiliar para cabinas de estética",
@@ -486,6 +488,8 @@ module.exports = {
 
   tech: {
     codigo: "tech",
+    // Envío gratis a CABA y GBA es solo para camillas (Tomy, 14/12).
+    sinEnvioGratis: true,
     entregaInmediata: true,
     name: "LUMA Tech",
     cat: "Carrito para aparatología estética",
