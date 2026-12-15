@@ -59,7 +59,10 @@ const PAGINAS = [
     /* La home comparte fuente con el hub de camillas a propósito: las dos
        comunican la línea completa, no un modelo. Antes usaba la foto de la
        Premium y quedaba idéntica a /camillas-electricas/premium/, que es
-       la URL que sí tiene que apropiarse de esa imagen. */
+       la URL que sí tiene que apropiarse de esa imagen.
+       Desde dic-2026 la home NO usa esta tarjeta: comparte
+       /images/og/home-2026-12.jpg, que es un archivo fijo. home.jpg se
+       sigue generando y no se borra. */
     salida: "home.jpg",
     tratamiento: "foto",
     src: "images/banner-camillas-electricas.webp", // 2.36

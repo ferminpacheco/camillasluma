@@ -3,7 +3,7 @@ layout: base.njk
 title: "Camillas Eléctricas Premium para Clínicas y Estética | LUMA"
 description: "Camillas eléctricas de diseño premium para consultorios y centros de estética en Argentina. Precisión tecnológica, garantía oficial y showrooms en CABA."
 canonical: "https://camillasluma.com/"
-ogImage: "/images/og/home.jpg"
+ogImage: "/images/og/home-2026-12.jpg"
 ogImageAlt: "Línea de camillas eléctricas LUMA en un consultorio de estética."
 # Suma la entidad WebPage de la home al @graph global de base.njk.
 schemaWebPage: true
@@ -12,10 +12,12 @@ schemaWebPage: true
 <!-- HERO -->
 <section class="hero">
   {# Foto del hero como <img> real y no como fondo de CSS: Google solo toma
-     como imagen de la página las que están en el HTML. Es la misma foto de
-     la que sale /images/og/home.jpg (ver _lib/og-cards.js), así el
-     resultado de búsqueda muestra las camillas y no una foto de la galería
-     de clientes. El degradado navy va encima con .hero::before. #}
+     como imagen de la página las que están en el HTML, así el resultado
+     de búsqueda muestra las camillas y no una foto de la galería de
+     clientes. La imagen para compartir de la home ya no sale de esta foto:
+     desde dic-2026 es /images/og/home-2026-12.jpg, un JPEG fijo de
+     1200x630 que NO genera _lib/og-cards.js (si se cambia, se reemplaza
+     el archivo a mano). El degradado navy va encima con .hero::before. #}
   <img
     src="/images/banner-camillas-electricas.webp"
     srcset="/images/banner-camillas-electricas-800.webp 800w, /images/banner-camillas-electricas.webp 2400w"
