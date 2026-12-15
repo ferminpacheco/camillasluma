@@ -65,13 +65,13 @@ const PAGINAS = [
        sigue generando y no se borra. */
     salida: "home.jpg",
     tratamiento: "foto",
-    src: "images/banner-camillas-electricas.webp", // 2.36
+    src: "images/banner-home-one-premium.webp", // 1.58 · sin la Ginecológica vieja
     alt: "Línea de camillas eléctricas LUMA en un consultorio de estética.",
   },
   {
     salida: "camillas-electricas.jpg",
     tratamiento: "foto",
-    src: "images/banner-camillas-electricas.webp", // 2.36
+    src: "images/banner-home-one-premium.webp", // 1.58 · sin la Ginecológica vieja
     alt: "Línea de camillas eléctricas LUMA.",
   },
   {
@@ -88,20 +88,23 @@ const PAGINAS = [
   },
   {
     salida: "one.jpg",
-    tratamiento: "foto",
-    src: "images/luma-one/luma-one-9.webp", // 2.33
+    /* Tapizado blanco (LUMA, 30/11): la One en el showroom, en lienzo. */
+    tratamiento: "lienzo",
+    src: "images/luma-one/luma-one-marmol-sillon.webp", // 1.00
     alt: "Camilla eléctrica LUMA One de 3 motores en un consultorio de estética.",
   },
   {
     salida: "ginecologica.jpg",
-    tratamiento: "foto",
-    src: "images/luma-ginecologica/luma-ginecologica-11.webp", // 1.79
+    /* Modelo nuevo con botonera de pie (nov-2026): el proveedor solo
+       mandó fotos cuadradas, así que va en lienzo, no en foto. */
+    tratamiento: "lienzo",
+    src: "images/luma-ginecologica/luma-ginecologica-pie-01.webp", // 1.00
     alt: "Camilla ginecológica eléctrica LUMA con pierneras ajustables.",
   },
   {
     salida: "carritos-auxiliares.jpg",
     tratamiento: "foto",
-    src: "images/banner-carritos-1.webp", // 2.33
+    src: "images/banner-carritos-cart-tech-1.webp", // 1.67 · sin el Cart Gold
     alt: "Carritos auxiliares LUMA para cabinas de estética.",
   },
   {
@@ -143,13 +146,13 @@ const PAGINAS = [
     alt: "Camilla eléctrica LUMA en posición semirreclinada en un centro de medicina estética.",
   },
   {
-    /* Post del blog "cómo elegir una camilla ginecológica". Pierneras
-       colocadas y LED en la base. La ficha Ginecológica usa la -11, así que
-       esta no se repite. 1.79: el recorte de `cover` es mínimo. */
+    /* Post del blog "cómo elegir una camilla ginecológica". Escena IA
+       (Higgsfield, desde fotos reales) del consultorio completo, elegida por
+       Tomy el 10-12-2026. 4:3 (1.33): en foto perdería 30% del alto, va en lienzo. */
     salida: "como-elegir-camilla-ginecologica.jpg",
-    tratamiento: "foto",
-    src: "images/luma-ginecologica/luma-ginecologica-12.webp", // 1.79
-    alt: "Camilla ginecológica eléctrica LUMA con pierneras regulables e iluminación LED en la base.",
+    tratamiento: "lienzo",
+    src: "images/luma-ginecologica/luma-ginecologica-consultorio-completo.webp", // 1.33
+    alt: "Camilla ginecológica eléctrica LUMA en un consultorio ginecológico con carrito auxiliar, lámpara de examen y escritorio.",
   },
   {
     /* Post del blog "cómo elegir una camilla dermatológica". Premium blanca
@@ -181,6 +184,44 @@ const PAGINAS = [
     tratamiento: "foto",
     src: "images/luma-tech/luma-tech-10.webp", // 1.79
     alt: "Carrito auxiliar LUMA Tech junto a equipos de aparatología en un consultorio de estética.",
+  },
+  {
+    /* Post del blog "camilla fija, hidráulica o eléctrica". La Premium
+       blanca semirreclinada, con la luz LED de la base encendida: el post
+       habla también de diseño e iluminación. Cuadrada (1.00), va en lienzo.
+       En la ficha Premium es foto de contenido, no OG (la OG es la -7). */
+    salida: "camilla-fija-hidraulica-o-electrica.jpg",
+    tratamiento: "lienzo",
+    src: "images/luma-premium/luma-premium-blanca-1.webp", // 1.00
+    alt: "Camilla eléctrica LUMA Premium blanca con iluminación LED en la base, en un gabinete de estética.",
+  },
+  {
+    /* Post del blog "cómo elegir una lámpara para consultorio estético".
+       La Luminaria LED LUMA blanca junto a una camilla en un gabinete de
+       estética. Cuadrada (1.00), va en lienzo. En la ficha de luminarias
+       es el fondo del CTA de cierre, no la OG (la OG es la del arco LED). */
+    salida: "como-elegir-lampara-consultorio-estetico.jpg",
+    tratamiento: "lienzo",
+    src: "images/luma-luminarias/hf_20260814_234841_f9447d71-9773-424a-87bc-beea4a9f98d3.webp", // 1.00
+    alt: "Lámpara para consultorio estético junto a una camilla eléctrica LUMA.",
+  },
+  {
+    /* Post del blog "medidas de una camilla". Foto real del showroom de
+       Belgrano: Premium blanca, arco LED y logo LUMA. Apaisada (1.78), va en
+       foto. Antes era la premium-blanca-2, que repetía la del post del 13-11. */
+    salida: "medidas-de-una-camilla.jpg",
+    tratamiento: "foto",
+    src: "images/showroom-belgrano.webp", // 1.78
+    alt: "Camilla eléctrica LUMA Premium blanca con arco de luz LED en el showroom de LUMA en Belgrano.",
+  },
+  {
+    /* Post del blog "partes de una camilla ginecológica". Escena IA
+       (Higgsfield, desde fotos reales) en consultorio con luz natural,
+       elegida por Tomy el 10-12-2026. 4:3 (1.33): en foto perdería 30% del alto, va en lienzo. */
+    salida: "partes-camilla-ginecologica.jpg",
+    tratamiento: "lienzo",
+    src: "images/luma-ginecologica/luma-ginecologica-consultorio-dia.webp", // 1.33
+    alt: "Camilla ginecológica LUMA con pierneras, reposabrazos y luz LED en la base, en un consultorio con luz natural.",
   },
   {
     /* Las fotos de stand son verticales (ar 0.55-0.75). Recortarlas se

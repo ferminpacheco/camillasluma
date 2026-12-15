@@ -22,6 +22,14 @@ LEÉLO antes de ejecutar cualquier fase. Seguí el orden de la sección 12
 - NUNCA schema `Review` / `AggregateRating` sobre testimonios placeholder.
   Riesgo de penalización. Solo con reseñas reales.
 - Todo en VOSEO. Sin "Contáctanos" / "Completá" mezclados.
+- Medidas: ante una diferencia, manda la tabla "Catálogo y specs · FUENTE ÚNICA de medidas"
+  de Tarsán (cliente LUMA), no los manuales del fabricante.
+- Luz LED de la base: Premium y Gold = blanca cálida (nunca azul).
+  One y Ginecológica = azul. Confirmado por Marcelo (02/12/2026; Ginecológica
+  confirmada por LUMA el 04/12/2026).
+  Las Premium anteriores venían con luz azul: las fotos REALES de clientes y
+  exposiciones quedan como están (no se recolorean). La regla aplica a fotos
+  de producto/renders y a los textos.
 - Un solo H1 por página.
 
 ## Convenciones técnicas
@@ -50,6 +58,8 @@ LEÉLO antes de ejecutar cualquier fase. Seguí el orden de la sección 12
 - Caché, redirects 301, página 404, https y www→sin www viven en `.htaccess`
   (raíz del repo, Eleventy lo copia a `_site/`). Un redirect nuevo va ahí.
 - LiteSpeed ignora `<If>` y `expr=` en `.htaccess`: usar `<FilesMatch>`/`RewriteRule`.
-- Publicar: `npm run build`, comprimir el CONTENIDO de `_site/` (incluido
-  `.htaccess`) en un zip y subirlo a `public_html` desde el administrador de
-  archivos de Hostinger. Hostinger no corre el build.
+- Publicar: push a `main`. GitHub Actions (`.github/workflows/deploy.yml`)
+  compila y sube `_site/` por FTP a `domains/camillasluma.com/public_html`
+  (credenciales en los secrets del repo: FTP_SERVER, FTP_USERNAME,
+  FTP_PASSWORD). El zip manual por el administrador de archivos queda solo
+  como respaldo si el deploy falla.

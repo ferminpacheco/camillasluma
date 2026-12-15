@@ -1,0 +1,14 @@
+[
+  {"foto": "kiman.webp", "modelo": "premium", "nombre": "Anna Kiman Estética", "lugar": "Ramos Mejía", "instagram": "@esteticannakiman", "cita": "Siempre muy cordiales y con la camilla estoy muy conforme."},
+  {"foto": "carlash.webp", "modelo": "premium", "nombre": "CarLash", "lugar": "Puerto Madryn", "instagram": "@carlash.pm"},
+  {"foto": "cerrolaza.webp", "modelo": "premium", "nombre": "Instituto Médico Dra. Cerrolaza", "lugar": "Córdoba", "instagram": "@institutocerrolaza"},
+  {"foto": "pelatia.webp", "modelo": "premium", "nombre": "Dra. Paola Pelatia", "lugar": "Nueva Córdoba", "instagram": "@dra.paolapelatia"},
+  {"foto": "monpelat.webp", "modelo": "premium", "nombre": "Clínica Monpelat", "lugar": "Acassuso", "instagram": "@monpelatclinica"},
+  {"foto": "yarros.webp", "modelo": "premium", "nombre": "Dra. Agustina Yarros", "lugar": "Chaco", "instagram": "@agustinayarros"},
+  {"foto": "bellanova.webp", "modelo": "premium", "nombre": "Bellanova", "lugar": "Belgrano, CABA", "instagram": "@bellanova.ar"},
+  {"foto": "roldan.webp", "modelo": "premium", "nombre": "Consultorio Dr. Roldán", "lugar": "Río Gallegos", "instagram": "@edurouldan"},
+  {"foto": "stubrin.webp", "modelo": "premium", "nombre": "Dra. Lorena Stubrin", "lugar": "Olivos", "instagram": "@dralorenastubrin"},
+  {"foto": "visionpiel.webp", "modelo": "premium", "nombre": "Visión Piel", "lugar": "Tribunales, CABA"},
+  {"foto": "ribaudo.webp", "modelo": "premium", "nombre": "Dr. Rolando Ribaudo", "lugar": "Mendoza", "instagram": "@dr_ribaudo"},
+  {"foto": "maite.webp", "modelo": "ginecologica", "nombre": "Dra. Maite López Labrousse", "lugar": "Olavarría", "instagram": "@dra.maitelopezlabrousse", "nota": "modelo anterior de la Ginecológica"}
+]

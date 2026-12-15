@@ -98,8 +98,12 @@ function preparar(items) {
   return listos;
 }
 
+// Fuera de la web (LUMA, 30/11): la Ginecológica del modelo anterior y la
+// One de tapizado beige. Mismo criterio que _data/consultorios.js.
+const FUERA = new Set(["ginecologica", "one"]);
+
 function galeriaFiltrar(items, modelo) {
-  const todos = preparar(items);
+  const todos = preparar(items).filter((item) => !FUERA.has(item.modelo));
   if (!modelo) return todos;
 
   if (!MODELOS[modelo]) {

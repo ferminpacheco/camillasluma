@@ -1,0 +1,95 @@
+{#
+  BANNER DE LOS 4 MODELOS — camillas recortadas, pestañas y puntos.
+  Desde el 30/11 (pedido de LUMA) va en /camillas-electricas/ y la home lleva
+  el banner simple. Datos: propuestaHome.banner (_data/propuestaHome.js).
+  Una pantalla (100svh). Desde el 02/12 (comentarios de Micaela) la camilla
+  cambia SOLO con las pestañas o con un deslizamiento horizontal claro: el
+  scroll vertical baja la página y no mueve el carrusel (antes el banner
+  quedaba fijo y cada tramo de scroll pasaba a la camilla siguiente, y eso
+  confundía). Tampoco rota solo. La foto de cada camilla lleva a su ficha.
+
+  Desde el 04/12, con propuestaHome.bannerRender, cada modelo va con su
+  render de mármol. Desde el 07/12, renders propios del banner
+  (/images/banner-camillas/): escritorio ancho 2,4 : 1 (2160 o 3456 según
+  la pantalla) a todo el ancho debajo del header; celular, foto
+  vertical a pantalla completa (780 o 1170) con todo encima: header,
+  puntos y una tarjeta de vidrio (.p-banner-vidrio) con «Nuestros modelos»,
+  el nombre y el botón. El lienzo (.p-banner-lienzo) mide siempre lo que
+  la foto entera, así los puntos van en % de la foto (--xe/--ye escritorio,
+  --xc/--yc celular). Los puntos van en una capa aparte del recorte para
+  que sus etiquetas no se corten. La foto del modelo activo va con
+  prioridad alta; las otras 3 se piden después del load (propuesta.js).
+#}
+{% from "components/p-macros.njk" import pimg with context %}
+{% set _render = propuestaHome.bannerRender %}
+<section class="p-banner{% if _render %} p-banner--render{% endif %}" data-p-banner aria-roledescription="carrusel" aria-label="Modelos de camillas LUMA">
+  <div class="p-banner-luz" aria-hidden="true"></div>
+  {% for b in propuestaHome.banner %}
+  <div class="p-banner-slide{% if loop.first %} is-activa{% endif %}" data-p-bslide id="p-banner-{{ loop.index }}" role="tabpanel" aria-label="{{ b.name }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+    {% if _render %}
+    {% set _r = "/images/banner-camillas/" ~ b.codigo %}
+    {% set _spots = b.spotsRender %}
+    <div class="p-banner-escena">
+      <div class="p-banner-cuadro">
+        <div class="p-banner-recorte">
+          <a href="{{ b.url }}" class="p-banner-lienzo p-banner-foto" data-p-bfoto{% if not loop.first %} tabindex="-1"{% endif %}>
+            <picture>
+              <source media="(max-width: 899px)" {{ "srcset" if loop.first else "data-srcset" }}="{{ _r }}-celular-780.webp 780w, {{ _r }}-celular-1170.webp 1170w" sizes="100vw" width="1170" height="2532">
+              <img class="p-banner-render" {{ "src" if loop.first else "data-src" }}="{{ _r }}-ancho-2160.webp" {{ "srcset" if loop.first else "data-srcset" }}="{{ _r }}-ancho-2160.webp 2160w, {{ _r }}-ancho-3456.webp 3456w" sizes="max(100vw, (100vh - 72px) * 2.4)" alt="{{ b.altRender }}" width="3456" height="1440"{% if loop.first %} fetchpriority="high" loading="eager"{% else %} data-p-bdiferida{% endif %} decoding="async" draggable="false">
+            </picture>
+          </a>
+        </div>
+        <div class="p-banner-lienzo p-banner-puntos">
+        {% for sp in _spots %}
+        <span class="p-spot p-spot--{{ sp.side }}{% if sp.soloEscritorio %} p-spot--esc{% endif %}" data-lado-cel="{{ sp.cel[2] }}" style="--xe: {{ sp.x }}%; --ye: {{ sp.y }}%; --xc: {{ sp.cel[0] }}%; --yc: {{ sp.cel[1] }}%;">
+          <span class="p-spot-punto" aria-hidden="true"></span>
+          <span class="p-spot-texto">{% if sp.tEsc %}<span class="p-solo-cel-i">{{ sp.t }}</span><span class="p-solo-esc-i">{{ sp.tEsc }}</span>{% elif sp.t.length > 16 %}{% set _pal = sp.t.split(" ") %}{{ _pal.slice(0, -1).join(" ") }} <br class="p-spot-br">{{ _pal | last }}{% else %}{{ sp.t }}{% endif %}</span>
+        </span>
+        {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <span class="p-banner-marca" aria-hidden="true" style="--largo: {{ b.mark | length }};">{{ b.mark }}</span>
+    <div class="p-banner-escena">
+      {% set binf = imagenesInfo[b.img] %}
+      <div class="p-banner-camilla" style="--w: {{ b.w }}px; --ar: {{ binf.w }} / {{ binf.h }};">
+        <a href="{{ b.url }}" class="p-banner-foto" data-p-bfoto{% if not loop.first %} tabindex="-1"{% endif %}>{{ pimg(b.img, b.alt, "(max-width: 899px) 340px, 720px", "p-banner-img", "alta" if loop.first else "eager") }}</a>
+        <span class="p-banner-reflejo" aria-hidden="true">{{ pimg(b.img, "", "(max-width: 899px) 340px, 720px", "", "eager") }}</span>
+        {% set _spots = b.spots %}{% for sp in _spots %}
+        <span class="p-spot p-spot--{{ sp.side }}{% if sp.soloEscritorio %} p-spot--esc{% endif %}" style="left: {{ sp.x }}%; top: {{ sp.y }}%;">
+          <span class="p-spot-punto" aria-hidden="true"></span>
+          <span class="p-spot-texto">{% if sp.tEsc %}<span class="p-solo-cel-i">{{ sp.t }}</span><span class="p-solo-esc-i">{{ sp.tEsc }}</span>{% elif sp.t.length > 16 %}{% set _pal = sp.t.split(" ") %}{{ _pal.slice(0, -1).join(" ") }} <br class="p-spot-br">{{ _pal | last }}{% else %}{{ sp.t }}{% endif %}</span>
+        </span>
+        {% endfor %}
+      </div>
+      <span class="p-banner-plataforma" aria-hidden="true"></span>
+    </div>
+    {% endif %}
+    {% if _render %}<span class="p-banner-vidrio" aria-hidden="true"></span>{% endif %}
+    <div class="p-banner-info p-contenedor">
+      <div>
+        <p class="p-banner-nombre">{{ b.name }}</p>
+        <p class="p-banner-d">{{ b.d }}</p>
+      </div>
+      <div class="p-banner-botones">
+        <a href="{{ whatsappLink }}" class="p-btn p-btn--blanco" target="_blank" rel="noopener" data-track="whatsapp_click"{% if not loop.first %} tabindex="-1"{% endif %}>{% icono "whatsapp" %} Consultar</a>
+        <a href="{{ b.url }}" class="p-btn p-btn--borde-claro p-solo-esc"{% if not loop.first %} tabindex="-1"{% endif %}>Ver modelo</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {# .p-banner-modelos: en celular no existe (display: contents); en
+     escritorio con el render es la tarjeta de vidrio de las pestañas.
+     La tarjeta de vidrio de celular (.p-banner-vidrio) va dentro de cada
+     slide, debajo del nombre y el botón (si fuera afuera los taparía). #}
+  <div class="p-banner-modelos">
+  <p class="p-banner-tabs-titulo" aria-hidden="true">Nuestros modelos:</p>
+  <div class="p-banner-tabs" role="tablist" aria-label="Nuestros modelos">
+    {% for b in propuestaHome.banner %}
+    <button type="button" role="tab" class="p-banner-tab{% if loop.first %} is-activa{% endif %}" data-p-btab="{{ loop.index0 }}" aria-controls="p-banner-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ b.tab }}</button>
+    {% endfor %}
+  </div>
+  </div>
+  <span class="p-banner-scroll" aria-hidden="true"></span>
+</section>

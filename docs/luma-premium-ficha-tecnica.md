@@ -1,3 +1,5 @@
+> **Carga máxima vigente: 200 kg (confirmado por LUMA, oct-2026). El 300 kg del manual del fabricante NO se usa.**
+
 # LUMA Premium — Ficha técnica
 
 > **Fuentes utilizadas:**

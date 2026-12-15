@@ -1,3 +1,6 @@
 node_modules/
 _site/
 _deploy/
+
+# Mockups de referencia (pesados, no van a main)
+docs/mockups-2026-11/

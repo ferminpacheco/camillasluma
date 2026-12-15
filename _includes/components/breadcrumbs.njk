@@ -11,13 +11,17 @@
      camillas-electricas/index.njk   después del banner, con migasHub
      carritos-auxiliares/index.njk   después del banner, con migasHub
 
+   Propuesta 2026-11: `migasOcultas` deja la ruta solo para lectores de
+   pantalla (las fichas nuevas no la muestran) y `migasClase` suma una
+   clase. El BreadcrumbList sale igual en los dos casos.
+
    `migasHub` solo cambia el contenedor: las fichas y los hubs sangran el
    contenido de forma distinta (la ficha aplica el 5% adentro de la caja de
    1200px, el hub afuera), y la ruta tiene que alinear con lo que va debajo
    en cada caso.
    ──────────────────────────────────────────────────────────── #}
 {% if migas and migas.length > 1 %}
-<nav class="migas{% if migasHub %} migas--hub{% endif %}" aria-label="Ruta de navegación">
+<nav class="migas{% if migasHub %} migas--hub{% endif %}{% if migasOcultas %} p-sr{% endif %}{% if migasClase %} {{ migasClase }}{% endif %}" aria-label="Ruta de navegación">
   <ol class="migas-lista">
     {%- for miga in migas %}
     <li class="migas-item">
