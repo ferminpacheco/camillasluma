@@ -142,7 +142,6 @@ module.exports = {
       { title: "Dimensiones", rows: dimPremium },
       { title: "Materiales y construcción", rows: matPremium.concat([{ k: "Incluye", v: "Cobertor de cristal" }]) },
     ],
-    consultoriosFiltro: "premium",
     relacionados: [R.gold, R.lum, R.cart],
   },
 
@@ -191,7 +190,6 @@ module.exports = {
       { title: "Dimensiones", rows: dimPremium },
       { title: "Materiales y construcción", rows: matPremium.concat([{ k: "Incluye", v: "Silla dorada, Cart Gold y cobertor" }]) },
     ],
-    consultoriosFiltro: "todas",
     relacionados: [R.premium, R.lum, R.tech],
   },
 
@@ -261,7 +259,6 @@ module.exports = {
         { k: "Base", v: "Carcasa de ABS" },
       ] },
     ],
-    consultoriosFiltro: "todas",
     relacionados: [R.premium, R.cart, R.lum],
   },
 
@@ -333,7 +330,6 @@ module.exports = {
         { k: "Base", v: "97 × 53 cm" },
       ] },
     ],
-    consultoriosFiltro: "ginecologica",
     relacionados: [R.one, R.tech, R.lum],
   },
 
@@ -407,7 +403,6 @@ module.exports = {
         { k: "Tamaño", v: "Único" },
       ] },
     ],
-    consultoriosFiltro: null,
     relacionados: [R.premium, R.one, R.tech],
   },
 
@@ -484,7 +479,6 @@ module.exports = {
         { k: "Ruedas", v: "Giratorias, con horquilla cromada, integradas en la base" },
       ] },
     ],
-    consultoriosFiltro: null,
     relacionados: [R.premium, R.gold, R.tech],
   },
 
@@ -562,7 +556,6 @@ module.exports = {
         { k: "Base", v: "Plataforma inferior que da estabilidad y monta las ruedas" },
       ] },
     ],
-    consultoriosFiltro: null,
     relacionados: [R.cart, R.premium, R.lum],
   },
 

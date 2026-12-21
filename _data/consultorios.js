@@ -12,14 +12,21 @@
 
    Salida:
      home            → «Así quedó LUMA en sus consultorios» (orden de LEEME)
-     porModelo(m)    → «Consultorios reales» de cada ficha: solo ese modelo.
+     paraFicha(c)    → la misma sección en cada ficha: TODAS las fotos, sin
+                       importar el modelo (pedido de Tomy, 21/12). Primero
+                       las del modelo de esa ficha, si hay; después el resto.
    ============================================= */
 const site = require("./site.json");
 const nombres = require("./consultoriosNombres.json");
 const galeria = require("./galeriaClientes.json");
 
 const ORDEN_HOME = ["bellanova", "carlash", "cerrolaza", "roldan", "yarros", "kiman", "monpelat", "pelatia", "stubrin"];
-const ROTULO = { premium: "LUMA Premium", ginecologica: "LUMA Ginecológica · modelo anterior" };
+const ROTULO = {
+  premium: "LUMA Premium",
+  gold: "LUMA Gold",
+  one: "LUMA One",
+  ginecologica: "LUMA Ginecológica · modelo anterior",
+};
 
 const conNombre = nombres.map((c) => ({
   clave: c.foto.replace(/\.webp$/, ""),
@@ -58,10 +65,23 @@ const fueraDeLaWeb = (c) => c.modelo === "ginecologica" || c.modelo === "one";
 
 const activos = (site.consultorios_con_nombre ? conNombre : sinNombre).filter((c) => !fueraDeLaWeb(c));
 
-// Cada ficha muestra solo fotos de ese modelo (LUMA, 30/11). Sin fotos
-// propias, el bloque no sale (p-consultorios.njk no renderiza una lista vacía).
-function porModelo(modelo) {
-  return activos.filter((c) => c.modelo === modelo).slice(0, 12);
+// Cada ficha muestra todas las fotos que hay, de cualquier modelo (antes
+// filtraba por modelo y, como casi todas son de la Premium, en las otras
+// fichas parecía que solo existía la Premium). El rótulo de cada foto dice
+// el modelo real, así no se presenta una Premium como si fuera la Gold.
+// Orden: las del modelo de la ficha primero, después las de la home y al
+// final las que no están en la home.
+const ordenHome = (c) => {
+  const i = ORDEN_HOME.indexOf(c.clave);
+  return i === -1 ? ORDEN_HOME.length : i;
+};
+const todas = [...activos].sort((a, b) => ordenHome(a) - ordenHome(b));
+
+function paraFicha(codigo) {
+  return [
+    ...todas.filter((c) => c.modelo === codigo),
+    ...todas.filter((c) => c.modelo !== codigo),
+  ];
 }
 
 const home = site.consultorios_con_nombre
@@ -71,8 +91,6 @@ const home = site.consultorios_con_nombre
 module.exports = {
   conNombre: !!site.consultorios_con_nombre,
   home,
-  premium: porModelo("premium"),
-  gold: porModelo("gold"),
-  one: porModelo("one"),
-  ginecologica: porModelo("ginecologica"),
+  todas,
+  paraFicha,
 };

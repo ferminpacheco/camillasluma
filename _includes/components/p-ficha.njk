@@ -262,13 +262,11 @@
   </section>
 
   {# ── 9. CONSULTORIOS REALES ── #}
-  {# Sin fotos propias del modelo, va la misma galería que la home. #}
-  {% set pcFotos = consultorios[f.codigo] %}
-  {% if not (pcFotos and pcFotos.length) %}
-    {% set pcFotos = consultorios.home %}
-    {% set pcBajada = "Fotos reales de profesionales que ya trabajan con LUMA." %}
-    {% set pcRotulo = false %}
-  {% endif %}
+  {# Todas las fotos de clientes en todas las fichas, de cualquier modelo;
+     primero las del modelo de esta ficha. Cada foto lleva el rótulo de su
+     modelo real. Lógica en _data/consultorios.js (paraFicha). #}
+  {% set pcFotos = consultorios.paraFicha(f.codigo) %}
+  {% set pcBajada = "Fotos reales de profesionales que ya trabajan con LUMA." %}
   {% include "components/p-consultorios.njk" %}
 
   {# ── 10. SHOWROOM ── #}
