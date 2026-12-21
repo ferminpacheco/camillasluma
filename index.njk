@@ -97,9 +97,9 @@ schemaWebPage: true
 </section>
 
 {# ── 7. ASÍ QUEDÓ LUMA EN SUS CONSULTORIOS ── #}
-{% set pcFotos = consultorios.home %}
+{# Mismas fotos que las fichas: todas, con el rótulo de su modelo. #}
+{% set pcFotos = consultorios.todas %}
 {% set pcBajada = "Fotos reales de profesionales que ya trabajan con LUMA." %}
-{% set pcRotulo = false %}
 {% include "components/p-consultorios.njk" %}
 
 {# ── 8. CONGRESOS ── componente compartido con /nosotros/ (allá en 4 columnas). #}

@@ -11,7 +11,7 @@
    sin nombres.
 
    Salida:
-     home            → «Así quedó LUMA en sus consultorios» (orden de LEEME)
+     todas           → home: todas las fotos (orden de LEEME primero)
      paraFicha(c)    → la misma sección en cada ficha: TODAS las fotos, sin
                        importar el modelo (pedido de Tomy, 21/12). Primero
                        las del modelo de esa ficha, si hay; después el resto.
@@ -87,13 +87,8 @@ function paraFicha(codigo) {
   ];
 }
 
-const home = site.consultorios_con_nombre
-  ? ORDEN_HOME.map((k) => activos.find((c) => c.clave === k)).filter(Boolean)
-  : activos.slice(0, 9);
-
 module.exports = {
   conNombre: !!site.consultorios_con_nombre,
-  home,
   todas,
   paraFicha,
 };
