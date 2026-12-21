@@ -39,7 +39,8 @@ const conNombre = nombres.map((c) => ({
   lugar: c.lugar,
   instagram: c.instagram || "",
   cita: c.cita || "",
-  alt: (ROTULO[c.modelo] || "LUMA").replace(" · modelo anterior", "") + " en " + c.nombre,
+  alt: (ROTULO[c.modelo] || "LUMA").replace(" · modelo anterior", "") +
+    (c.nombre ? " en " + c.nombre : " en el consultorio de un cliente"),
 }));
 
 // Respaldo sin nombres: la galería que ya está publicada.
@@ -60,8 +61,10 @@ const sinNombre = galeria
   }));
 
 // Fuera (LUMA, 30/11): la Ginecológica del modelo anterior (se reemplaza
-// por la nueva en todos lados) y la One de tapizado beige (va blanca).
-const fueraDeLaWeb = (c) => c.modelo === "ginecologica" || c.modelo === "one";
+// por la nueva en todos lados) y la One de tapizado beige (va blanca). Solo
+// esa One: las One blancas de clientes (Gustavo Silva, Drive 4/12) sí van.
+const ONE_BEIGE = "/images/galeria-clientes/02-one-cliente-01.webp";
+const fueraDeLaWeb = (c) => c.modelo === "ginecologica" || c.img === ONE_BEIGE;
 
 const activos = (site.consultorios_con_nombre ? conNombre : sinNombre).filter((c) => !fueraDeLaWeb(c));
 
