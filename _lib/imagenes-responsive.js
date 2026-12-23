@@ -38,7 +38,6 @@ const DATOS_PROPUESTA = [
 const FONDOS_HUB = [
   ["images/banner-camillas-electricas.webp", 800],
   ["images/banner-home-one-premium.webp", 800],
-  ["images/banner-home-escritorio.webp", 800],
   ["images/banner-home-camillas.webp", 800],
   ["images/banner-carritos-1.webp", 800],
   ["images/banner-carritos-cart-tech-1.webp", 800],
