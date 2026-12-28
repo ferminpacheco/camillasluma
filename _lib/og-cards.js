@@ -224,6 +224,14 @@ const PAGINAS = [
     alt: "Camilla ginecológica LUMA con pierneras, reposabrazos y luz LED en la base, en un consultorio con luz natural.",
   },
   {
+    /* Post del blog "tipos de camilla". La One sobre mármol
+       (recorte 4:3 de la imagen de su ficha). Apaisada (1.33), va en foto. */
+    salida: "tipos-de-camilla.jpg",
+    tratamiento: "foto",
+    src: "images/tipos-de-camilla-luma.webp", // 1.33
+    alt: "Camilla eléctrica LUMA One blanca con reposabrazos y luz LED en la base, en un consultorio con piso de mármol.",
+  },
+  {
     /* Las fotos de stand son verticales (ar 0.55-0.75). Recortarlas se
        comería el 61% del alto, así que van en lienzo.
        La foto vive en /images/the-global-plastic-surgery/ desde el
