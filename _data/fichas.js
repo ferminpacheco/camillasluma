@@ -220,10 +220,10 @@ module.exports = {
       { icon: "lightbulb", t: "Base con luz LED" },
     ],
     cruce: null,
-    usosSub: "Centros de estética y cosmetólogas que pasan de una camilla fija a una eléctrica.",
+    usosSub: "Medicina estética, dermatología, centros de estética y cosmetólogas que pasan de una camilla fija a una eléctrica.",
     usos: [
       { icon: "spa", t: "Cosmetología facial", d: "Sillón o semirreclinada, con la altura justa para tu espalda." },
-      { icon: "wand-magic-sparkles", t: "Pestañas y cejas", d: "Cabezal y reposabrazos removibles para trabajar cerca." },
+      { icon: "user-doctor", t: "Medicina estética y dermatología", d: "Altura y respaldo eléctricos, con cabezal y reposabrazos removibles." },
       { icon: "gem", t: "Aparatología y faciales premium", d: "Altura y respaldo eléctricos para trabajar cómoda con cada equipo." },
       { icon: "hand-holding-droplet", t: "Corporales", d: "Camilla plana de 185 cm para masajes y aparatología." },
     ],
